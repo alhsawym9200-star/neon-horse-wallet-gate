@@ -6,6 +6,7 @@ import { useTonAddress, useTonConnectUI } from '@tonconnect/ui-react';
 import { toast } from 'sonner';
 import { ArrowRight, History, LoaderCircle, Star, Store, Ticket, TicketCheck, Zap } from '@/components/flint/SamuraiIcons';
 import { SamuraiHorseIcon } from '@/components/flint/SamuraiHorseIcon';
+import { ChestArtwork } from '@/components/flint/ChestArtwork';
 import { FlintShell } from '@/components/flint/FlintShell';
 import { BigButton, Chip, FlintCard, FlintKicker, FlintSheet, FlintTitle } from '@/components/flint/primitives';
 import { claimDailyTicket, openLuckBox, spinLuckWheel } from '@/lib/luckbox.functions';
@@ -371,7 +372,7 @@ function GamesPage() {
         return (
           <article key={info.tier} className={`luck7-box ${tonOnly ? 'luck7-box-ton' : ''} ${info.tier === 'mythic' ? 'luck7-box-featured' : ''}`}>
             <div className={`luck7-box-art ${shaking ? 'luck-shake luck-glow' : ''}`}>
-              <img src={BOX_ART[info.tier]} alt={`${info.name} art`} width={512} height={512} loading="lazy" />
+              <ChestArtwork src={BOX_ART[info.tier]} name={info.name} opening={shaking} />
               {info.tier === 'gold' && <span className="luck7-tag"><SamuraiHorseIcon variant="collection" className="size-3.5" />BEST VALUE</span>}
               {info.tier === 'mythic' && <span className="luck7-tag"><SamuraiHorseIcon variant="collection" className="size-3.5" />TOP PRIZE</span>}
               {info.tier === 'diamond' && <span className="luck7-tag"><Zap className="size-3.5" />TON ONLY</span>}

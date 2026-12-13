@@ -1,5 +1,12 @@
 # Roadmap
 
+## Final interface and launch
+- [ ] Fix mission and store text overflow at phone widths and soften copy across screens.
+- [ ] Add animated chest opening previews without granting rewards.
+- [ ] Make navigation a calm rounded rectangle and verify page motion.
+- [ ] Update app, wallet and bot photo links; publish and verify public reachability.
+- [ ] Update Telegram webhook/menu and verify a real photo welcome delivery.
+
 ## Redesign — ANIME poster, full games, FLINT (branch `redesign/anime-full-games`, not merged)
 - [x] Merchant TON address changed to the owner-provided address; payment tests updated and passing.
 - [x] Currency renamed STON/HPO → FLINT (FLNT); app name stays STONE. Price query key now includes "FLNT" plus both contract addresses so cached prices cannot cross currencies.

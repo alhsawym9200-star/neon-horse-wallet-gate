@@ -1,6 +1,6 @@
+import { MINI_APP_URL } from "./bot";
 /** Wallets fetch the manifest themselves, so it must be on a publicly reachable host. */
-export const PUBLISHED_APP_ORIGIN =
-  "https://stone-livid.vercel.app";
+export const PUBLISHED_APP_ORIGIN = MINI_APP_URL;
 
 /** Use the published public endpoint, never a temporary development deployment. */
 export const TON_MANIFEST_URL =
@@ -15,7 +15,7 @@ export const TON_MANIFEST_URL =
  * phone cannot reach a dev machine.
  */
 const PUBLIC_HOSTS = new Set([
-  "stone-livid.vercel.app",
+  new URL(PUBLISHED_APP_ORIGIN).hostname,
   "utya-miner.lovable.app",
 ]);
 

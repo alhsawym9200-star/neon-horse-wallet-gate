@@ -7,7 +7,7 @@ export const COMMUNITY_CHAT = "@NeonHorseClub";
 export const APP_LINK = `https://t.me/${BOT_USERNAME}?startapp`;
 
 /** Public address of the Mini App; image URLs in bot messages resolve against it. */
-export const MINI_APP_URL = "https://stone-livid.vercel.app";
+export const MINI_APP_URL = "https://project--9bba751a-2b45-4a51-b4aa-263c6c0885f7.lovable.app";
 
 /** Opens the bot chat with the inviter's referral code for /start. */
 export const inviteLink = (userId: number | null) =>

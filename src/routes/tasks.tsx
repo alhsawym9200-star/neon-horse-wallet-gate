@@ -37,11 +37,11 @@ function TasksPage() {
 
   return (
     <FlintShell>
-      <section className="flint-poster flex items-center gap-4 p-5" data-flint-enter>
+      <section className="flint-poster samurai-missions-head p-5" data-flint-enter>
         <img src={FLINT_CHARACTERS.eclipse.url} alt={FLINT_CHARACTERS.eclipse.alt} className="h-32 w-24 shrink-0 object-contain" />
         <div className="min-w-0">
           <FlintKicker>NEON HORSE / MISSIONS</FlintKicker>
-          <h1 className="flint-title mt-2 text-4xl">MAKE IT<br />COUNT.</h1>
+          <h1 className="flint-title mt-2 text-4xl">Your next<br />mission.</h1>
           <p className="mt-2 text-xs opacity-85">
             {left === 0 ? "All missions completed" : `${left} open · ${reward} ${COIN_SYMBOL} per mission`}
           </p>
@@ -49,7 +49,7 @@ function TasksPage() {
       </section>
 
       {/* Progress as stamps, not a checklist bar. */}
-      <div className="mt-5 flex items-center justify-between gap-3" data-flint-enter>
+      <div className="mt-5 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3" data-flint-enter>
         <div className="flint-stamp-row">
           {TASKS.map((task, i) => {
             const done = state.completedTasks.includes(task.id);
@@ -123,7 +123,7 @@ function QuestCard({
       <img src={art.url} alt={art.alt} />
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
-          <p className="truncate font-display text-base font-bold">{task.title}</p>
+          <p className="break-words font-display text-base font-bold">{task.title}</p>
           {done && <BadgeCheck className="h-4 w-4 shrink-0 text-success" />}
         </div>
         <p className="mt-0.5 truncate text-xs text-muted-foreground">{task.handle}</p>

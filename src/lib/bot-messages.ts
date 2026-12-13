@@ -6,6 +6,7 @@
 import { APP_LINK, COMMUNITY_CHAT, MINI_APP_URL, inviteLink } from "./bot";
 import { referralId } from "./referrals";
 import { FLINT_CHARACTERS } from "./flint-characters";
+import welcomeArt from "@/assets/neon/cutouts/welcome-samurai.jpg.asset.json";
 const heroArt = FLINT_CHARACTERS.hero.url;
 import { serverImages } from "./server-images";
 import { COIN_SYMBOL } from "./mining";
@@ -126,7 +127,7 @@ export const buildStartMessage = (
   ];
   return {
     text: lines.join("\n"),
-    photo: new URL(heroArt, MINI_APP_URL).href,
+    photo: new URL(welcomeArt.url, MINI_APP_URL).href,
     keyboard,
     fallbackKeyboard,
   };
