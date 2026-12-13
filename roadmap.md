@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Final interface and launch
+- [ ] Repair wallet connection: production manifest returns 404 until first publish; verify public JSON and wallet selection after publish.
 - [x] Add distinct animated page backgrounds and two new mounted samurai gate guardians.
 - [x] Match dock colors to the armor cast and verify visible motion.
 - [x] Audit payment destination and add admin-only withdrawal review requests (real transfer needs owner wallet approval).
