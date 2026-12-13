@@ -69,8 +69,8 @@ export async function performMiningAction(data: {
       const { confirmFeePayment, confirmNftPayment } = await import("./shop.server");
       if (data.action === "fee") await confirmFeePayment(user.id);
       else if (data.serverId) await confirmNftPayment(user.id, data.serverId);
-    } catch {
-      // Recorded as pending; confirmation is retried from the Check button.
+    } catch (e) {
+      console.error('Payment confirmation failed', e);
     }
     return (await readPlayer(user.id)).state;
   }
