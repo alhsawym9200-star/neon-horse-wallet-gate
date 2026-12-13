@@ -63,3 +63,5 @@ use the editor.
 
 - ChestArtwork previews are local visual-only toggles; actual rewards remain behind the existing server-confirmed open flow.
 - Bot welcome photos use a dedicated JPEG pointer so Telegram receives valid photo bytes, separate from transparent WebP page artwork.
+
+- App task claims require server-owned verified visit receipts; Telegram identity, not client phase, authorizes Open/Verify, while state-version saves prevent duplicate rewards.

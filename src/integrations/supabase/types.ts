@@ -277,6 +277,36 @@ export type Database = {
           },
         ]
       }
+      lumi_task_visits: {
+        Row: {
+          opened_at: string
+          player_id: number
+          task_id: string
+          verified_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          opened_at?: string
+          player_id: number
+          task_id: string
+          verified_at?: string | null
+        }
+        Update: {
+          opened_at?: string
+          player_id?: number
+          task_id?: string
+          verified_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lumi_task_visits_task_id_fkey"
+            columns: ["task_id"]
+            isOneToOne: false
+            referencedRelation: "lumi_tasks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       lumi_tasks: {
         Row: {
           created_at: string

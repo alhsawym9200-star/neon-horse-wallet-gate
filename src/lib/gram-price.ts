@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 /** GRAM is the native TON asset on STON.fi (the DEX that prices the coin); NEIGH (NEIGH) is the in-game coin's market. */
 const STON_ASSET = "https://api.ston.fi/v1/assets/";
 export const GRAM_ADDRESS = "EQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAM9c";
-export const COIN_ADDRESS = "EQA2kCVNwVsil2EM2mB0SkXytxCqQjS4mttjDpnXmwG9T6bO";
+export const COIN_ADDRESS = "EQB9rFI92eYlakDHzgn9bYwhqwGTRejWZ-78QDx5ASZlk6Ha";
 
 export const GRAM_SWAP_URL =
   `https://app.ston.fi/swap?chartVisible=false&ft=${GRAM_ADDRESS}&tt=${COIN_ADDRESS}&fa=%221%22`;

@@ -4,8 +4,8 @@ import { COIN_ADDRESS, GRAM_ADDRESS, GRAM_SWAP_URL, fetchPrices, pricesQuery } f
 afterEach(() => vi.unstubAllGlobals());
 
 describe("NEIGH market configuration", () => {
-  it("uses the canonical Hipo token contract for prices and swaps", async () => {
-    const address = "EQA2kCVNwVsil2EM2mB0SkXytxCqQjS4mttjDpnXmwG9T6bO";
+  it("uses the selected Tony McDuck token contract for prices and swaps", async () => {
+    const address = "EQB9rFI92eYlakDHzgn9bYwhqwGTRejWZ-78QDx5ASZlk6Ha";
     expect(COIN_ADDRESS).toBe(address);
     const fetchMock = vi.fn(async (url: string) => new Response(JSON.stringify({
       asset: { dex_price_usd: url.endsWith(address) ? "0.004" : "2" },

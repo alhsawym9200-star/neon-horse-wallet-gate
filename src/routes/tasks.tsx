@@ -1,6 +1,11 @@
 import { createFileRoute, useHydrated } from "@tanstack/react-router";
 import { ArrowRight, BadgeCheck, Timer } from "@/components/flint/SamuraiIcons";
 import { useEffect, useState } from "react";
+import { useMutation } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { missionVisit } from "@/lib/task-visits.functions";
+import { getWebApp } from "@/lib/telegram";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { FlintShell } from "@/components/flint/FlintShell";
 import { Chip, FlintKicker } from "@/components/flint/primitives";
@@ -45,7 +50,7 @@ function TasksPage() {
           <FlintKicker>NEON HORSE / MISSIONS</FlintKicker>
           <h1 className="flint-title mt-2 text-4xl">Your next<br />mission.</h1>
           <p className="mt-2 text-xs opacity-85">
-            {left === 0 ? "All missions completed" : `${left} open · ${reward} ${COIN_SYMBOL} per mission`}
+            {TASKS.length === 0 ? "Missions are loading…" : left === 0 ? "All missions completed" : `${left} open · ${reward} ${COIN_SYMBOL} per mission`}
           </p>
         </div>
       </section>
@@ -67,6 +72,7 @@ function TasksPage() {
         </Chip>
       </div>
 
+      <p className="mt-4 text-xs text-muted-foreground">Bot missions: Open → Verify → Claim once. Verify checks the recorded opening, not messages sent inside another bot.</p>
       <ul className="mt-4 grid gap-3" data-flint-enter>
         {TASKS.map((task, index) => (
           <QuestCard
@@ -83,7 +89,7 @@ function TasksPage() {
   );
 }
 
-type Phase = "idle" | "checking" | "ready";
+type Phase = "idle" | "opened" | "checking" | "ready";
 
 function QuestCard({
   task,
@@ -99,12 +105,18 @@ function QuestCard({
   onComplete: () => void;
 }) {
   const [phase, setPhase] = useState<Phase>("idle");
+  const visit = useServerFn(missionVisit);
+  const visitMutation = useMutation({
+    mutationFn: (action: "open" | "verify") => visit({ data: { initData: getWebApp()?.initData ?? "", taskId: task.id, action } }),
+    onSuccess: (result, action) => setPhase(result.verified ? "ready" : action === "open" ? "opened" : "idle"),
+    onError: () => toast.error("Open the bot and wait a few seconds, then try Verify again."),
+  });
 
   useEffect(() => {
-    if (phase !== "checking") return;
+    if (phase !== "checking" || task.kind === "app") return;
     const id = setTimeout(() => setPhase("ready"), 6000);
     return () => clearTimeout(id);
-  }, [phase]);
+  }, [phase, task.kind]);
 
   const onClick = () => {
     haptic("light");
@@ -112,6 +124,12 @@ function QuestCard({
     if (phase === "ready") {
       onComplete();
       haptic("heavy");
+      return;
+    }
+    if (task.kind === "app") {
+      if (phase === "opened") { visitMutation.mutate("verify"); return; }
+      openTelegramLink(task.url);
+      visitMutation.mutate("open");
       return;
     }
     openTelegramLink(task.url);
@@ -139,7 +157,7 @@ function QuestCard({
       <Button
         type="button"
         onClick={onClick}
-        disabled={done || phase === "checking" || reward <= 0}
+        disabled={done || phase === "checking" || visitMutation.isPending || reward <= 0}
         className={
           done
             ? "h-10 shrink-0 rounded-xl border border-success/30 bg-success/15 px-3.5 text-xs font-bold text-success shadow-none"
@@ -147,7 +165,7 @@ function QuestCard({
         }
         data-ready={phase === "ready" && !done}
       >
-        {done ? <><BadgeCheck className="h-3.5 w-3.5" /> Done</> : phase === "checking" ? <><Timer className="h-3.5 w-3.5 animate-pulse" /> Checking</> : phase === "ready" ? "Claim" : <>Open <ArrowRight className="h-3.5 w-3.5" /></>}
+        {done ? <><BadgeCheck className="h-3.5 w-3.5" /> Done</> : visitMutation.isPending ? "Checking…" : phase === "opened" ? "Verify" : phase === "checking" ? <><Timer className="h-3.5 w-3.5 animate-pulse" /> Checking</> : phase === "ready" ? "Claim" : <>Open <ArrowRight className="h-3.5 w-3.5" /></>}
       </Button>
     </li>
   );

@@ -83,6 +83,11 @@ export async function performMiningAction(data: {
       .eq("id", data.taskId ?? "")
       .maybeSingle();
     if (!task) throw new Error("Task is no longer available.");
+    if ((await readPlayer(user.id)).state.completedTasks.includes(task.id)) return (await readPlayer(user.id)).state;
+    if (task.kind === "app") {
+      const { data: visit } = await supabaseAdmin.from("lumi_task_visits").select("verified_at").eq("player_id", user.id).eq("task_id", task.id).maybeSingle();
+      if (!visit?.verified_at) throw new Error("Open the bot, then Verify before Claim.");
+    }
     if (task.kind !== "app") {
       if (!/^https:\/\/t\.me\/[A-Za-z0-9_]+$/.test(task.url))
         throw new Error("This task needs a public Telegram username for verification.");

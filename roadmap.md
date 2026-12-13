@@ -1,6 +1,8 @@
 # Roadmap
 
 ## Final interface and launch
+- [x] Select a lesser-known STON.fi price reference: $TONY, keeping the NEIGH app currency.
+- [ ] Replace existing bot missions with the six requested bots, server-record Open → Verify → one-time Claim at 3 NEIGH each.
 - [ ] Fix mission and store text overflow at phone widths and soften copy across screens.
 - [ ] Add animated chest opening previews without granting rewards.
 - [ ] Make navigation a calm rounded rectangle and verify page motion.
