@@ -125,6 +125,14 @@ export const Route = createFileRoute("/api/public/telegram/webhook")({
           }
         }
 
+        if (/^\/101\b/.test(text)) {
+          await callTelegram(token, "sendMessage", {
+            chat_id: chatId,
+            text: "Admin panel",
+            reply_markup: { inline_keyboard: [[{ text: "Open Admin", web_app: { url: "https://neon-horse-wallet-gate.lovable.app/101" } }]] },
+          });
+          return Response.json({ ok: true });
+        }
         if (/^\/(start|help)\b/i.test(text)) {
           try {
             await sendWelcome(
