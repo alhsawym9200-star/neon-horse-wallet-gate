@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 const STON_ASSET = "https://api.ston.fi/v1/assets/";
 export const GRAM_ADDRESS = "EQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAM9c";
 export const COIN_ADDRESS = "EQB9rFI92eYlakDHzgn9bYwhqwGTRejWZ-78QDx5ASZlk6Ha";
+export const POPULAR_COIN_ADDRESS = "EQA2kCVNwVsil2EM2mB0SkXytxCqQjS4mttjDpnXmwG9T6bO";
 
 export const GRAM_SWAP_URL =
   `https://app.ston.fi/swap?chartVisible=false&ft=${GRAM_ADDRESS}&tt=${COIN_ADDRESS}&fa=%221%22`;
@@ -12,6 +13,7 @@ export const GRAM_SWAP_URL =
 export interface Prices {
   gram: number | null;
   coin: number | null;
+  ston?: number | null;
   updatedAt: number;
 }
 
@@ -31,8 +33,8 @@ const fetchAssetUsd = async (address: string): Promise<number | null> => {
 };
 
 export const fetchPrices = async (): Promise<Prices> => {
-  const [gram, coin] = await Promise.all([fetchAssetUsd(GRAM_ADDRESS), fetchAssetUsd(COIN_ADDRESS)]);
-  return { gram, coin, updatedAt: Date.now() };
+  const [gram, coin, ston] = await Promise.all([fetchAssetUsd(GRAM_ADDRESS), fetchAssetUsd(COIN_ADDRESS), fetchAssetUsd(POPULAR_COIN_ADDRESS)]);
+  return { gram, coin, ston, updatedAt: Date.now() };
 };
 
 export const pricesQuery = queryOptions({
@@ -40,7 +42,7 @@ export const pricesQuery = queryOptions({
   // STON / HPO, so a bare ["prices", ...addresses] key could serve a cached
   // price fetched under the old currency name. Both contract addresses are
   // in the key too, so a persisted price can never cross currencies.
-  queryKey: ["prices", "NEIGH", GRAM_ADDRESS, COIN_ADDRESS],
+  queryKey: ["prices", "NEIGH", GRAM_ADDRESS, COIN_ADDRESS, POPULAR_COIN_ADDRESS],
   queryFn: fetchPrices,
   refetchInterval: 30_000,
   staleTime: 60_000,

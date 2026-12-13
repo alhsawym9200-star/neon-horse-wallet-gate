@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Final interface and launch
+- [ ] Show popular STON market price beside $TONY without creating new user balances.
 - [x] Select a lesser-known STON.fi price reference: $TONY, keeping the NEIGH app currency.
 - [ ] Replace existing bot missions with the six requested bots, server-record Open → Verify → one-time Claim at 3 NEIGH each.
 - [ ] Fix mission and store text overflow at phone widths and soften copy across screens.

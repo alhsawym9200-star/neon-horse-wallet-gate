@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { COIN_ADDRESS, GRAM_ADDRESS, GRAM_SWAP_URL, fetchPrices, pricesQuery } from "./gram-price";
+import { COIN_ADDRESS, GRAM_ADDRESS, GRAM_SWAP_URL, fetchPrices, pricesQuery, POPULAR_COIN_ADDRESS } from "./gram-price";
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -19,6 +19,6 @@ describe("NEIGH market configuration", () => {
   });
 
   it("isolates persisted prices by currency and asset contracts", () => {
-    expect(pricesQuery.queryKey).toEqual(["prices", "NEIGH", GRAM_ADDRESS, COIN_ADDRESS]);
+    expect(pricesQuery.queryKey).toEqual(["prices", "NEIGH", GRAM_ADDRESS, COIN_ADDRESS, POPULAR_COIN_ADDRESS]);
   });
 });

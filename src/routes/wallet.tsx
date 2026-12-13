@@ -194,6 +194,13 @@ function WalletPage() {
       </section>
 
       {/* Verification fee as a ticket stub — the 0.5 TON fee is the hero here. */}
+      <section className="flint-card mt-3 p-4" aria-label="STON.fi markets">
+        <p className="text-xs font-semibold text-muted-foreground">STON.fi · live market prices</p>
+        <div className="mt-3 grid grid-cols-2 gap-3">
+          <div className="min-w-0"><p className="font-bold">$TONY</p><p className="break-words text-sm">{prices.coin ? `$${prices.coin.toPrecision(5)}` : "Price unavailable"}</p><p className="mt-1 text-[10px] text-muted-foreground">NEIGH price reference · low liquidity</p></div>
+          <div className="min-w-0"><p className="font-bold">STON</p><p className="break-words text-sm">{prices.ston ? formatUsd(prices.ston) : "Price unavailable"}</p><p className="mt-1 text-[10px] text-muted-foreground">Popular market · display only</p></div>
+        </div>
+      </section>
       <section className="flint-fee-stub" data-flint-enter>
         <div className="flint-fee-stub-main">
           <p className="flex items-center gap-1.5 text-[10px] font-bold tracking-[0.2em] text-muted-foreground">
