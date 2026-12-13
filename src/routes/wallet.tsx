@@ -546,7 +546,7 @@ function WithdrawSheet({
 
       {error && <p className="mt-3 text-center text-sm text-destructive">{error}</p>}
 
-      {false && check.nextStep === "fee" && (
+      {check.nextStep === "fee" && (
         <>
           <p className="mt-3 text-center text-xs text-muted-foreground">
             Wallet: {address ? shortAddress(address) : "Not connected"}
