@@ -1,0 +1,41 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797133878789,
+      "tag": "0000_user_roles",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797133889420,
+      "tag": "0001_source_01_gemston_fn",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797133892303,
+      "tag": "0002_source_02_stone",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797133894902,
+      "tag": "0003_source_03_lumi",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797133905060,
+      "tag": "0004_source_04_shop",
+      "breakpoints": true
+    }
+  ]
+}
