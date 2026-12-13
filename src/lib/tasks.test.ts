@@ -1,15 +1,7 @@
-import { describe, expect, it } from "vitest";
+import { expect,it } from "vitest";
 import { TASKS } from "./tasks";
-
-describe("UTYA tasks", () => {
-  it("removes Play Talon and includes all requested Ceyo and Oraien community tasks", () => {
-    expect(
-      TASKS.some((t) => t.id === "open-talon" || t.title.toLowerCase().includes("talon")),
-    ).toBe(false);
-    const urls = TASKS.map((t) => t.url);
-    expect(urls).toContain("https://t.me/ceyomini");
-    expect(urls).toContain("https://t.me/Ceyominibot?startapp");
-    expect(urls).toContain("https://t.me/oraien");
-    expect(TASKS).toHaveLength(3);
-  });
+it("keeps only NeonHorseClub and the six requested separate bot missions",()=>{
+ expect(TASKS.filter(t=>t.kind!=="app").map(t=>t.url)).toEqual(["https://t.me/NeonHorseClub"]);
+ expect(TASKS.filter(t=>t.kind==="app").map(t=>t.url)).toEqual(["https://t.me/StoneMineAppBot","https://t.me/StallionBetBot","https://t.me/NeonStallionBot","https://t.me/SilverStallionBot","https://t.me/IronStallionBot","https://t.me/OddsX_ArenaBot"]);
+ expect(new Set(TASKS.map(t=>t.id)).size).toBe(7);
 });

@@ -3,7 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import type { GramTask } from "@/lib/tasks";
 export const useTasks = () => {
   const query = useQuery({
-    queryKey: ["lumi-tasks"],
+    queryKey: ["lumi-tasks", "neon-missions-v2"],
     queryFn: async () => {
       const { data, error } = await supabase
         .from("lumi_tasks")

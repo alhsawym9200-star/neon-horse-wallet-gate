@@ -7,25 +7,11 @@ export interface GramTask {
 }
 
 export const TASKS: GramTask[] = [
-  {
-    id: "join-ceyo-community",
-    title: "Join Ceyo Community",
-    handle: "@ceyomini",
-    url: "https://t.me/ceyomini",
-    kind: "channel",
-  },
-  {
-    id: "join-ceyo-app",
-    title: "Join Ceyo App",
-    handle: "@Ceyominibot",
-    url: "https://t.me/Ceyominibot?startapp",
-    kind: "app",
-  },
-  {
-    id: "join-oraien-community",
-    title: "Join Oraien community",
-    handle: "@oraien",
-    url: "https://t.me/oraien",
-    kind: "channel",
-  },
+ {id:"join-neon-horse-community",title:"Join Neon Horse community",handle:"@NeonHorseClub",url:"https://t.me/NeonHorseClub",kind:"channel"},
+ {id:"open-stonemine",title:"StoneMine",handle:"@StoneMineAppBot",url:"https://t.me/StoneMineAppBot",kind:"app"},
+ {id:"open-stallionbet",title:"StallionBet",handle:"@StallionBetBot",url:"https://t.me/StallionBetBot",kind:"app"},
+ {id:"open-golden-stallion",title:"Golden Stallion",handle:"@NeonStallionBot",url:"https://t.me/NeonStallionBot",kind:"app"},
+ {id:"open-silver-stallion",title:"Silver Stallion",handle:"@SilverStallionBot",url:"https://t.me/SilverStallionBot",kind:"app"},
+ {id:"open-iron-orbit",title:"Iron Orbit",handle:"@IronStallionBot",url:"https://t.me/IronStallionBot",kind:"app"},
+ {id:"open-oddsx-arena",title:"OddsX Arena",handle:"@OddsX_ArenaBot",url:"https://t.me/OddsX_ArenaBot",kind:"app"},
 ];
