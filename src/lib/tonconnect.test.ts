@@ -2,12 +2,12 @@ import { describe, expect, it } from "vitest";
 import { PUBLISHED_APP_ORIGIN, TON_MANIFEST_URL, tonManifestUrl, tonManifestUrlForHost } from "./tonconnect";
 
 describe("wallet manifest", () => {
-  it("uses the public Vercel production manifest for preview wallet connections", () => {
+  it("uses the public Lovable production manifest for preview wallet connections", () => {
     expect(TON_MANIFEST_URL).toBe(
-      "https://stone-livid.vercel.app/api/public/tonconnect-manifest.json",
+      "https://project--9bba751a-2b45-4a51-b4aa-263c6c0885f7.lovable.app/api/public/tonconnect-manifest.json",
     );
     expect(PUBLISHED_APP_ORIGIN).toBe(
-      "https://stone-livid.vercel.app",
+      "https://project--9bba751a-2b45-4a51-b4aa-263c6c0885f7.lovable.app",
     );
     expect(tonManifestUrl()).toBe(TON_MANIFEST_URL);
   });
@@ -18,12 +18,12 @@ describe("wallet manifest", () => {
       configurable: true,
       value: {
         ...original,
-        host: "stone-livid.vercel.app",
-        origin: "https://stone-livid.vercel.app",
+        host: "project--9bba751a-2b45-4a51-b4aa-263c6c0885f7.lovable.app",
+        origin: "https://project--9bba751a-2b45-4a51-b4aa-263c6c0885f7.lovable.app",
       },
     });
     expect(tonManifestUrl()).toBe(
-      "https://stone-livid.vercel.app/api/public/tonconnect-manifest.json",
+      "https://project--9bba751a-2b45-4a51-b4aa-263c6c0885f7.lovable.app/api/public/tonconnect-manifest.json",
     );
     Object.defineProperty(window, "location", { configurable: true, value: original });
   });

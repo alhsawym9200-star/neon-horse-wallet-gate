@@ -240,7 +240,7 @@ function GamesPage() {
       <div className="luck7-hero-top">
         <div>
           <FlintKicker>NEON HORSE / LUCK — VOL. 07</FlintKicker>
-          <FlintTitle className="mt-2 text-5xl">FEEL<br />LUCKY?</FlintTitle>
+          <FlintTitle className="mt-2 text-5xl">A little<br />luck awaits.</FlintTitle>
           <p className="mt-2 max-w-xs text-sm opacity-85">Six vaults. One wheel. NEIGH and GRAM inside — up to {BOX_DAILY_CAP} NEIGH and {GRAM_DAILY_CAP} GRAM every day.</p>
         </div>
         <img src={FLINT_CHARACTERS.imperial.url} alt="Imperial Samurai Horse emblem" className="luck7-hero-avatar" />
@@ -353,7 +353,7 @@ function GamesPage() {
     <div className="luck7-stage-head" data-flint-enter>
       <div>
         <FlintKicker>Pick a vault</FlintKicker>
-        <h2 className="font-display mt-1 text-3xl">SIX VAULTS.<br />ONE WINNER — YOU.</h2>
+        <h2 className="font-display mt-1 text-3xl">Six chests.<br />Find your next surprise.</h2>
       </div>
       <span className="luck7-ticket-pill"><Ticket className="size-3.5" />{state.tickets} tickets</span>
     </div>

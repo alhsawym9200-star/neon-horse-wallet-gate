@@ -70,3 +70,21 @@
 
 /* Rounded liquid-glass store surfaces match the shared iOS shell. */
 .shop8-deal, .shop8-card, .shop8-wide, .shop8-step { border-radius:28px; background:color-mix(in oklab,var(--background) 68%,transparent); backdrop-filter:blur(14px) saturate(1.15); border-color:color-mix(in oklab,var(--foreground) 16%,transparent); }
+.shop8-head { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.7fr); align-items:start; }
+.shop8-head h1 { font-size:28px; }
+.shop8-head p { min-width:0; overflow-wrap:anywhere; }
+.shop8-deal, .shop8-wide { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1fr); }
+.shop8-deal-body, .shop8-wide-body { padding:14px 12px; }
+.shop8-deal-body > p:first-child, .shop8-wide-body > p:first-child { display:grid; grid-template-columns:minmax(0,1fr); gap:6px; }
+.shop8-save { width:fit-content; letter-spacing:.02em; }
+.shop8-deal h2 { font-size:22px; overflow-wrap:anywhere; }
+.shop8-deal-list li { align-items:flex-start; }
+.shop8-deal-list svg { flex-shrink:0; margin-top:2px; }
+.shop8-deal-foot, .shop8-card-foot, .shop8-wide .shop8-card-foot { display:grid; grid-template-columns:minmax(0,1fr); gap:6px; }
+.shop8-section-head { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; }
+.shop8-section-head h2 { font-size:22px; }
+.shop8-section-head p { text-align:right; }
+.shop8-card { flex-basis:228px; }
+.shop8-card h3 { overflow-wrap:anywhere; }
+.shop8-deal .flint-big-button, .shop8-wide .flint-big-button, .shop8-card .flint-big-button { font-size:12px; padding:10px; min-height:48px; height:auto; gap:5px; white-space:normal; }
+.shop8-deal .flint-big-button svg, .shop8-wide .flint-big-button svg { width:15px; height:15px; flex-shrink:0; }

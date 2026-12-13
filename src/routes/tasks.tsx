@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useHydrated } from "@tanstack/react-router";
 import { ArrowRight, BadgeCheck, Timer } from "@/components/flint/SamuraiIcons";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -28,7 +28,9 @@ export const Route = createFileRoute("/tasks")({
 function TasksPage() {
   const reward = TASK_REWARD_FLNT;
   const { state, ready, completeTaskReward } = useMining();
-  const { tasks: TASKS } = useTasks();
+  const { tasks } = useTasks();
+  const hydrated = useHydrated();
+  const TASKS = hydrated ? tasks : [];
   // Mirrored query data can differ between SSR and the first browser render.
   // Keep completion markers at the server default until the client is ready.
   const completedTasks = ready ? state.completedTasks : [];
@@ -52,7 +54,7 @@ function TasksPage() {
       <div className="mt-5 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3" data-flint-enter>
         <div className="flint-stamp-row">
           {TASKS.map((task, i) => {
-            const done = state.completedTasks.includes(task.id);
+            const done = completedTasks.includes(task.id);
             return (
               <span key={task.id} className={`flint-stamp ${done ? "flint-stamp-done" : ""}`} aria-label={done ? `${task.title} done` : task.title}>
                 {done ? <BadgeCheck className="size-4" /> : i + 1}
@@ -72,7 +74,7 @@ function TasksPage() {
             task={task}
             reward={reward}
             character={FLINT_CAST[index % FLINT_CAST.length] ?? 'hero'}
-            done={state.completedTasks.includes(task.id)}
+            done={completedTasks.includes(task.id)}
             onComplete={() => completeTaskReward(task.id, reward)}
           />
         ))}

@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, Link } from '@tanstack/react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
 import { useTonConnectUI, useTonAddress } from '@tonconnect/ui-react';
@@ -194,7 +194,7 @@ function ShopPage() {
     <header className="shop8-head" data-flint-enter>
       <div>
         <FlintKicker>NEON HORSE / TON STORE</FlintKicker>
-        <h1 className="font-display mt-2">STOCK UP.<br />WIN BIG.</h1>
+        <h1 className="font-display mt-2">Gear up.<br />Ride onward.</h1>
       </div>
       <p className="max-w-[140px] text-right text-xs leading-relaxed text-muted-foreground">Paid with TON.<br />Delivered after verified payment.</p>
     </header>
@@ -265,7 +265,7 @@ function ShopPage() {
           <div className="mt-3">{buyButton('gold-bundle', false)}</div>
         </div>
       </article>
-      <p className="mt-3 text-xs leading-relaxed text-muted-foreground">Single boxes — Wooden to Mythic, tickets or TON — live on the <a className="font-bold text-primary underline" href="/games">Luck page</a>.</p>
+      <p className="mt-3 text-xs leading-relaxed text-muted-foreground">Single boxes — Wooden to Mythic, tickets or TON — live on the <Link className="font-bold text-primary underline" to="/games">Luck page</Link>.</p>
     </section>
 
     {/* ===== HOW IT WORKS ===== */}

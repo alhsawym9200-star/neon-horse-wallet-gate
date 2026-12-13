@@ -60,3 +60,6 @@ use the editor.
 
 - Arcade cover pointers show captured gameplay, not collectible art, so players can inspect each game before opening it.
 - Game covers use the public published asset URL from initial render, with a same-origin retry, so preview failures before hydration cannot strand images.
+
+- ChestArtwork previews are local visual-only toggles; actual rewards remain behind the existing server-confirmed open flow.
+- Bot welcome photos use a dedicated JPEG pointer so Telegram receives valid photo bytes, separate from transparent WebP page artwork.
