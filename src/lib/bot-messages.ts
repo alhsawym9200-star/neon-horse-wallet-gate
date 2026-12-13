@@ -101,13 +101,13 @@ export const buildStartMessage = (
   const name = firstName.trim() ? `, ${escapeHtml(firstName.trim())}` : "";
   const post = postForDay(date);
   const lines = [
-    `<b>أهلًا${name} في NEON HORSE — عالم حصان الساموراي.</b>`,
+    `<b>Hello${name}, welcome to NEON HORSE — the world of the Samurai Horse.</b>`,
     "",
-    "حارسا البوابة في انتظارك: قابل خيول الساموراي بدروع الجليد والنار والعاصفة والظل.",
-    `افتح مهام NeonHorseClub والبوتات الستة، وابدأ التعدين كل ساعتين، واجمع ${COIN_SYMBOL} داخل التطبيق، واستكشف Lucky Spin وصناديق الحظ ومقتنيات الخيول.`,
-    "مكافآت الحظ احتمالية ولها حدود يومية؛ الرصيد داخل التطبيق ليس وعدًا بدفع نقدي.",
+    "The gatekeepers are waiting for you: meet the Samurai Horses in their armor of ice, fire, storm and shadow.",
+    `Open the NeonHorseClub missions and the six bots, start mining every two hours, collect ${COIN_SYMBOL} inside the app, and explore Lucky Spin, the Luck Boxes and the Horse Collectibles.`,
+    "Luck rewards are chance-based with daily limits; your in-app balance is not a promise of cash payout.",
     "",
-    "اضغط <b>Enter NEON HORSE</b> وابدأ رحلتك مع حصان الساموراي، أو انضم للكوميونتي من الأزرار التالية.",
+    "Tap <b>Enter NEON HORSE</b> and start your journey with the Samurai Horse, or join the community from the buttons below.",
   ];
   if (referrerId != null) lines.push("", "You joined through a friend's invite.");
   const keyboard: BotKeyboard = [
@@ -135,7 +135,7 @@ export const buildStartMessage = (
 
 /** Shown when someone writes anything other than /start. */
 export const buildHintMessage = (): { text: string; keyboard: BotKeyboard } => ({
-  text: `اكتب <b>/start</b> للدخول إلى عالم حصان الساموراي NEON HORSE، أو اضغط الزر التالي.`,
+  text: `Send <b>/start</b> to enter the NEON HORSE Samurai Horse world, or tap the button below.`,
   keyboard: [[{ text: "Open the app", style: "success", url: APP_LINK }]],
 });
 
