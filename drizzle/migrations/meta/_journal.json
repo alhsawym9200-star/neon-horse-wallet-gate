@@ -36,6 +36,48 @@
       "when": 1797133905060,
       "tag": "0004_source_04_shop",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797133996215,
+      "tag": "0005_source_05_ton_shop",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797134004479,
+      "tag": "0006_source_06_arcade",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797134016516,
+      "tag": "0007_source_07_games",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797134027114,
+      "tag": "0008_source_08_video",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797134034395,
+      "tag": "0009_source_09_shop_check",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797134068409,
+      "tag": "0010_shop_ton_nano_required",
+      "breakpoints": true
     }
   ]
 }

@@ -1,0 +1,1 @@
+ALTER TABLE public.lumi_shop_orders ALTER COLUMN ton_nano SET NOT NULL;

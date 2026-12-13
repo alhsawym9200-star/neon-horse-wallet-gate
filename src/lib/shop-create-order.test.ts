@@ -103,7 +103,7 @@ describe("createOrder (regression: 'Could not create purchase')", () => {
 
 describe("lumi_shop_orders product CHECK migration", () => {
   it("a migration drops the stale product allowlist", () => {
-    const dir = join(process.cwd(), "supabase", "migrations");
+    const dir = join(process.cwd(), "drizzle", "migrations");
     const files = readdirSync(dir).filter((f) => f.endsWith(".sql")).sort();
     const drops = files.filter((f) => {
       const sql = readFileSync(join(dir, f), "utf8");

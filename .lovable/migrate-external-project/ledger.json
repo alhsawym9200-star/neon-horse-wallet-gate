@@ -1,62 +1,10 @@
-{
-  "source": "github",
-  "repository": "https://github.com/elgiza2/repo-awaiting-cues.git",
-  "capabilities": [
-    {
-      "capability": "code",
-      "source": "TanStack Start + React 19 + Tailwind v4 app",
-      "outcome": "migrate",
-      "status": "verified",
-      "next_action": "All routes, components, assets, and tests migrated and rebranded to STONE / FLINT (FLNT)"
-    },
-    {
-      "capability": "schema",
-      "source": "Supabase tables gemston_players, gemston_verified_withdrawals, gemston_referral_rewards and RPCs",
-      "outcome": "preserve",
-      "status": "verified",
-      "next_action": "Already present in linked Supabase database"
-    },
-    {
-      "capability": "records",
-      "source": "Linked Supabase database",
-      "outcome": "preserve",
-      "status": "verified",
-      "next_action": "Using existing linked database tables without modifying live rows"
-    },
-    {
-      "capability": "auth_identities",
-      "source": "Telegram WebApp initData HMAC verification",
-      "outcome": "migrate",
-      "status": "verified",
-      "next_action": "Verified HMAC initData validation via unit tests and saved TELEGRAM_BOT_TOKEN secret"
-    },
-    {
-      "capability": "webhooks",
-      "source": "POST /api/public/telegram/webhook",
-      "outcome": "migrate",
-      "status": "verified",
-      "next_action": "Webhook registered on @Noveaibot pointing to /api/public/telegram/webhook"
-    },
-    {
-      "capability": "external_providers",
-      "source": "STON.fi price API (FLNT & TON/GRAM), TON Connect, Telegram Bot API",
-      "outcome": "migrate",
-      "status": "verified",
-      "next_action": "Live FLNT price from STON.fi, community https://t.me/stonerno, bot @Noveaibot, Monetag zone 12137490"
-    },
-    {
-      "capability": "secrets",
-      "source": "TELEGRAM_BOT_TOKEN",
-      "outcome": "migrate",
-      "status": "verified",
-      "next_action": "Stored securely via secrets--set_secret"
-    },
-    {
-      "capability": "verification",
-      "source": "Build, Vitest tests, Telegram webhook registration, live preview check",
-      "outcome": "verify",
-      "status": "verified",
-      "next_action": "Build OK, 38/38 unit tests passing, 0 broken images, webhook set on @Noveaibot"
-    }
-  ]
-}
+{"source":"code-archive utya-miner.zip","capabilities":[
+{"capability":"code","source":"TanStack Start app (STONE / FLINT Telegram mini app)","outcome":"migrate","status":"done","next_action":"none"},
+{"capability":"schema","source":"supabase/migrations (stone_*, lumi_* tables, RPCs)","outcome":"migrate","status":"done","next_action":"none; user_roles added because lumi_is_admin needs it"},
+{"capability":"records","source":"old backend database","outcome":"migrate","status":"pending","next_action":"user exports CSV/JSON of lumi_* tables"},
+{"capability":"auth_identities","source":"Telegram initData (players keyed by Telegram id)","outcome":"migrate","status":"pending","next_action":"needs TELEGRAM_BOT_TOKEN to verify"},
+{"capability":"webhooks","source":"/api/public/telegram/webhook, /api/public/ads/postback, /api/public/jobs/daily-post","outcome":"preserve","status":"pending","next_action":"re-point bot webhook and Monetag postback after publish"},
+{"capability":"external_providers","source":"Telegram Bot API, TON Connect, STON.fi, Monetag","outcome":"preserve","status":"pending","next_action":"secrets"},
+{"capability":"secrets","source":"TELEGRAM_BOT_TOKEN, TELEGRAM_ADMIN_IDS, TELEGRAM_BOT_LABEL, MONETAG_POSTBACK_SECRET","outcome":"preserve","status":"pending","next_action":"user adds via secure form"},
+{"capability":"cutover","source":"MINI_APP_URL / TON manifest host stone-livid.vercel.app","outcome":"preserve","status":"pending","next_action":"switch to Lovable URL once published, if desired"},
+{"capability":"verification","source":"build, 249 tests, preview","outcome":"verify","status":"in_progress","next_action":"live Telegram/TON checks after secrets"}]}

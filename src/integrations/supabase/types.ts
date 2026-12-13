@@ -21,6 +21,7 @@ export type Database = {
           id: string
           placement: string
           player_id: number
+          used_game_run: string | null
           zone_id: string
         }
         ComputedFields: never
@@ -30,6 +31,7 @@ export type Database = {
           id?: string
           placement: string
           player_id: number
+          used_game_run?: string | null
           zone_id?: string
         }
         Update: {
@@ -38,6 +40,7 @@ export type Database = {
           id?: string
           placement?: string
           player_id?: number
+          used_game_run?: string | null
           zone_id?: string
         }
         Relationships: [
@@ -234,8 +237,9 @@ export type Database = {
           player_id: number
           product: string
           reward: NonNullable<Json>
-          stars: number
+          stars: number | null
           status: string
+          ton_nano: number
           updated_at: string
         }
         ComputedFields: never
@@ -246,8 +250,9 @@ export type Database = {
           player_id: number
           product: string
           reward: NonNullable<Json>
-          stars: number
+          stars?: number | null
           status?: string
+          ton_nano: number
           updated_at?: string
         }
         Update: {
@@ -257,8 +262,9 @@ export type Database = {
           player_id?: number
           product?: string
           reward?: NonNullable<Json>
-          stars?: number
+          stars?: number | null
           status?: string
+          ton_nano?: number
           updated_at?: string
         }
         Relationships: [
@@ -495,17 +501,21 @@ export type Database = {
         Args: { p_game: string; p_player: number; p_seed: number }
         Returns: string
       }
+      lumi_begin_video: {
+        Args: { p_ad: string; p_game: string; p_player: number; p_seed: number }
+        Returns: string
+      }
       lumi_confirm_ad: { Args: { p_view: string }; Returns: boolean }
       lumi_credit_referrals: {
         Args: { p_coin_price: number; p_referrer: number }
         Returns: number
       }
-      lumi_deliver_shop: {
+      lumi_deliver_ton_shop: {
         Args: {
           p_charge: string
+          p_nano: number
           p_order: string
           p_player: number
-          p_stars: number
         }
         Returns: boolean
       }
