@@ -148,6 +148,7 @@ function AdminPage() {
           </Button>
         </div>
       )}
+      {query.data && <section className="mb-5 rounded-2xl border border-border p-4"><h2 className="font-bold">Withdrawal review requests</h2><p className="text-xs text-muted-foreground">Review only — no automatic payout or balance deduction.</p>{query.data.withdrawalReviews.map(request=><div key={request.id} className="mt-3 border-t border-border pt-3 text-sm"><p>{request.player_id} · {request.amount} {request.asset}</p><p className="break-all text-xs text-muted-foreground">{request.wallet}</p></div>)}</section>}
       {query.data && (
         <>
           <section className="grid grid-cols-2 gap-4 border-y border-border py-5">

@@ -359,6 +359,37 @@ export type Database = {
           },
         ]
       }
+      lumi_withdrawal_reviews: {
+        Row: {
+          amount: number
+          asset: string
+          created_at: string
+          id: string
+          player_id: number
+          status: string
+          wallet: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          asset: string
+          created_at?: string
+          id?: string
+          player_id: number
+          status?: string
+          wallet: string
+        }
+        Update: {
+          amount?: number
+          asset?: string
+          created_at?: string
+          id?: string
+          player_id?: number
+          status?: string
+          wallet?: string
+        }
+        Relationships: []
+      }
       stone_players: {
         Row: {
           created_at: string

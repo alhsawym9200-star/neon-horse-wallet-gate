@@ -1,12 +1,15 @@
 # Roadmap
 
 ## Final interface and launch
-- [ ] Show popular STON market price beside $TONY without creating new user balances.
+- [x] Add distinct animated page backgrounds and two new mounted samurai gate guardians.
+- [x] Match dock colors to the armor cast and verify visible motion.
+- [x] Audit payment destination and add admin-only withdrawal review requests (real transfer needs owner wallet approval).
+- [x] Show popular STON market price beside $TONY without creating new user balances.
 - [x] Select a lesser-known STON.fi price reference: $TONY, keeping the NEIGH app currency.
-- [ ] Replace existing bot missions with the six requested bots, server-record Open → Verify → one-time Claim at 3 NEIGH each.
-- [ ] Fix mission and store text overflow at phone widths and soften copy across screens.
-- [ ] Add animated chest opening previews without granting rewards.
-- [ ] Make navigation a calm rounded rectangle and verify page motion.
+- [x] Replace existing bot missions with the six requested bots, server-record Open → Verify → one-time Claim at 3 NEIGH each.
+- [x] Fix mission and store text overflow at phone widths and soften copy across screens.
+- [x] Add animated chest opening previews without granting rewards.
+- [x] Make navigation a calm rounded rectangle and verify page motion.
 - [ ] Update app, wallet and bot photo links; publish and verify public reachability.
 - [ ] Update Telegram webhook/menu and verify a real photo welcome delivery.
 

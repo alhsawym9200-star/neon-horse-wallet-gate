@@ -11,7 +11,7 @@ import {
   LoaderCircle,
 } from "@/components/flint/SamuraiIcons";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { FlintShell } from "@/components/flint/FlintShell";
 import { BigButton, Chip, FlintKicker, FlintSheet } from "@/components/flint/primitives";
@@ -20,6 +20,7 @@ import { GramIcon } from "@/components/gram/GramIcon";
 import { SamuraiHorseIcon } from "@/components/flint/SamuraiHorseIcon";
 import { Button } from "@/components/ui/button";
 import { recordWithdrawalLinkAd } from "@/lib/ads.functions";
+import { requestWithdrawalReview } from "@/lib/withdrawal-review.functions";
 import { WITHDRAWAL_AD_URL } from "@/lib/ads";
 import { useMining } from "@/hooks/use-mining";
 import { useReferrals } from "@/hooks/use-referrals";
@@ -430,6 +431,12 @@ function WithdrawSheet({
     purchasedServer,
     adsWatched,
   });
+  const review = useServerFn(requestWithdrawalReview);
+  const reviewMutation = useMutation({
+    mutationFn: () => review({data:{initData:getWebApp()?.initData ?? "",asset,wallet:address}}),
+    onSuccess:()=>toast.success("Request sent to admin for review. No balance was deducted."),
+    onError:()=>toast.error("Could not send request. Open from Telegram with your wallet connected."),
+  });
   const [paying, setPaying] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -486,7 +493,9 @@ function WithdrawSheet({
   };
 
   return (
-    <FlintSheet open={open} onClose={onClose} title="Withdraw">
+    <FlintSheet open={open} onClose={onClose} title="Admin withdrawal review">
+      <p className="mt-4 text-sm text-muted-foreground">Requests go to the admin only. This does not transfer funds, deduct your balance or guarantee a payout. No fee is required to submit a review.</p>
+      <Button className="mt-3 w-full" disabled={amount<=0 || !address || reviewMutation.isPending} onClick={()=>reviewMutation.mutate()}>{reviewMutation.isPending ? "Sending…" : "Send request to admin"}</Button>
       <div className="mt-4 space-y-2" role="radiogroup" aria-label="Withdrawal currency">
         {([
           { id: "GRAM" as const, balance: gramBalance.toFixed(3), icon: <GramIcon className="h-10 w-10" /> },
@@ -537,7 +546,7 @@ function WithdrawSheet({
 
       {error && <p className="mt-3 text-center text-sm text-destructive">{error}</p>}
 
-      {check.nextStep === "fee" && (
+      {false && check.nextStep === "fee" && (
         <>
           <p className="mt-3 text-center text-xs text-muted-foreground">
             Wallet: {address ? shortAddress(address) : "Not connected"}

@@ -11,6 +11,8 @@ export const adminOverview = createServerFn({ method: "POST" })
     await requireLumiAdmin(data.initData);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const dayAgo = new Date(Date.now() - 86_400_000).toISOString();
+    const {data:withdrawalReviews,error:reviewError}=await supabaseAdmin.from("lumi_withdrawal_reviews").select("id,player_id,asset,amount,wallet,status,created_at").eq("status","pending").order("created_at").limit(100);
+    if (reviewError) throw new Error("Could not load withdrawal reviews.");
     const [players, tasks, games, payments, posts, pendingAccounts, ads, allPayments, dayPayments] = await Promise.all([
       supabaseAdmin.from("lumi_players").select("id", { count: "exact", head: true }),
       supabaseAdmin.from("lumi_tasks").select("*").order("created_at").limit(200),
@@ -34,6 +36,7 @@ export const adminOverview = createServerFn({ method: "POST" })
     if ([players, tasks, games, payments, posts, pendingAccounts, ads, allPayments, dayPayments].some((result) => result.error))
       throw new Error("Could not load admin statistics.");
     return {
+      withdrawalReviews:withdrawalReviews ?? [],
       tasks: tasks.data ?? [],
       pendingAccounts:pendingAccounts.data ?? [],
       adsConfigured:Boolean(process.env["MONETAG_POSTBACK_SECRET"]),

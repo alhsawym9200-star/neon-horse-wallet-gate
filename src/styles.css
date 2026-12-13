@@ -941,6 +941,20 @@ body::after { content:""; position:fixed; inset:0; pointer-events:none; z-index:
 .flint-command-item, .flint-command-mine { border-radius:16px; }
 .flint-command-item svg, .flint-command-mine svg { width:23px; height:23px; }
 .flint-command-item[data-active="true"], .flint-command-mine[data-active="true"] { background:color-mix(in oklab,var(--foreground) 10%,transparent); }
+.flint-command { border-color:color-mix(in oklab,var(--poster-sky) 25%,transparent); }
+.flint-command-item[data-active="true"]:has(svg[data-variant="luck"]) { background:color-mix(in oklab,var(--poster-yellow) 16%,transparent); }
+.flint-command-item[data-active="true"]:has(svg[data-variant="missions"]) { background:color-mix(in oklab,var(--poster-violet) 16%,transparent); }
+.flint-command-item[data-active="true"]:has(svg[data-variant="store"]) { background:color-mix(in oklab,var(--poster-coral) 16%,transparent); }
+.flint-command-item svg[data-variant="luck"] { color:var(--poster-yellow); }
+.flint-command-item svg[data-variant="missions"] { color:var(--poster-violet); }
+.flint-command-item svg[data-variant="store"] { color:var(--poster-coral); }
+.flint-command-item svg[data-variant="vault"] { color:var(--poster-sky); }
+.neon-gate-guard { position:absolute; bottom:10%; width:clamp(140px,26vw,390px); height:auto; object-fit:contain; opacity:.65; filter:drop-shadow(0 10px 22px var(--background)); }
+.neon-gate-left { left:-9%; transform-origin:bottom center; }
+.neon-gate-right { right:-9%; transform-origin:bottom center; }
+@keyframes neon-guard-sway { 0%,100% { transform:translateY(0) rotate(-1deg); } 50% { transform:translateY(-9px) rotate(1deg); } }
+@media (min-width:800px) { .neon-gate-left { left:2%; } .neon-gate-right { right:2%; } }
+@media (prefers-reduced-motion:no-preference) { .neon-gate-guard { animation:neon-guard-sway 7s ease-in-out infinite; } .neon-gate-right { animation-delay:-3.5s; } }
 .flint-main { overflow-x:hidden; }
 .flint-main h1, .flint-main h2, .flint-main h3, .flint-main p { overflow-wrap:anywhere; }
 .flint-main h1 { font-size:30px; text-transform:none; }

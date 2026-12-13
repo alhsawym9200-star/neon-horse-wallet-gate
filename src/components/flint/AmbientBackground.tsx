@@ -1,5 +1,16 @@
 import { useLocation } from "@tanstack/react-router";
-import battlefield from "@/assets/neon/cutouts/battlefield.webp.asset.json";
+import mine from "@/assets/neon/scenes/mine.webp.asset.json";
+import luck from "@/assets/neon/scenes/luck.webp.asset.json";
+import missions from "@/assets/neon/scenes/missions.webp.asset.json";
+import store from "@/assets/neon/scenes/store.webp.asset.json";
+import vault from "@/assets/neon/scenes/vault.webp.asset.json";
+import collection from "@/assets/neon/scenes/collection.webp.asset.json";
+import crew from "@/assets/neon/scenes/crew.webp.asset.json";
+import profile from "@/assets/neon/scenes/profile.webp.asset.json";
+import leftGuard from "@/assets/neon/scenes/guard-left.webp.asset.json";
+import rightGuard from "@/assets/neon/scenes/guard-right.webp.asset.json";
+
+const backgrounds: Record<string, string> = { "/": mine.url, "/games":luck.url, "/tasks":missions.url, "/shop":store.url, "/wallet":vault.url, "/servers":collection.url, "/refer":crew.url, "/profile":profile.url };
 
 /** One persistent illustrated battlefield; CSS honors reduced motion. */
 const scenes: Record<string, { mark: string; label: string }> = {
@@ -19,7 +30,9 @@ export function AmbientBackground() {
 
   return (
     <div className="neon-ambient" aria-hidden="true">
-      <img src={battlefield.url} alt="" width={720} height={1280} fetchPriority="high" className="neon-battlefield" />
+      <img src={backgrounds[pathname] ?? mine.url} alt="" width={512} height={768} fetchPriority="high" className="neon-battlefield" />
+      <img src={leftGuard.url} alt="" width={768} height={1024} className="neon-gate-guard neon-gate-left" />
+      <img src={rightGuard.url} alt="" width={768} height={1024} className="neon-gate-guard neon-gate-right" />
       <div className="neon-ambient-mark">
         <span>{scene.mark}</span>
         <small>{scene.label}</small>

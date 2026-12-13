@@ -65,3 +65,6 @@ use the editor.
 - Bot welcome photos use a dedicated JPEG pointer so Telegram receives valid photo bytes, separate from transparent WebP page artwork.
 
 - App task claims require server-owned verified visit receipts; Telegram identity, not client phase, authorizes Open/Verify, while state-version saves prevent duplicate rewards.
+
+- Withdrawal reviews are server-owned, balance-derived and idempotent per pending asset; admin-only reads and no balance deduction or automatic payout.
+- The persistent root scene selects immutable per-page artwork and keeps two mounted guards alive across navigation.
