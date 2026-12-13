@@ -494,8 +494,6 @@ function WithdrawSheet({
 
   return (
     <FlintSheet open={open} onClose={onClose} title="Admin withdrawal review">
-      <p className="mt-4 text-sm text-muted-foreground">Requests go to the admin only. This does not transfer funds, deduct your balance or guarantee a payout. No fee is required to submit a review.</p>
-      <Button className="mt-3 w-full" disabled={amount<=0 || !address || reviewMutation.isPending} onClick={()=>reviewMutation.mutate()}>{reviewMutation.isPending ? "Sending…" : "Send request to admin"}</Button>
       <div className="mt-4 space-y-2" role="radiogroup" aria-label="Withdrawal currency">
         {([
           { id: "GRAM" as const, balance: gramBalance.toFixed(3), icon: <GramIcon className="h-10 w-10" /> },
