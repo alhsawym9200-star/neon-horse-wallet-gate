@@ -4,10 +4,10 @@ import { PUBLISHED_APP_ORIGIN, TON_MANIFEST_URL, tonManifestUrl, tonManifestUrlF
 describe("wallet manifest", () => {
   it("uses the public Lovable production manifest for preview wallet connections", () => {
     expect(TON_MANIFEST_URL).toBe(
-      "https://project--9bba751a-2b45-4a51-b4aa-263c6c0885f7.lovable.app/api/public/tonconnect-manifest.json",
+      "https://neon-horse-wallet-gate.lovable.app/api/public/tonconnect-manifest.json",
     );
     expect(PUBLISHED_APP_ORIGIN).toBe(
-      "https://project--9bba751a-2b45-4a51-b4aa-263c6c0885f7.lovable.app",
+      "https://neon-horse-wallet-gate.lovable.app",
     );
     expect(tonManifestUrl()).toBe(TON_MANIFEST_URL);
   });
@@ -18,12 +18,12 @@ describe("wallet manifest", () => {
       configurable: true,
       value: {
         ...original,
-        host: "project--9bba751a-2b45-4a51-b4aa-263c6c0885f7.lovable.app",
-        origin: "https://project--9bba751a-2b45-4a51-b4aa-263c6c0885f7.lovable.app",
+        host: "neon-horse-wallet-gate.lovable.app",
+        origin: "https://neon-horse-wallet-gate.lovable.app",
       },
     });
     expect(tonManifestUrl()).toBe(
-      "https://project--9bba751a-2b45-4a51-b4aa-263c6c0885f7.lovable.app/api/public/tonconnect-manifest.json",
+      "https://neon-horse-wallet-gate.lovable.app/api/public/tonconnect-manifest.json",
     );
     Object.defineProperty(window, "location", { configurable: true, value: original });
   });

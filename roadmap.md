@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Final interface and launch
+- [ ] Deliver a circular-crop-safe Samurai Horse bot profile image.
 - [x] Remove all legacy community missions; keep NeonHorseClub and six requested bot missions, invalidate persisted task list.
 - [ ] Repair wallet connection: production manifest returns 404 until first publish; verify public JSON and wallet selection after publish.
 - [x] Add distinct animated page backgrounds and two new mounted samurai gate guardians.
