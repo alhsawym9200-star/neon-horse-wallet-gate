@@ -77,14 +77,14 @@ describe("rarity odds", () => {
     expect(BOX_ODDS.reduce((sum, o) => sum + o.chance, 0)).toBe(100);
   });
 
-  it("pays FLNT 70% of the time and GRAM 30%", () => {
+  it("pays NEIGH 70% of the time and GRAM 30%", () => {
     expect(FLNT_PRIZE_CHANCE).toBe(0.7);
   });
 });
 
 describe("rollBox boundaries", () => {
   const cases: [BoxTier, number, BoxRarity, number][] = [
-    // Band starts land on the range minimum (FLNT by default).
+    // Band starts land on the range minimum (NEIGH by default).
     ["wooden", 0, "Common", 1],
     ["bronze", 0, "Common", 1],
     ["bronze", 0.55, "Rare", 4],
@@ -113,8 +113,8 @@ describe("rollBox boundaries", () => {
     ["mythic", 0.999999, "Legendary", 500],
   ];
   for (const [tier, random, rarity, amount] of cases) {
-    it(`${tier} @ ${random} -> ${rarity} ${amount} FLNT`, () => {
-      expect(rollBox(tier, random)).toEqual({ tier, rarity, currency: "FLNT", amount });
+    it(`${tier} @ ${random} -> ${rarity} ${amount} NEIGH`, () => {
+      expect(rollBox(tier, random)).toEqual({ tier, rarity, currency: "NEIGH", amount });
     });
   }
 
@@ -123,8 +123,8 @@ describe("rollBox boundaries", () => {
     expect(rollBox("bronze", 0.97, 0.9)).toEqual({ tier: "bronze", rarity: "Legendary", currency: "GRAM", amount: 0.16 });
     expect(rollBox("gold", 0.999999, 0.9)).toEqual({ tier: "gold", rarity: "Legendary", currency: "GRAM", amount: 1.99 });
     expect(rollBox("mythic", 0.999999, 0.9)).toEqual({ tier: "mythic", rarity: "Legendary", currency: "GRAM", amount: 4.99 });
-    // 0.69 is still FLNT, 0.7 flips to GRAM.
-    expect(rollBox("bronze", 0, 0.69).currency).toBe("FLNT");
+    // 0.69 is still NEIGH, 0.7 flips to GRAM.
+    expect(rollBox("bronze", 0, 0.69).currency).toBe("NEIGH");
     expect(rollBox("bronze", 0, 0.7).currency).toBe("GRAM");
   });
 
@@ -153,10 +153,10 @@ describe("rollBox boundaries", () => {
 });
 
 describe("lucky spin", () => {
-  it("has 8 segments with FLNT, GRAM and ticket prizes", () => {
+  it("has 8 segments with NEIGH, GRAM and ticket prizes", () => {
     expect(SPIN_SEGMENTS).toHaveLength(8);
     expect(SPIN_SEGMENTS.map((s) => s.label)).toEqual([
-      "1 FLNT", "3 FLNT", "5 FLNT", "10 FLNT", "0.05 GRAM", "0.1 GRAM", "2 Tickets", "0.5 GRAM",
+      "1 NEIGH", "3 NEIGH", "5 NEIGH", "10 NEIGH", "0.05 GRAM", "0.1 GRAM", "2 Tickets", "0.5 GRAM",
     ]);
     expect(SPIN_TICKET_COST).toBe(2);
     expect(SPIN_TON_COST).toBe(0.1);
@@ -211,7 +211,7 @@ describe("spendTickets", () => {
 });
 
 describe("box reward cap", () => {
-  it("caps box FLNT at 20 per day", () => {
+  it("caps box NEIGH at 20 per day", () => {
     expect(BOX_DAILY_CAP).toBe(20);
     const state = { ...initialMiningState(Date.parse("2026-12-07T10:00:00Z")), boxesEarnedToday: 18, boxesDay: "2026-12-07" };
     const next = creditBoxReward(state, 10, Date.parse("2026-12-07T11:00:00Z"));

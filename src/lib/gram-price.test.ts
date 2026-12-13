@@ -3,9 +3,9 @@ import { COIN_ADDRESS, GRAM_ADDRESS, GRAM_SWAP_URL, fetchPrices, pricesQuery } f
 
 afterEach(() => vi.unstubAllGlobals());
 
-describe("FLNT market configuration", () => {
+describe("NEIGH market configuration", () => {
   it("uses the canonical Hipo token contract for prices and swaps", async () => {
-    const address = "EQDQEUr0LPi8m6D6F0Wrvuok7tZbAcr0yn2Y7hK291MMzMjM";
+    const address = "EQA2kCVNwVsil2EM2mB0SkXytxCqQjS4mttjDpnXmwG9T6bO";
     expect(COIN_ADDRESS).toBe(address);
     const fetchMock = vi.fn(async (url: string) => new Response(JSON.stringify({
       asset: { dex_price_usd: url.endsWith(address) ? "0.004" : "2" },
@@ -19,6 +19,6 @@ describe("FLNT market configuration", () => {
   });
 
   it("isolates persisted prices by currency and asset contracts", () => {
-    expect(pricesQuery.queryKey).toEqual(["prices", "FLNT", GRAM_ADDRESS, COIN_ADDRESS]);
+    expect(pricesQuery.queryKey).toEqual(["prices", "NEIGH", GRAM_ADDRESS, COIN_ADDRESS]);
   });
 });

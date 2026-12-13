@@ -5,7 +5,8 @@
 
 import { APP_LINK, MINI_APP_URL, inviteLink } from "./bot";
 import { referralId } from "./referrals";
-import heroArt from "@/assets/flint-characters/hero.webp";
+import lordArt from "@/assets/neon/lord.webp.asset.json";
+const heroArt = lordArt.url;
 import { serverImages } from "./server-images";
 import { COIN_SYMBOL } from "./mining";
 

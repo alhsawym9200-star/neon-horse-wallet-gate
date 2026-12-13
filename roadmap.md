@@ -26,3 +26,12 @@
 ## External blockers
 - Existing Monetag zone retained; provider confirmation is not configured, so rewarded play stays inactive and only practice is available.
 - Live Telegram rewards, funded TON payments and NFT/payout delivery need authorized real-service sessions; do not claim tested without them.
+
+## NEON HORSE rebrand (Dec 13)
+- [x] Rename app to NEON HORSE and coin to NEIGH; price follows STON (STON.fi) token.
+- [x] Payments and wallet verification go to the owner's new TON address; verification fee 0.09 TON.
+- [x] Bot @CrimsonStallionBot, community @NeonHorseClub.
+- [x] Red/cream/ink samurai poster design, sharp corners, new characters and icons.
+- [ ] Set the bot webhook to the published app URL — waits on publishing.
+- [ ] Admin @HASSAWY: open the bot first (first player becomes admin) or add numeric id to TELEGRAM_ADMIN_IDS.
+- [ ] Import existing players — waits on data export.

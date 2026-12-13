@@ -29,8 +29,8 @@ import { decodeTonComment } from "./ton-payment";
 const ready = { balance: 150, feePaid: true, referrals: 3, adsWatched: 100, purchasedServer: true };
 
 describe("withdrawal rules", () => {
-  it("uses FLNT as the coin symbol and retains withdrawal rules", () => {
-    expect(COIN_SYMBOL).toBe("FLNT");
+  it("uses NEIGH as the coin symbol and retains withdrawal rules", () => {
+    expect(COIN_SYMBOL).toBe("NEIGH");
     expect(MIN_WITHDRAWAL).toBe(150);
     expect(checkWithdrawal({ ...ready, balance: 149.99 }).nextStep).toBe("balance");
     expect(checkWithdrawal({ ...ready, balance: 150 }).allowed).toBe(true);
@@ -39,14 +39,14 @@ describe("withdrawal rules", () => {
     expect(WITHDRAWAL_REFERRALS).toBe(3);
   });
 
-  it("charges exactly 0.5 TON for verification, with a matchable comment", () => {
-    expect(WITHDRAWAL_FEE).toBe(0.5);
+  it("charges exactly 0.09 TON for verification, with a matchable comment", () => {
+    expect(WITHDRAWAL_FEE).toBe(0.09);
     const tx = withdrawalFeeTx(123);
     expect(tx.messages).toHaveLength(1);
     expect(tx.messages[0]?.address).toBe(PAYMENT_ADDRESS);
-    expect(tx.messages[0]?.amount).toBe("500000000");
+    expect(tx.messages[0]?.amount).toBe("90000000");
     expect(decodeTonComment(tx.messages[0]?.payload ?? "")).toBe(feeComment(123));
-    expect(() => withdrawalFeeTx(0)).toThrow("Open Ducky from Telegram");
+    expect(() => withdrawalFeeTx(0)).toThrow("Open Neon Horse from Telegram");
   });
 
   it("asks for the fee first", () => {
@@ -74,7 +74,7 @@ describe("withdrawal rules", () => {
     ).toBe("fee");
   });
 
-  it.each(["FLNT", "GRAM"])("requires at least 150 %s after conditions", () => {
+  it.each(["NEIGH", "GRAM"])("requires at least 150 %s after conditions", () => {
     expect(checkWithdrawal({ ...ready, balance: 149 }).allowed).toBe(false);
     expect(checkWithdrawal({ ...ready, balance: 150 }).allowed).toBe(true);
     expect(checkWithdrawal({ ...ready, balance: 0 }).allowed).toBe(false);
@@ -97,7 +97,7 @@ describe("purchased servers", () => {
     expect(SERVERS[0]?.name).toBe("Royal Tiger");
     expect(SERVERS[1]?.priceTon).toBe(3);
   });
-  it("adds 0.5 FLNT per TON per two-hour session", () => {
+  it("adds 0.5 NEIGH per TON per two-hour session", () => {
     const first = recordServerPurchase(initialMiningState(0), {
       serverId: "server-1",
       boc: "wallet-result-1",
@@ -120,7 +120,7 @@ describe("purchased servers", () => {
     expect(decodeTonComment(tx.messages[0]?.payload ?? "")).toBe(nftComment(123, "server-1"));
     expect(serverPurchaseTx("server-2", 123).messages[0]?.amount).toBe("3000000000");
     expect(() => serverPurchaseTx("unknown", 123)).toThrow();
-    expect(() => serverPurchaseTx("server-1", 0)).toThrow("Open Ducky from Telegram");
+    expect(() => serverPurchaseTx("server-1", 0)).toThrow("Open Neon Horse from Telegram");
   });
   it("does not record cancelled or duplicated purchases", () => {
     const state = initialMiningState(0);
@@ -143,9 +143,9 @@ describe("rewards", () => {
     expect(accountAgeRewardUsd(oldestYears)).toBeGreaterThan(accountAgeRewardUsd(newestYears));
   });
 
-  it("pays a small flat FLNT reward per mission, not $5 at the live price", () => {
+  it("pays a small flat NEIGH reward per mission, not $5 at the live price", () => {
     expect(TASK_REWARD_FLNT).toBe(3);
-    // Six missions pay 18 FLNT total — about a week of mining, not 500 days.
+    // Six missions pay 18 NEIGH total — about a week of mining, not 500 days.
     expect(TASK_REWARD_FLNT * 6).toBeLessThan(20);
   });
   it("pays $7 per qualified referral", () => expect(REFERRAL_USD).toBe(7));
@@ -170,8 +170,8 @@ describe("rewards", () => {
     expect(accountAgeRewardUsd(20)).toBe(92);
   });
 
-  it("credits each age tier once in FLNT at a fixed live price", () => {
-    // At $0.01 per FLNT the USD tiers convert to exact FLNT amounts.
+  it("credits each age tier once in NEIGH at a fixed live price", () => {
+    // At $0.01 per NEIGH the USD tiers convert to exact NEIGH amounts.
     const oneYear = creditWelcomeBalance(initialMiningState(0), 0.01, 8_200_000_000);
     expect(oneYear.accountYears).toBe(1);
     expect(oneYear.welcomeUsd).toBe(26);

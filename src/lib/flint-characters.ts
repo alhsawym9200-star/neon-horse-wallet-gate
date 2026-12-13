@@ -1,28 +1,20 @@
 /**
- * NEIGH character cast — 3D fluffy furry anime characters, bundled directly
- * in the repo (Vite static imports). These are local files, not Lovable
- * asset-host pointers: the *.asset.json pattern only works for images
- * already published to the Lovable asset host, so generated art ships as
- * real .webp files imported here.
+ * NEON HORSE cast — flat red-vector samurai art (lord, helmet, demon mask,
+ * clan crest, fan) served from Lovable asset pointers.
  */
-import hero from "@/assets/flint-characters/hero.webp";
-import fox from "@/assets/flint-characters/fox.webp";
-import panther from "@/assets/flint-characters/panther.webp";
-import penguin from "@/assets/flint-characters/penguin.webp";
-import flintCoin from "@/assets/flnt-coin.webp";
+import lord from "@/assets/neon/lord.webp.asset.json";
+import helmet from "@/assets/neon/helmet.webp.asset.json";
+import mask from "@/assets/neon/mask.webp.asset.json";
+import crest from "@/assets/neon/crest.webp.asset.json";
 
-/** The real NEIGH currency icon — gold coin medallion with the 3D fluffy tiger face embossed. Use this wherever a NEIGH amount is shown, instead of a generic coin glyph. */
-export const FLINT_COIN = { url: flintCoin, alt: "NEIGH coin — gold medallion with the fluffy tiger face" } as const;
+/** The NEIGH currency icon — the red five-lobed clan crest. */
+export const FLINT_COIN = { url: crest.url, alt: "NEIGH coin — red clan crest" } as const;
 
 export const FLINT_CHARACTERS = {
-  /** Hero — chubby orange tiger, red scarf, gold coin. Home hero + invite. */
-  hero: { url: hero, alt: "NEIGH — fluffy 3D tiger hero with a red scarf holding a gold coin" },
-  /** Fox — golden-orange, playful. Games + store. */
-  fox: { url: fox, alt: "Golden fluffy 3D fox, playful" },
-  /** Panther — sleek black with gold accents. Missions + wallet. */
-  panther: { url: panther, alt: "Sleek black fluffy 3D panther with gold accents" },
-  /** Penguin — small round blue-and-cream, cheerful. Tasks + empty states. */
-  penguin: { url: penguin, alt: "Small round fluffy 3D penguin waving" },
+  hero: { url: lord.url, alt: "NEON HORSE lord in a kimono" },
+  fox: { url: helmet.url, alt: "Samurai helmet with crescent" },
+  panther: { url: mask.url, alt: "Red demon samurai mask" },
+  penguin: { url: crest.url, alt: "Red clan crest" },
 } as const;
 
 export type FlintCharacterId = keyof typeof FLINT_CHARACTERS;
