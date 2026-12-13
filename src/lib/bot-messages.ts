@@ -45,7 +45,7 @@ const escapeHtml = (value: string) =>
 export const dailyPosts = [
   {
     image: heroArt,
-    title: "Good morning, Ducky!",
+    title: "Good morning, Neon Horse!",
     body: `A new day to mine ${COIN_SYMBOL}. Start your 2-hour session and keep your streak going.`,
   },
   {
@@ -60,7 +60,7 @@ export const dailyPosts = [
   },
   {
     image: serverImages[3]?.url ?? heroArt,
-    title: "To the moon, Ducky",
+    title: "To the moon, Neon Horse",
     body: `New tasks are live. Finish them today for extra ${COIN_SYMBOL}.`,
   },
   {
@@ -85,7 +85,7 @@ export const postForDay = (date: Date) => {
   if (!post) throw new Error("Daily post is missing.");
   return {
     photo: new URL(post.image, MINI_APP_URL).href,
-    caption: `<b>${post.title}</b>\n\n${post.body}\n\n<b>Ducky · ${COIN_SYMBOL}</b>`,
+    caption: `<b>${post.title}</b>\n\n${post.body}\n\n<b>Neon Horse · ${COIN_SYMBOL}</b>`,
     keyboard: [[{ text: "Open the app", url: APP_LINK }]] as BotKeyboard,
   };
 };
@@ -99,7 +99,7 @@ export const buildStartMessage = (
   const name = firstName.trim() ? `, ${escapeHtml(firstName.trim())}` : "";
   const post = postForDay(date);
   const lines = [
-    `<b>Hey${name}, welcome to Ducky.</b>`,
+    `<b>Hey${name}, welcome to Neon Horse.</b>`,
     "",
     `Mine ${COIN_SYMBOL} every 2 hours, play quick games and collect tiger NFTs that boost your rewards.`,
     "",
@@ -126,12 +126,12 @@ export const buildStartMessage = (
 
 /** Shown when someone writes anything other than /start. */
 export const buildHintMessage = (): { text: string; keyboard: BotKeyboard } => ({
-  text: `Send <b>/start</b> to open Ducky, or tap the button below.`,
+  text: `Send <b>/start</b> to open Neon Horse, or tap the button below.`,
   keyboard: [[{ text: "Open the app", style: "success", url: APP_LINK }]],
 });
 
 export const firstPost = () => ({
   photo: new URL(heroArt, MINI_APP_URL).href,
-  caption: `<b>Ducky is here.</b>\n\nA new home for Ducky tigers.\n\n<b>Mine ${COIN_SYMBOL}</b>\nStart a fresh mining session.\n\n<b>Open luck boxes</b>\nTickets, luck boxes and nine Tiger NFTs.\n\n<b>Welcome to the community.</b>`,
-  keyboard: [[{ text: "Open Ducky", url: APP_LINK }]] as BotKeyboard,
+  caption: `<b>Neon Horse is here.</b>\n\nA new home for Neon Horse tigers.\n\n<b>Mine ${COIN_SYMBOL}</b>\nStart a fresh mining session.\n\n<b>Open luck boxes</b>\nTickets, luck boxes and nine Tiger NFTs.\n\n<b>Welcome to the community.</b>`,
+  keyboard: [[{ text: "Open Neon Horse", url: APP_LINK }]] as BotKeyboard,
 });

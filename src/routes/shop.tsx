@@ -42,9 +42,9 @@ const media: Record<ProductId, { img: string; tag: string; benefit: string; deta
 
 export const Route = createFileRoute('/shop')({
   head: () => ({ meta: [
-    { title: 'TON store — Ducky' }, { name: 'description', content: 'Ticket packs, mystery packs, mining boosts and box bundles, purchased with TON.' },
-    { property: 'og:title', content: 'TON store — Ducky' },
-    { property: 'og:description', content: 'Browse Ducky ticket packs, boosts and bundles. Delivery follows verified TON payment.' },
+    { title: 'TON store — Neon Horse' }, { name: 'description', content: 'Ticket packs, mystery packs, mining boosts and box bundles, purchased with TON.' },
+    { property: 'og:title', content: 'TON store — Neon Horse' },
+    { property: 'og:description', content: 'Browse Neon Horse ticket packs, boosts and bundles. Delivery follows verified TON payment.' },
     { property: 'og:type', content: 'website' },
     { name: 'twitter:card', content: 'summary_large_image' },
   ] }), component: ShopPage,
@@ -125,7 +125,7 @@ function ShopPage() {
     try {
       if (!address) { await ton.openModal(); return; }
       if (!initData) {
-        toast.info("Open Ducky from Telegram so we can link this purchase to your account.");
+        toast.info("Open Neon Horse from Telegram so we can link this purchase to your account.");
         return;
       }
       const order = await create({ data: { initData, product } });
@@ -192,7 +192,7 @@ function ShopPage() {
     {/* ===== HEADER v8 — compact strip, no poster hero ===== */}
     <header className="shop8-head" data-flint-enter>
       <div>
-        <FlintKicker>DUCKY / TON STORE</FlintKicker>
+        <FlintKicker>NEON HORSE / TON STORE</FlintKicker>
         <h1 className="font-display mt-2">STOCK UP.<br />WIN BIG.</h1>
       </div>
       <p className="max-w-[140px] text-right text-xs leading-relaxed text-muted-foreground">Paid with TON.<br />Delivered after verified payment.</p>
@@ -256,7 +256,7 @@ function ShopPage() {
           <p className="flex items-center justify-between gap-2 text-[10px] font-bold tracking-[0.2em] text-muted-foreground"><span>BUNDLE</span><span className="shop8-save">SAVE 0.05 TON</span></p>
           <h3 className="font-display mt-1">Gold Box ×3</h3>
           <p className="shop8-value">3 paid Gold box opens</p>
-          <p className="shop8-detail">Three cracks at up to 200 FLNT or 2 GRAM each. Opens land on your Luck page, ready to open.</p>
+          <p className="shop8-detail">Three cracks at up to 200 NEIGH or 2 GRAM each. Opens land on your Luck page, ready to open.</p>
           <div className="shop8-card-foot">
             <span className="shop8-price-sm font-display">{goldBundle.ton}<small>TON</small></span>
             <span className="flex items-center gap-1 text-[10px] text-muted-foreground"><BadgeCheck className="size-3" />Verified</span>

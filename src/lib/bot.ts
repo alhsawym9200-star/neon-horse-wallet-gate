@@ -1,7 +1,7 @@
-export const BOT_USERNAME = "Flntiobot";
+export const BOT_USERNAME = "CrimsonStallionBot";
 export const BOT_URL = `https://t.me/${BOT_USERNAME}`;
 /** Telegram chat that receives the daily post. */
-export const COMMUNITY_CHAT = "@lumaeio";
+export const COMMUNITY_CHAT = "@NeonHorseClub";
 
 /** Link every bot button uses to open the Mini App inside Telegram. */
 export const APP_LINK = `https://t.me/${BOT_USERNAME}?startapp`;

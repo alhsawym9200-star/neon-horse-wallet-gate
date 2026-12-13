@@ -42,7 +42,7 @@ export const useMining = () => {
   const run = useCallback(
     (data: Omit<Parameters<typeof miningAction>[0]["data"], "initData">) => {
       if (!initData) {
-        toast.error("Open Ducky from Telegram to save your rewards.");
+        toast.error("Open Neon Horse from Telegram to save your rewards.");
         return;
       }
       mutation.mutate(data);

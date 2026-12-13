@@ -78,7 +78,7 @@ export async function openLuckBoxServer(initData: string, box: BoxTier, payment:
   }
   const tonBox = payment === "ton";
   const roll = rollBox(box, cryptoRandom(), cryptoRandom());
-  const cap = roll.currency === "FLNT" ? BOX_DAILY_CAP : GRAM_DAILY_CAP;
+  const cap = roll.currency === "NEIGH" ? BOX_DAILY_CAP : GRAM_DAILY_CAP;
   for (let attempt = 0; attempt < 4; attempt++) {
     const { state, version } = await readPlayer(user.id);
     if (tonBox) {
@@ -89,7 +89,7 @@ export async function openLuckBoxServer(initData: string, box: BoxTier, payment:
       throw new Error("Not enough tickets. Claim your daily ticket or buy a ticket pack.");
     }
     const earnedToday =
-      roll.currency === "FLNT"
+      roll.currency === "NEIGH"
         ? state.boxesDay === dayKey(now)
           ? state.boxesEarnedToday
           : 0
@@ -98,7 +98,7 @@ export async function openLuckBoxServer(initData: string, box: BoxTier, payment:
           : 0;
     if (earnedToday >= cap) {
       throw new Error(
-        roll.currency === "FLNT"
+        roll.currency === "NEIGH"
           ? "Daily luck box rewards reached. Come back tomorrow."
           : "Daily GRAM luck rewards reached. Come back tomorrow.",
       );
@@ -108,7 +108,7 @@ export async function openLuckBoxServer(initData: string, box: BoxTier, payment:
       // Charge the box's full ticket cost (Silver 3, Gold 5) — never just 1.
       : spendTickets(state, cost);
     const credited =
-      roll.currency === "FLNT"
+      roll.currency === "NEIGH"
         ? creditBoxReward(paid, roll.amount, now)
         : creditGramReward(paid, roll.amount, now);
     const next = recordBoxOpened(credited, now);
@@ -120,7 +120,7 @@ export async function openLuckBoxServer(initData: string, box: BoxTier, payment:
     if (error) throw new Error("Could not save your balance.");
     if (saved) {
       const creditedAmount =
-        roll.currency === "FLNT"
+        roll.currency === "NEIGH"
           ? Math.min(roll.amount, BOX_DAILY_CAP - earnedToday)
           : Math.floor(Math.min(roll.amount, GRAM_DAILY_CAP - earnedToday) * 100) / 100;
       return {
@@ -169,7 +169,7 @@ export async function spinLuckWheelServer(initData: string, payment: SpinPayment
       paid = spendPaidSpin(state);
     }
     let credited = paid;
-    if (prize.currency === "FLNT") credited = creditBoxReward(credited, prize.amount, now);
+    if (prize.currency === "NEIGH") credited = creditBoxReward(credited, prize.amount, now);
     else if (prize.currency === "GRAM") credited = creditGramReward(credited, prize.amount, now);
     else credited = { ...credited, tickets: credited.tickets + prize.amount };
     const next = recordSpin(credited, now);

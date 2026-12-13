@@ -19,10 +19,10 @@ const POSTER_WORDS = ["NOIR", "ORBIT", "SCARLET", "GOLD", "COBALT", "CHROME", "F
 
 export const Route = createFileRoute("/servers")({
   head: () => ({ meta: [
-    { title: "Duck NFTs — Ducky" },
-    { name: "description", content: "Collect 9 Duck NFTs from 1 TON. Each NFT boosts your FLNT mining." },
-    { property: "og:title", content: "Duck NFTs — Ducky" },
-    { property: "og:description", content: "Collect 9 Duck NFTs that boost your FLNT mining." },
+    { title: "Duck NFTs — Neon Horse" },
+    { name: "description", content: "Collect 9 Duck NFTs from 1 TON. Each NFT boosts your NEIGH mining." },
+    { property: "og:title", content: "Duck NFTs — Neon Horse" },
+    { property: "og:description", content: "Collect 9 Duck NFTs that boost your NEIGH mining." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
@@ -49,7 +49,7 @@ function ServersPage() {
     if (!selected || busy || owned(selected.id)) return;
     setError(null);
     const playerId = getTelegramUser()?.id;
-    if (!playerId) { setError("Open Ducky from Telegram to buy an NFT."); return; }
+    if (!playerId) { setError("Open Neon Horse from Telegram to buy an NFT."); return; }
     if (!address) {
       setModalOpen(true);
       try { await tonConnectUI.openModal(); } catch { setModalOpen(false); setError("Could not open your wallet. Please try again."); }
@@ -70,7 +70,7 @@ function ServersPage() {
   const checkPurchase = async () => {
     if (!selected || checking) return;
     const initData = getWebApp()?.initData ?? "";
-    if (!initData) { setError("Open Ducky from Telegram to check your purchase."); return; }
+    if (!initData) { setError("Open Neon Horse from Telegram to check your purchase."); return; }
     setError(null);
     setChecking(true);
     try {
@@ -88,9 +88,9 @@ function ServersPage() {
 
   return <FlintShell>
     <header className="mb-5" data-flint-enter>
-      <FlintKicker className="text-primary">DUCKY / THE COLLECTION</FlintKicker>
+      <FlintKicker className="text-primary">NEON HORSE / THE COLLECTION</FlintKicker>
       <h1 className="mt-2 font-display text-4xl">NINE DUCKS.<br />ONE WALL.</h1>
-      <p className="mt-2 text-sm text-muted-foreground">9 editions. Each one boosts your FLNT mining.</p>
+      <p className="mt-2 text-sm text-muted-foreground">9 editions. Each one boosts your NEIGH mining.</p>
     </header>
 
     <p className="mb-5 rounded-2xl border border-border bg-card/60 p-3 text-xs text-muted-foreground">Collectible previews. On-chain NFT delivery is not active yet. A payment submission does not prove NFT ownership or unlock a payout.</p>
@@ -109,7 +109,7 @@ function ServersPage() {
         >
           <div className="flint-nft-media">
             <img src={serverImages[nft.imageIndex]?.url} alt={nft.name} loading="lazy" />
-            <span className="flint-nft-edition">DUCKY / {String(nft.imageIndex + 1).padStart(2, "0")}<br />{nft.rarity.toUpperCase()}</span>
+            <span className="flint-nft-edition">NEON HORSE / {String(nft.imageIndex + 1).padStart(2, "0")}<br />{nft.rarity.toUpperCase()}</span>
             <span className="flint-nft-title">{POSTER_WORDS[nft.imageIndex]}</span>
             {isOwned && <span className="flint-nft-owned"><BadgeCheck className="h-3.5 w-3.5" /></span>}
           </div>
@@ -134,7 +134,7 @@ function ServersPage() {
       {selected && <>
         <div className="flint-nft-media mt-2">
           <img src={serverImages[selected.imageIndex]?.url} alt={selected.name} />
-          <span className="flint-nft-edition">DUCKY / {String(selected.imageIndex + 1).padStart(2, "0")}<br />{selected.rarity.toUpperCase()}</span>
+          <span className="flint-nft-edition">NEON HORSE / {String(selected.imageIndex + 1).padStart(2, "0")}<br />{selected.rarity.toUpperCase()}</span>
           <span className="flint-nft-title">{POSTER_WORDS[selected.imageIndex]}</span>
         </div>
         <p className="mt-3 text-sm text-muted-foreground">{submitted ? "Saved on this device. Blockchain confirmation and real payouts are not available yet." : `${selected.rarity} Duck NFT · approve the purchase in your TON wallet.`}</p>

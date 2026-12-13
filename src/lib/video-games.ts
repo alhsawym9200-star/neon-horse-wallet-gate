@@ -2,7 +2,7 @@ import { GAME_DAILY_CAP, dayKey, type MiningState } from './mining';
 
 /**
  * Video-style arcade games — FULL games, not demos.
- * Score is points; reward = points × rate FLNT, shared daily cap.
+ * Score is points; reward = points × rate NEIGH, shared daily cap.
  * Every game has 3 lives, levels that raise speed / density, a start screen,
  * pause/resume, and a game-over screen (see engines.ts + VideoGame.tsx).
  * `how` is the control line shown on the start screen; `goal` is the win
@@ -18,7 +18,7 @@ export const VIDEO_GAMES = [
   { id: 'stack', name: 'Tower Stack', tag: 'Stack it high', rate: 0.01, maxPerSec: 2.5, how: 'Tap to drop the block', goal: 'Stack 10 blocks to level up. Perfect drops score extra. A missed drop costs a life. 3 lives.' },
   { id: 'shooter', name: 'Sky Blaster', tag: 'Space shooter', rate: 0.003, maxPerSec: 12, how: 'Drag to move · auto fire', goal: 'Shoot normal, fast and armoured foes. Armoured foes take 2 hits. 3 lives.' },
   { id: 'rain', name: 'Red Rain', tag: 'Dodge the drops', rate: 0.003, maxPerSec: 11, how: 'Drag to dodge', goal: 'Dodge the rain and collect gold gems. Faster every 15 seconds. 3 lives.' },
-  { id: 'catch', name: 'Coin Catch', tag: 'Catch the FLNT', rate: 0.006, maxPerSec: 8, how: 'Drag the basket · avoid red bombs', goal: 'Catch coins, never bombs. A missed coin costs a life. Gold coins are worth 15. 3 lives.' },
+  { id: 'catch', name: 'Coin Catch', tag: 'Catch the NEIGH', rate: 0.006, maxPerSec: 8, how: 'Drag the basket · avoid red bombs', goal: 'Catch coins, never bombs. A missed coin costs a life. Gold coins are worth 15. 3 lives.' },
   { id: 'whack', name: 'Whack a Duck', tag: 'Fast hands', rate: 0.006, maxPerSec: 6, how: 'Tap the ducks before they hide', goal: 'Whack 10 ducks to level up. Golden ducks are worth 15. A duck that escapes costs a life. 3 lives.' },
   { id: 'tiles', name: 'Black Tiles', tag: 'Rhythm taps', rate: 0.006, maxPerSec: 8, how: 'Tap the black tiles, never the white', goal: 'Tap every black tile in order. A missed or wrong tile costs a life. Faster every 20 tiles. 3 lives.' },
   { id: 'jumper', name: 'Sky Jump', tag: 'Climb forever', rate: 0.002, maxPerSec: 14, how: 'Drag left / right · bounce up', goal: 'Bounce up the platforms. Moving platforms from level 2, breakable ones from level 3. Falling costs a life. 3 lives.' },
@@ -32,7 +32,7 @@ export const VIDEO_GAME_IDS = VIDEO_GAMES.map((g) => g.id) as unknown as [VideoG
 export const videoGame = (id: string) => VIDEO_GAMES.find((g) => g.id === id);
 
 /**
- * FLINT v2 ships 3 polished games only — quality over quantity. The other
+ * NEIGH v2 ships 3 polished games only — quality over quantity. The other
  * 12 engines, their tests and the server replay/verification stay intact;
  * they are hidden from the UI only, so any of them can be re-listed later.
  */

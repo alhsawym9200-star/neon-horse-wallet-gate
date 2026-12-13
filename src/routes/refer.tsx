@@ -16,10 +16,10 @@ import { haptic, openTelegramLink } from "@/lib/telegram";
 export const Route = createFileRoute("/refer")({
   head: () => ({
     meta: [
-      { title: "Invite friends — Ducky" },
-      { name: "description", content: "Share your Ducky invite link and view referral rewards." },
-      { property: "og:title", content: "Invite friends — Ducky" },
-      { property: "og:description", content: "Share your Ducky invite link and view referral rewards." },
+      { title: "Invite friends — Neon Horse" },
+      { name: "description", content: "Share your Neon Horse invite link and view referral rewards." },
+      { property: "og:title", content: "Invite friends — Neon Horse" },
+      { property: "og:description", content: "Share your Neon Horse invite link and view referral rewards." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -61,11 +61,11 @@ function ReferPage() {
 
   return (
     <FlintShell>
-      {/* Invite poster: FLINT holding the giant invite card. */}
+      {/* Invite poster: NEIGH holding the giant invite card. */}
       <section className="flint-poster p-5" data-flint-enter>
         <div className="flex items-start gap-4">
           <div className="min-w-0 flex-1">
-            <FlintKicker>DUCKY / YOUR CREW</FlintKicker>
+            <FlintKicker>NEON HORSE / YOUR CREW</FlintKicker>
             <h1 className="flint-title mt-2 text-4xl">BETTER<br />TOGETHER.</h1>
             <p className="mt-2 text-sm opacity-85">Earn <span className="font-bold text-[--poster-yellow]">${REFERRAL_USD}</span> in {COIN_SYMBOL} per qualified friend</p>
             <p className="mt-3 font-display text-4xl">
@@ -139,7 +139,7 @@ function ReferPage() {
 
       <div className="mt-4 flex items-center gap-2 text-xs text-muted-foreground" data-flint-enter>
         <Package className="size-4 text-primary" />
-        <span>Your crew, your cut — every qualified friend pays you in FLNT.</span>
+        <span>Your crew, your cut — every qualified friend pays you in NEIGH.</span>
         <Chip tone="gold" >{state.referrals} friends</Chip>
       </div>
     </FlintShell>

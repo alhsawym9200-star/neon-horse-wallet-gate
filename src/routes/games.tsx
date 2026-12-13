@@ -20,8 +20,8 @@ import { GramIcon } from '@/components/gram/GramIcon';
 
 export const Route = createFileRoute('/games')({
   head: () => ({ meta: [
-    { title: 'Luck Boxes & Spins — Ducky' }, { name: 'description', content: 'Claim a free ticket every day, open six luck boxes and spin the lucky wheel to win FLNT and GRAM. Server-rolled, capped at 20 FLNT and 2 GRAM a day.' },
-    { property: 'og:title', content: 'Luck Boxes & Spins — Ducky' }, { property: 'og:description', content: 'Daily free tickets. Six luck boxes. A lucky spin wheel. FLNT and GRAM prizes, rolled on the server.' },
+    { title: 'Luck Boxes & Spins — Neon Horse' }, { name: 'description', content: 'Claim a free ticket every day, open six luck boxes and spin the lucky wheel to win NEIGH and GRAM. Server-rolled, capped at 20 NEIGH and 2 GRAM a day.' },
+    { property: 'og:title', content: 'Luck Boxes & Spins — Neon Horse' }, { property: 'og:description', content: 'Daily free tickets. Six luck boxes. A lucky spin wheel. NEIGH and GRAM prizes, rolled on the server.' },
     { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' },
   ] }), component: GamesPage,
 });
@@ -58,10 +58,10 @@ const TON_BOX_PRODUCT: Record<string, LuckProductId> = { wooden: 'wooden-box', b
 
 /** Wheel segment colours, in SPIN_SEGMENTS order. */
 const WHEEL_SEG_STYLE: { bg: string; fg: string }[] = [
-  { bg: '#facc15', fg: '#1c1917' }, // 1 FLNT
-  { bg: '#f59e0b', fg: '#1c1917' }, // 3 FLNT
-  { bg: '#e11d48', fg: '#ffffff' }, // 5 FLNT
-  { bg: '#7c3aed', fg: '#ffffff' }, // 10 FLNT
+  { bg: '#facc15', fg: '#1c1917' }, // 1 NEIGH
+  { bg: '#f59e0b', fg: '#1c1917' }, // 3 NEIGH
+  { bg: '#e11d48', fg: '#ffffff' }, // 5 NEIGH
+  { bg: '#7c3aed', fg: '#ffffff' }, // 10 NEIGH
   { bg: '#10b981', fg: '#ffffff' }, // 0.05 GRAM
   { bg: '#059669', fg: '#ffffff' }, // 0.1 GRAM
   { bg: '#0ea5e9', fg: '#ffffff' }, // 2 Tickets
@@ -135,7 +135,7 @@ function GamesPage() {
 
   /** Buy a TON luck product (box credit or spin credit) with a verified TON payment. */
   const buyLuck = async (product: LuckProductId): Promise<boolean> => {
-    if (!signed) { toast.error('Open Ducky from Telegram to buy with TON.'); return false; }
+    if (!signed) { toast.error('Open Neon Horse from Telegram to buy with TON.'); return false; }
     if (!address) { await tonConnectUI.openModal(); return false; }
     setBuying(product);
     try {
@@ -238,16 +238,16 @@ function GamesPage() {
     <section className="flint-poster luck7-hero" data-flint-enter>
       <div className="luck7-hero-top">
         <div>
-          <FlintKicker>DUCKY / LUCK — VOL. 07</FlintKicker>
+          <FlintKicker>NEON HORSE / LUCK — VOL. 07</FlintKicker>
           <FlintTitle className="mt-2 text-5xl">FEEL<br />LUCKY?</FlintTitle>
-          <p className="mt-2 max-w-xs text-sm opacity-85">Six vaults. One wheel. FLNT and GRAM inside — up to {BOX_DAILY_CAP} FLNT and {GRAM_DAILY_CAP} GRAM every day.</p>
+          <p className="mt-2 max-w-xs text-sm opacity-85">Six vaults. One wheel. NEIGH and GRAM inside — up to {BOX_DAILY_CAP} NEIGH and {GRAM_DAILY_CAP} GRAM every day.</p>
         </div>
         <img src={tigerFace} alt="Tiger" className="luck7-hero-avatar" />
       </div>
 
       <div className="luck7-hero-art">
         <img src={FLINT_CHARACTERS.hero.url} alt={FLINT_CHARACTERS.hero.alt} className="flint-float" />
-        <span className="luck7-hero-stamp">UP TO 500 FLNT</span>
+        <span className="luck7-hero-stamp">UP TO 500 NEIGH</span>
       </div>
 
       <div className="luck7-wallet">
@@ -267,7 +267,7 @@ function GamesPage() {
       <div className="luck7-caps">
         <div className="luck7-cap">
           <div className="flex items-baseline justify-between text-[11px] font-bold tracking-wide">
-            <span className="flex items-center gap-1.5"><img src={FLINT_COIN.url} alt="" className="size-4 rounded-full object-cover" />FLNT TODAY</span>
+            <span className="flex items-center gap-1.5"><img src={FLINT_COIN.url} alt="" className="size-4 rounded-full object-cover" />NEIGH TODAY</span>
             <span>{earnedToday.toFixed(0)} / {BOX_DAILY_CAP}</span>
           </div>
           <div className="luck7-cap-track mt-1.5">
@@ -285,7 +285,7 @@ function GamesPage() {
         </div>
         <p className="mt-2 flex items-center gap-1.5 text-[11px] opacity-80"><History className="size-3.5" />{openedToday} box{openedToday === 1 ? '' : 'es'} opened · {spinsToday} spin{spinsToday === 1 ? '' : 's'} today · caps reset daily.</p>
       </div>
-      {!signed && <p className="mt-3 flex items-center gap-2 text-xs opacity-90"><img src={FLINT_CHARACTERS.penguin.url} alt="" className="size-8 rounded-full object-cover" />Open Ducky from Telegram to claim tickets and open boxes.</p>}
+      {!signed && <p className="mt-3 flex items-center gap-2 text-xs opacity-90"><img src={FLINT_CHARACTERS.penguin.url} alt="" className="size-8 rounded-full object-cover" />Open Neon Horse from Telegram to claim tickets and open boxes.</p>}
     </section>
 
     {/* ===== THE VAULTS — 2-column grid, one vault per tier ===== */}
@@ -330,8 +330,8 @@ function GamesPage() {
             <div className="luck7-box-body">
               <h3 className="font-display text-2xl">{info.name}</h3>
               <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">{info.tagline}</p>
-              <p className="luck7-max"><img src={FLINT_COIN.url} alt="" className="mr-1 inline-block size-6 rounded-full object-cover align-[-4px]" />{maxPrize} <span className="text-base">FLNT</span></p>
-              <p className="text-[11px] text-muted-foreground">or up to {maxGram} GRAM · 70% FLNT / 30% GRAM</p>
+              <p className="luck7-max"><img src={FLINT_COIN.url} alt="" className="mr-1 inline-block size-6 rounded-full object-cover align-[-4px]" />{maxPrize} <span className="text-base">NEIGH</span></p>
+              <p className="text-[11px] text-muted-foreground">or up to {maxGram} GRAM · 70% NEIGH / 30% GRAM</p>
               {credits > 0 && <p className="mt-1.5 text-xs font-bold text-accent">{credits} paid open{credits === 1 ? '' : 's'} ready</p>}
               <div className="shop8-pay">
                 {tonOnly ? (
@@ -368,7 +368,7 @@ function GamesPage() {
     <section className="wheel7-stage" data-flint-enter>
       <FlintKicker className="text-primary">Spin the wheel</FlintKicker>
       <h2 className="font-display mt-1 text-3xl">LUCKY SPIN.</h2>
-      <p className="mt-1 text-sm opacity-75">Eight prizes. FLNT, GRAM and tickets — rolled on the server. {spinsToday} spin{spinsToday === 1 ? '' : 's'} today.</p>
+      <p className="mt-1 text-sm opacity-75">Eight prizes. NEIGH, GRAM and tickets — rolled on the server. {spinsToday} spin{spinsToday === 1 ? '' : 's'} today.</p>
       <div className="wheel7-wrap">
         <div className="wheel7-pointer" aria-hidden="true"><span className="wheel7-pointer-tip" /></div>
         <div className="wheel7-rim">
@@ -406,24 +406,24 @@ function GamesPage() {
           {buying === 'spin' ? 'Paying…' : `${SPIN_TON_COST} TON`}
         </BigButton>
       </div>
-      <p className="mt-3 text-center text-xs opacity-60">One free spin every day · spin prizes count toward the daily {BOX_DAILY_CAP} FLNT / {GRAM_DAILY_CAP} GRAM caps.</p>
+      <p className="mt-3 text-center text-xs opacity-60">One free spin every day · spin prizes count toward the daily {BOX_DAILY_CAP} NEIGH / {GRAM_DAILY_CAP} GRAM caps.</p>
     </section>
 
     {/* ===== ODDS v7 — rarity cards, not rows ===== */}
     <FlintCard className="mt-6 p-5" data-flint-enter>
       <h2 className="font-display flex items-center gap-2 text-2xl"><Sparkles className="size-5 text-primary" />WHAT&rsquo;S INSIDE</h2>
-      <p className="mt-1 text-xs text-muted-foreground">Every box and spin is rolled on the server. Prizes are FLNT (70%) or GRAM (30%), capped at {BOX_DAILY_CAP} FLNT and {GRAM_DAILY_CAP} GRAM won per day. GRAM prizes are in-app balances only — never an on-chain payout.</p>
+      <p className="mt-1 text-xs text-muted-foreground">Every box and spin is rolled on the server. Prizes are NEIGH (70%) or GRAM (30%), capped at {BOX_DAILY_CAP} NEIGH and {GRAM_DAILY_CAP} GRAM won per day. GRAM prizes are in-app balances only — never an on-chain payout.</p>
       <div className="luck7-odds-grid">
         {BOX_ODDS.map(({ rarity, chance }) => (
           <div key={rarity} className="luck7-odds-card">
             <span className="luck7-odds-bar" style={{ background: RARITY_BAR[rarity] }} />
             <Chip tone={RARITY_TONE[rarity]}>{rarity === 'Legendary' ? <><Star className="mr-1 inline size-3" />Legendary</> : rarity}</Chip>
             <p className="luck7-odds-num">{chance}%</p>
-            <p className="text-[11px] text-muted-foreground">up to {Math.max(...BOX_TIERS.map((t) => t.ranges[rarity][1]))} FLNT · up to {Math.max(...BOX_TIERS.map((t) => t.gramRanges[rarity][1]))} GRAM</p>
+            <p className="text-[11px] text-muted-foreground">up to {Math.max(...BOX_TIERS.map((t) => t.ranges[rarity][1]))} NEIGH · up to {Math.max(...BOX_TIERS.map((t) => t.gramRanges[rarity][1]))} GRAM</p>
           </div>
         ))}
       </div>
-      <p className="mt-4 flex items-center gap-2 text-xs text-muted-foreground"><img src={FLINT_COIN.url} alt="" className="size-4 shrink-0 rounded-full object-cover" />Prizes land in your FLNT or GRAM balance instantly. Legendary hits are rare — 3 out of every 100 boxes.</p>
+      <p className="mt-4 flex items-center gap-2 text-xs text-muted-foreground"><img src={FLINT_COIN.url} alt="" className="size-4 shrink-0 rounded-full object-cover" />Prizes land in your NEIGH or GRAM balance instantly. Legendary hits are rare — 3 out of every 100 boxes.</p>
     </FlintCard>
 
     {/* ===== REVEAL v7 — the win moment ===== */}
@@ -434,7 +434,7 @@ function GamesPage() {
         </div>}
         {reveal.kind === 'box' && reveal.rarity && <div className="mt-4"><Chip tone={RARITY_TONE[reveal.rarity]}>{reveal.rarity === 'Legendary' ? <><Star className="mr-1 inline size-3" />Legendary</> : reveal.rarity}</Chip></div>}
         <div className="luck7-reveal-prize luck-burst">
-          {reveal.currency === 'FLNT' && <img src={FLINT_COIN.url} alt="" className="size-16 rounded-full object-cover" />}
+          {reveal.currency === 'NEIGH' && <img src={FLINT_COIN.url} alt="" className="size-16 rounded-full object-cover" />}
           {reveal.currency === 'GRAM' && <span className="flex size-16 items-center justify-center rounded-full bg-primary/15"><GramIcon className="size-10" /></span>}
           {reveal.currency === 'TICKET' && <span className="flex size-16 items-center justify-center rounded-full bg-primary/15"><TicketCheck className="size-9 text-primary" /></span>}
         </div>

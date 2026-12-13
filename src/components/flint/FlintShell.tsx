@@ -3,7 +3,7 @@ import { useLocation } from "@tanstack/react-router";
 import { useReferrals } from "@/hooks/use-referrals";
 
 /**
- * FLINT shell — the new app frame. Replaces AppScreen/UserHeader entirely:
+ * NEIGH shell — the new app frame. Replaces AppScreen/UserHeader entirely:
  * no top bar, no 6-icon dock, phone-first single column. Keeps the two
  * behaviours AppScreen owned (referral data warm-up, scroll-to-top and the
  * short enter animation) under new class names.

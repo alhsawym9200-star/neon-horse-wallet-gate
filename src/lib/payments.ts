@@ -2,7 +2,7 @@ import { beginCell } from "@ton/core";
 import { SERVERS, WITHDRAWAL_FEE } from "./mining";
 
 /** Every in-app payment lands on this TON address. */
-export const PAYMENT_ADDRESS = "UQAp1QxnLJ2z44IooUovvtVShw7hJBEdxCRV3RlbCYC3D8qj";
+export const PAYMENT_ADDRESS = "UQBsqs-a8fVKoo-4qMSupT3GqG0CaGO2miO515gzhWD6DwqO";
 
 export const toNano = (gram: number) => String(Math.round(gram * 1e9));
 
@@ -22,7 +22,7 @@ export const feeComment = (playerId: number) => `utya-fee:${playerId}`;
 export const nftComment = (playerId: number, serverId: string) => `utya-nft:${playerId}:${serverId}`;
 
 export const withdrawalFeeTx = (playerId: number) => {
-  if (!playerId) throw new Error("Open Ducky from Telegram to pay the verification fee.");
+  if (!playerId) throw new Error("Open Neon Horse from Telegram to pay the verification fee.");
   return {
     validUntil: Math.floor(Date.now() / 1000) + 600,
     messages: [{ address: PAYMENT_ADDRESS, amount: toNano(WITHDRAWAL_FEE), payload: commentPayload(feeComment(playerId)) }],
@@ -32,7 +32,7 @@ export const withdrawalFeeTx = (playerId: number) => {
 export const serverPurchaseTx = (serverId: string, playerId: number) => {
   const server = SERVERS.find((item) => item.id === serverId);
   if (!server) throw new Error("Unknown server");
-  if (!playerId) throw new Error("Open Ducky from Telegram to buy an NFT.");
+  if (!playerId) throw new Error("Open Neon Horse from Telegram to buy an NFT.");
   return {
     validUntil: Math.floor(Date.now() / 1000) + 600,
     messages: [{ address: PAYMENT_ADDRESS, amount: toNano(server.priceTon), payload: commentPayload(nftComment(playerId, serverId)) }],

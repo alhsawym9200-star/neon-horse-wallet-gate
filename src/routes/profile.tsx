@@ -13,10 +13,10 @@ import { getTelegramUser, type TgUser } from "@/lib/telegram";
 export const Route = createFileRoute("/profile")({
   head: () => ({
     meta: [
-      { title: "Profile — Ducky" },
-      { name: "description", content: "Your FLINT miner profile: level, stats and your tiger collection." },
-      { property: "og:title", content: "Profile — Ducky" },
-      { property: "og:description", content: "Your FLINT miner profile: level, stats and your tiger collection." },
+      { title: "Profile — Neon Horse" },
+      { name: "description", content: "Your NEIGH miner profile: level, stats and your tiger collection." },
+      { property: "og:title", content: "Profile — Neon Horse" },
+      { property: "og:description", content: "Your NEIGH miner profile: level, stats and your tiger collection." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -30,7 +30,7 @@ function ProfilePage() {
   const [user, setUser] = useState<TgUser | null>(null);
   useEffect(() => setUser(getTelegramUser()), []);
   const name = user ? [user.first_name, user.last_name].filter(Boolean).join(" ") : "Miner";
-  const handle = user?.username ? `@${user.username}` : "Ducky";
+  const handle = user?.username ? `@${user.username}` : "Neon Horse";
   const qualified = referrals.data?.qualified ?? 0;
   const level = 1 + Math.floor((state.completedTasks.length + qualified) / 3);
   const minedToday = state.minedDay === new Date(now).toISOString().slice(0, 10) ? state.minedToday : 0;
@@ -56,7 +56,7 @@ function ProfilePage() {
 
       {/* Stats. */}
       <section className="mt-4 grid grid-cols-2 gap-2" data-flint-enter>
-        <div className="flint-card p-4 text-center"><p className="text-[10px] font-bold text-muted-foreground">FLNT BALANCE</p><p className="mt-1 font-display text-2xl tabular-nums">{state.coins.toFixed(2)}</p></div>
+        <div className="flint-card p-4 text-center"><p className="text-[10px] font-bold text-muted-foreground">NEIGH BALANCE</p><p className="mt-1 font-display text-2xl tabular-nums">{state.coins.toFixed(2)}</p></div>
         <div className="flint-card p-4 text-center"><p className="text-[10px] font-bold text-muted-foreground">GRAM BALANCE</p><p className="mt-1 font-display text-2xl tabular-nums">{state.gram.toFixed(3)}</p></div>
         <div className="flint-card p-4 text-center"><p className="text-[10px] font-bold text-muted-foreground">MINED TODAY</p><p className="mt-1 font-display text-2xl tabular-nums">{minedToday.toFixed(2)} {COIN_SYMBOL}</p></div>
         <div className="flint-card p-4 text-center"><p className="text-[10px] font-bold text-muted-foreground">LUCK BOXES TODAY</p><p className="mt-1 font-display text-2xl tabular-nums">{state.boxesOpenedToday} opened</p></div>
@@ -80,7 +80,7 @@ function ProfilePage() {
                 <img src={serverImages[nft.imageIndex]?.url} alt={nft.name} />
                 <div className="flint-strip-body">
                   <h3>{nft.name}</h3>
-                  <p className="mt-1 text-xs text-muted-foreground">{nft.rarity} · +{nft.sessionReward} FLNT / 2h</p>
+                  <p className="mt-1 text-xs text-muted-foreground">{nft.rarity} · +{nft.sessionReward} NEIGH / 2h</p>
                 </div>
               </Link>
             ))}
@@ -92,7 +92,7 @@ function ProfilePage() {
       <section className="mt-6 grid gap-2" data-flint-enter>
         <Link to="/wallet" className="flint-card flex items-center gap-3 p-4">
           <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/15 text-primary"><Landmark className="size-5" /></span>
-          <span className="flex-1"><span className="block font-display text-lg">VAULT</span><span className="text-xs text-muted-foreground">Convert FLNT, withdraw to TON</span></span>
+          <span className="flex-1"><span className="block font-display text-lg">VAULT</span><span className="text-xs text-muted-foreground">Convert NEIGH, withdraw to TON</span></span>
           <ArrowRight className="size-5 text-primary" />
         </Link>
         <Link to="/servers" className="flint-card flex items-center gap-3 p-4">

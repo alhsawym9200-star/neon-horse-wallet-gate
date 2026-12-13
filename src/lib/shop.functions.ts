@@ -52,7 +52,7 @@ export const grantShopTicketsFn = createServerFn({ method: 'POST' })
 /**
  * Re-check a wallet verification fee payment without sending another
  * transaction: matches the `utya-fee:<playerId>` transfer (or, for a legacy
- * comment-less payment, a 0.5 TON transfer from the caller's own wallet) and
+ * comment-less payment, a fee transfer from the caller's own wallet) and
  * sets feePaid. The fee button uses this after a payment that was not
  * indexed yet, so the player never pays the fee twice.
  */

@@ -15,7 +15,7 @@ export function useAds(placement:AdPlacement) {
   const showAd=async()=>{
     if(busy)return undefined;const initData=getWebApp()?.initData ?? '';
     if(!config.data?.available)throw new Error('Ads are not available right now. Try again later.');
-    if(!initData)throw new Error('Open Ducky from Telegram to watch an ad.');
+    if(!initData)throw new Error('Open Neon Horse from Telegram to watch an ad.');
     setBusy(true);setPending(false);
     try {
       const getSdk=()=>(window as unknown as Record<string,((options:{ymid:string;requestVar:string})=>Promise<unknown>)|undefined>)[AD_SDK];

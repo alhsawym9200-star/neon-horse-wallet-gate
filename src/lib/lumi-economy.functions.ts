@@ -11,7 +11,7 @@ export const readMining = createServerFn({ method: "POST" })
     const first = await readPlayer(user.id);
     if (first.state.welcomeClaimed) return first.state;
     // First open for a player who has not received the welcome bonus yet:
-    // credit it once, in FLNT at the live price. Prices are only fetched
+    // credit it once, in NEIGH at the live price. Prices are only fetched
     // when a credit is actually pending, so normal reads add no extra call.
     const { fetchPrices } = await import("./gram-price");
     const prices = await fetchPrices();

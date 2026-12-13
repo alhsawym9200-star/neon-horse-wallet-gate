@@ -14,10 +14,10 @@ import { haptic, openTelegramLink } from "@/lib/telegram";
 export const Route = createFileRoute("/tasks")({
   head: () => ({
     meta: [
-      { title: "Missions — Ducky" },
-      { name: "description", content: "Complete partner and community missions to earn FLNT." },
-      { property: "og:title", content: "Missions — Ducky" },
-      { property: "og:description", content: "Complete partner and community missions to earn FLNT." },
+      { title: "Missions — Neon Horse" },
+      { name: "description", content: "Complete partner and community missions to earn NEIGH." },
+      { property: "og:title", content: "Missions — Neon Horse" },
+      { property: "og:description", content: "Complete partner and community missions to earn NEIGH." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -37,7 +37,7 @@ function TasksPage() {
       <section className="flint-poster flex items-center gap-4 p-5" data-flint-enter>
         <img src={FLINT_CHARACTERS.panther.url} alt={FLINT_CHARACTERS.panther.alt} className="h-24 w-24 shrink-0 rounded-2xl object-cover object-[center_25%]" />
         <div className="min-w-0">
-          <FlintKicker>DUCKY / MISSIONS</FlintKicker>
+          <FlintKicker>NEON HORSE / MISSIONS</FlintKicker>
           <h1 className="flint-title mt-2 text-4xl">MAKE IT<br />COUNT.</h1>
           <p className="mt-2 text-xs opacity-85">
             {left === 0 ? "All missions completed" : `${left} open · ${reward} ${COIN_SYMBOL} per mission`}

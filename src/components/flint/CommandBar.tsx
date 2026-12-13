@@ -2,7 +2,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { Dices, Landmark, Pickaxe, ScrollText, Store } from "lucide-react";
 
 /**
- * FLINT command bar — the only navigation in the v3 app. One bottom bar:
+ * NEIGH command bar — the only navigation in the v3 app. One bottom bar:
  * Luck, Missions, a big central red MINING button, Store, Vault. The old
  * top bar + 6-icon dock are gone; Collection and Invite live inside
  * Home / Profile, not in the nav.
@@ -17,7 +17,7 @@ const items = [
 export function CommandBar() {
   const { pathname } = useLocation();
   return (
-    <nav aria-label="FLINT navigation" className="flint-command-wrap">
+    <nav aria-label="NEIGH navigation" className="flint-command-wrap">
       <div className="flint-command">
         <Link to="/games" data-active={pathname === "/games"} className="flint-command-item">
           <Dices />

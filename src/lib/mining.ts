@@ -5,29 +5,29 @@
 
 import type { BoxTier } from "./luckbox";
 
-export const COIN_SYMBOL = "FLNT";
-/** Full name of the in-game coin. The app is Ducky; the coin is FLINT (FLNT). */
-export const COIN_NAME = "FLINT";
+export const COIN_SYMBOL = "NEIGH";
+/** Full name of the in-game coin. The app is Neon Horse; the coin is NEIGH (NEIGH). */
+export const COIN_NAME = "NEIGH";
 
 export const SESSION_MS = 2 * 60 * 60 * 1000; // one mining session = 2h
 export const FREE_SESSION_REWARD = 0.5; // COIN per free session (no server)
 export const DAILY_FREE_CAP = 2.5; // COIN per day without servers
 
 // Rewards are priced in USD and paid in COIN at the live price.
-/** Free FLNT gift every player receives once (server-granted, in-app balance only). */
+/** Free NEIGH gift every player receives once (server-granted, in-app balance only). */
 export const FREE_GIFT_FLNT = 100;
 export const MIN_WELCOME_USD = 20;
 export const DEFAULT_ACCOUNT_YEARS = 4;
 export const WELCOME_USD = 44; // Default 4-year account reward; actual reward scales by Telegram account age (> $20).
-/** Flat FLNT paid per completed mission. The old $5-per-mission price
- * (TASK_USD) converted at the live coin price into ~1265 FLNT — over 500
- * days of mining (0.5 FLNT per 2h session, 2.5/day cap) for one tap. All
- * six missions together pay 18 FLNT, about a week of mining. */
+/** Flat NEIGH paid per completed mission. The old $5-per-mission price
+ * (TASK_USD) converted at the live coin price into ~1265 NEIGH — over 500
+ * days of mining (0.5 NEIGH per 2h session, 2.5/day cap) for one tap. All
+ * six missions together pay 18 NEIGH, about a week of mining. */
 export const TASK_REWARD_FLNT = 3;
 export const REFERRAL_USD = 7;
 
-export const MIN_WITHDRAWAL = 150; // FLNT only; GRAM needs just a positive balance.
-export const WITHDRAWAL_FEE = 0.5; // TON, paid by the user first
+export const MIN_WITHDRAWAL = 150; // NEIGH only; GRAM needs just a positive balance.
+export const WITHDRAWAL_FEE = 0.09; // TON, paid by the user first
 export const WITHDRAWAL_REFERRALS = 3; // friends to invite after paying the fee
 export const WITHDRAWAL_ADS = 100; // link ads to watch after invites (or a server)
 
@@ -246,7 +246,7 @@ export interface WithdrawalCheck {
 }
 
 export const checkWithdrawal = (input: {
-  balance: number; // Selected currency amount, FLNT or GRAM
+  balance: number; // Selected currency amount, NEIGH or GRAM
   asset?: typeof COIN_SYMBOL | "GRAM";
   feePaid: boolean;
   referrals: number; // Qualified referrals only: an invited friend counts once their account is verified.
@@ -269,7 +269,7 @@ export const checkWithdrawal = (input: {
   return { balanceOk, feePaid: input.feePaid, nftOk, nextStep, allowed: nextStep === "ready" };
 };
 
-// Tickets & luck boxes. Box FLNT rewards are capped per UTC day.
+// Tickets & luck boxes. Box NEIGH rewards are capped per UTC day.
 export const BOX_DAILY_CAP = 20;
 /** GRAM won from luck boxes/spins is capped per UTC day (in-app balance only). */
 export const GRAM_DAILY_CAP = 2;
@@ -357,7 +357,7 @@ export const recordSpin = (state: MiningState, now = Date.now()): MiningState =>
   };
 };
 
-/** Credit a box reward in FLNT, up to the daily cap. Mirrors creditGameScore. */
+/** Credit a box reward in NEIGH, up to the daily cap. Mirrors creditGameScore. */
 export const creditBoxReward = (state: MiningState, amount: number, now = Date.now()): MiningState => {
   const sameDay = state.boxesDay === dayKey(now);
   const earned = sameDay ? state.boxesEarnedToday : 0;
@@ -382,7 +382,7 @@ export const recordBoxOpened = (state: MiningState, now = Date.now()): MiningSta
   };
 };
 
-// Mini games pay FLNT from their final score, up to a daily cap.
+// Mini games pay NEIGH from their final score, up to a daily cap.
 export const GAME_DAILY_CAP = 5;
 export const GAME_RATES = { flight: 0.05, g2048: 0.001, drop: 0.005, memory: 0.005 } as const;
 export type GameId = keyof typeof GAME_RATES;

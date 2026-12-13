@@ -16,8 +16,8 @@ import goldBox from '@/assets/boxes/box-gold.webp';
 
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [
-    { title: 'Ducky — Mining Overview' }, { name: 'description', content: 'Your Ducky account: FLNT mining, tickets, luck boxes, collectible tigers, tasks and TON purchases.' },
-    { property: 'og:title', content: 'Ducky — Mining Overview' }, { property: 'og:description', content: 'Your mining balance, active session and next Ducky challenge in one place.' },
+    { title: 'Neon Horse — Mining Overview' }, { name: 'description', content: 'Your Neon Horse account: NEIGH mining, tickets, luck boxes, collectible tigers, tasks and TON purchases.' },
+    { property: 'og:title', content: 'Neon Horse — Mining Overview' }, { property: 'og:description', content: 'Your mining balance, active session and next Neon Horse challenge in one place.' },
     { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' },
   ] }), loader: ({ context }) => context.queryClient.ensureQueryData(pricesQuery), component: HomePage,
 });
@@ -39,12 +39,12 @@ function HomePage() {
   const openTasks = TASKS.filter((t) => !state.completedTasks.includes(t.id)).length;
 
   return <FlintShell>
-    {/* Poster hero: FLINT the tiger inside the session ring, balance as the headline. */}
+    {/* Poster hero: NEIGH the tiger inside the session ring, balance as the headline. */}
     <section className="flint-poster flint-hero" data-flint-enter>
       <div className="flint-hero-top">
         <div>
-          <FlintKicker>THE DUCKY<br />MINING CLUB</FlintKicker>
-          <p className="mt-2 text-[10px] font-bold tracking-[0.25em] opacity-80">FLNT / VOL. 02</p>
+          <FlintKicker>THE NEON HORSE<br />MINING CLUB</FlintKicker>
+          <p className="mt-2 text-[10px] font-bold tracking-[0.25em] opacity-80">NEIGH / VOL. 02</p>
         </div>
         <Link to="/profile" className="flint-avatar-btn" aria-label="Your profile">
           <img src={FLINT_CHARACTERS.hero.url} alt="" />
@@ -61,13 +61,13 @@ function HomePage() {
           <img src={FLINT_COIN.url} alt={FLINT_COIN.alt} className="mr-2 inline-block size-9 rounded-full object-cover align-[-7px]" />
           {liveCoins.toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 })} <small>{COIN_SYMBOL}</small>
         </p>
-        <p className="mt-1 text-sm opacity-85">≈ {usd != null ? formatUsd(usd) : '$—'} · <a href={GRAM_SWAP_URL} target="_blank" rel="noreferrer" className="underline">1 FLNT = {prices.coin != null ? formatUsd(prices.coin) : '$—'}</a></p>
+        <p className="mt-1 text-sm opacity-85">≈ {usd != null ? formatUsd(usd) : '$—'} · <a href={GRAM_SWAP_URL} target="_blank" rel="noreferrer" className="underline">1 NEIGH = {prices.coin != null ? formatUsd(prices.coin) : '$—'}</a></p>
         <p className="mt-3 text-xs font-bold tracking-[0.2em] uppercase opacity-90">
           {done ? 'Session complete — claim it' : mining ? `Mining · ${formatRemaining(remaining)}` : 'Ready to mine'}
         </p>
         <div className="mx-auto mt-4 max-w-xs">
           <BigButton variant="cream" disabled={mining && !done} onClick={() => { haptic('medium'); if (done) claim(); else if (!mining) start(); }}>
-            {done ? <><Package className="mr-2 inline size-5" />Claim {reward} FLNT</> : mining ? <>Mining · {formatRemaining(remaining)}</> : reward > 0 ? <><Bolt className="mr-2 inline size-5" />Start mining</> : 'Daily limit reached'}
+            {done ? <><Package className="mr-2 inline size-5" />Claim {reward} NEIGH</> : mining ? <>Mining · {formatRemaining(remaining)}</> : reward > 0 ? <><Bolt className="mr-2 inline size-5" />Start mining</> : 'Daily limit reached'}
           </BigButton>
         </div>
       </div>
@@ -75,7 +75,7 @@ function HomePage() {
 
     {/* Stats, no ledger table. */}
     <div className="mt-4 grid grid-cols-3 gap-2" data-flint-enter>
-      <div className="flint-card px-3 py-3 text-center"><p className="text-[10px] font-bold text-muted-foreground">PER 2 HOURS</p><p className="mt-1 font-display text-2xl">{reward} <span className="text-sm text-primary">FLNT</span></p></div>
+      <div className="flint-card px-3 py-3 text-center"><p className="text-[10px] font-bold text-muted-foreground">PER 2 HOURS</p><p className="mt-1 font-display text-2xl">{reward} <span className="text-sm text-primary">NEIGH</span></p></div>
       <div className="flint-card px-3 py-3 text-center"><p className="text-[10px] font-bold text-muted-foreground">TODAY / LIMIT</p><p className="mt-1 font-display text-2xl">{minedToday} / {dailyCap}</p></div>
       <div className="flint-card px-3 py-3 text-center"><p className="text-[10px] font-bold text-muted-foreground">YOUR TIGERS</p><p className="mt-1 font-display text-2xl">{state.serverPurchases.length} / 9</p></div>
     </div>
@@ -118,7 +118,7 @@ function HomePage() {
         <img src={FLINT_CHARACTERS.penguin.url} alt={FLINT_CHARACTERS.penguin.alt} className="h-16 w-16 rounded-2xl object-cover object-[center_25%]" />
         <div className="min-w-0 flex-1">
           <p className="font-display text-xl">MISSIONS</p>
-          <p className="text-xs text-muted-foreground">{openTasks === 0 ? 'All missions done — nice work' : `${openTasks} open · earn FLNT per mission`}</p>
+          <p className="text-xs text-muted-foreground">{openTasks === 0 ? 'All missions done — nice work' : `${openTasks} open · earn NEIGH per mission`}</p>
         </div>
         <ArrowRight className="size-5 shrink-0 text-primary" />
       </Link>

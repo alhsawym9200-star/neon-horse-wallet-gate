@@ -197,7 +197,7 @@ export async function verifyLuckOrder(playerId:number, orderId:string, sender?: 
   return {paid:true,reward:order.reward};
 }
 /**
- * Confirm the 0.5 TON wallet verification fee for a player: match the
+ * Confirm the wallet verification fee for a player: match the
  * `utya-fee:<playerId>` transfer (or, for a legacy comment-less payment, a
  * 0.5 TON transfer from the player's own wallet) and set feePaid in state.
  * Idempotent: an already-paid fee returns paid without touching state.

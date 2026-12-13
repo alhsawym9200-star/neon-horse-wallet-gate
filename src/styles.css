@@ -515,7 +515,7 @@ html, body { height:100%; overflow:hidden; font-size:100%; overscroll-behavior:n
 .game-hud .text-muted-foreground { color:color-mix(in oklab, var(--poster-cream) 82%, transparent); }
 
 
-/* ================= FLINT v2 — brand-new app layer =================
+/* ================= NEIGH v2 — brand-new app layer =================
    New component system. Same palette values (--poster-*, --primary),
    completely new composition: phone-first single column, command bar,
    poster heroes, rings instead of linear bars, stamps instead of

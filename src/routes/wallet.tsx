@@ -43,15 +43,15 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/wallet")({
   head: () => ({
     meta: [
-      { title: "Vault — Ducky" },
+      { title: "Vault — Neon Horse" },
       {
         name: "description",
-        content: "Convert FLNT to GRAM at live prices and withdraw to your TON wallet.",
+        content: "Convert NEIGH to GRAM at live prices and withdraw to your TON wallet.",
       },
-      { property: "og:title", content: "Vault — Ducky" },
+      { property: "og:title", content: "Vault — Neon Horse" },
       {
         property: "og:description",
-        content: "Convert FLNT to GRAM at live prices and withdraw to your TON wallet.",
+        content: "Convert NEIGH to GRAM at live prices and withdraw to your TON wallet.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -78,7 +78,7 @@ function WalletPage() {
   // The link opens first, from the tap gesture, then the view is recorded.
   const watchWithdrawalLinkAd = async () => {
     const initData = getWebApp()?.initData ?? "";
-    if (!initData) { toast.info("Open Ducky from Telegram to watch ads."); return; }
+    if (!initData) { toast.info("Open Neon Horse from Telegram to watch ads."); return; }
     openTelegramLink(WITHDRAWAL_AD_URL);
     const state = await recordLinkAd({ data: { initData } });
     client.setQueryData(["lumi-mining"], state);
@@ -144,7 +144,7 @@ function WalletPage() {
   return (
     <FlintShell>
       <div className="mb-4 flex items-center justify-between" data-flint-enter>
-        <FlintKicker className="text-primary">DUCKY / VAULT</FlintKicker>
+        <FlintKicker className="text-primary">NEON HORSE / VAULT</FlintKicker>
         <Chip tone={address ? "green" : "plain"}>
           <KeyRound className="size-3" />
           {address ? "LINKED" : "GUEST"}
@@ -158,7 +158,7 @@ function WalletPage() {
             <Landmark className="size-5" />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="font-display text-lg leading-none">DUCKY VAULT</p>
+            <p className="font-display text-lg leading-none">NEON HORSE VAULT</p>
             <p className="mt-1 truncate font-mono text-xs opacity-70">
               {address ? shortAddress(address) : "No wallet connected"}
             </p>
@@ -285,7 +285,7 @@ function WalletPage() {
         feeAttempted={feeAttempted}
         onCheckFee={async () => {
           const initData = getWebApp()?.initData ?? "";
-          if (!initData) { toast.info("Open Ducky from Telegram to check your payment."); return; }
+          if (!initData) { toast.info("Open Neon Horse from Telegram to check your payment."); return; }
           const result = await checkFee({ data: { initData, sender: address || undefined } });
           await client.invalidateQueries({ queryKey: ["lumi-mining"] });
           if (result.paid) toast.success("Verification fee confirmed.");
@@ -293,7 +293,7 @@ function WalletPage() {
         }}
         onPayFee={async () => {
           const playerId = getTelegramUser()?.id;
-          if (!playerId) { toast.error("Open Ducky from Telegram to pay the verification fee."); return; }
+          if (!playerId) { toast.error("Open Neon Horse from Telegram to pay the verification fee."); return; }
           const result = await tonConnectUI.sendTransaction(withdrawalFeeTx(playerId));
           setFeeAttempted(true);
           markFeePaid(result.boc);
@@ -373,7 +373,7 @@ function ConvertSheet({
         Convert to GRAM
       </Button>
       <p className="mt-3 text-center text-xs text-muted-foreground">
-        Live FLNT rate · no hidden fees
+        Live NEIGH rate · no hidden fees
       </p>
     </FlintSheet>
   );

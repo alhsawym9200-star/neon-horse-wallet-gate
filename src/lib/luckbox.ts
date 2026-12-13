@@ -1,5 +1,5 @@
 /**
- * Luck boxes and the lucky spin. Tickets open boxes; boxes pay FLNT or GRAM.
+ * Luck boxes and the lucky spin. Tickets open boxes; boxes pay NEIGH or GRAM.
  * All amounts are in-app balances only — never an on-chain payout promise.
  * The roll and the credit happen only on the server (luckbox.server.ts) —
  * never trust a client roll.
@@ -7,7 +7,7 @@
 
 export type BoxTier = "wooden" | "bronze" | "silver" | "gold" | "diamond" | "mythic";
 export type BoxRarity = "Common" | "Rare" | "Epic" | "Legendary";
-export type PrizeCurrency = "FLNT" | "GRAM";
+export type PrizeCurrency = "NEIGH" | "GRAM";
 
 export interface BoxRoll {
   tier: BoxTier;
@@ -24,7 +24,7 @@ export interface BoxTierInfo {
   /** TON price — every box can be bought with TON, or opened with tickets. */
   ton: number; // TON
   tagline: string;
-  /** [min, max] FLNT per rarity, in Common / Rare / Epic / Legendary order. */
+  /** [min, max] NEIGH per rarity, in Common / Rare / Epic / Legendary order. */
   ranges: Record<BoxRarity, readonly [number, number]>;
   /** [min, max] GRAM per rarity — GRAM is the rarer prize (30% of rolls). */
   gramRanges: Record<BoxRarity, readonly [number, number]>;
@@ -95,7 +95,7 @@ export const BOX_TIERS: BoxTierInfo[] = [
     name: "Gold Box",
     cost: 5,
     ton: 0.15,
-    tagline: "The big one. Up to 200 FLNT inside. 5 tickets or 0.15 TON.",
+    tagline: "The big one. Up to 200 NEIGH inside. 5 tickets or 0.15 TON.",
     ranges: { Common: [8, 20], Rare: [21, 45], Epic: [46, 90], Legendary: [91, 200] },
     gramRanges: { Common: [0.08, 0.2], Rare: [0.21, 0.45], Epic: [0.46, 0.9], Legendary: [0.91, 2] },
   },
@@ -104,7 +104,7 @@ export const BOX_TIERS: BoxTierInfo[] = [
     name: "Diamond Box",
     cost: 0,
     ton: 0.2,
-    tagline: "Paid with TON. Up to 300 FLNT or 3 GRAM inside.",
+    tagline: "Paid with TON. Up to 300 NEIGH or 3 GRAM inside.",
     ranges: { Common: [15, 35], Rare: [36, 70], Epic: [71, 130], Legendary: [131, 300] },
     gramRanges: { Common: [0.15, 0.35], Rare: [0.36, 0.7], Epic: [0.71, 1.3], Legendary: [1.31, 3] },
   },
@@ -113,7 +113,7 @@ export const BOX_TIERS: BoxTierInfo[] = [
     name: "Mythic Box",
     cost: 0,
     ton: 0.5,
-    tagline: "The rarest box. Up to 500 FLNT or 5 GRAM inside.",
+    tagline: "The rarest box. Up to 500 NEIGH or 5 GRAM inside.",
     ranges: { Common: [30, 60], Rare: [61, 120], Epic: [121, 220], Legendary: [221, 500] },
     gramRanges: { Common: [0.3, 0.6], Rare: [0.61, 1.2], Epic: [1.21, 2.2], Legendary: [2.21, 5] },
   },
@@ -129,12 +129,12 @@ export const BOX_ODDS: { rarity: BoxRarity; chance: number }[] = [
   { rarity: "Legendary", chance: 3 },
 ];
 
-/** Prize currency split: 70% FLNT, 30% GRAM. */
+/** Prize currency split: 70% NEIGH, 30% GRAM. */
 export const FLNT_PRIZE_CHANCE = 0.7;
 
 /**
  * Roll one box from a uniform random in [0, 1) for the rarity band and a
- * second one for the prize currency (FLNT 70% / GRAM 30%). The amount is
+ * second one for the prize currency (NEIGH 70% / GRAM 30%). The amount is
  * spread evenly across that rarity's range using the position inside the
  * band, so the roll is fully deterministic from its inputs (and easy to
  * test at the boundaries). GRAM amounts use 2 decimals.
@@ -152,14 +152,14 @@ export const rollBox = (tier: BoxTier, random01: number, currencyRandom = 0): Bo
   const bandStart = rarity === "Common" ? 0 : rarity === "Rare" ? 0.55 : rarity === "Epic" ? 0.85 : 0.97;
   const bandWidth = rarity === "Common" ? 0.55 : rarity === "Rare" ? 0.3 : rarity === "Epic" ? 0.12 : 0.03;
   const position = (random01 - bandStart) / bandWidth;
-  const currency: PrizeCurrency = currencyRandom < FLNT_PRIZE_CHANCE ? "FLNT" : "GRAM";
-  const [min, max] = currency === "FLNT" ? info.ranges[rarity] : info.gramRanges[rarity];
-  const raw = min + position * (max - min + (currency === "FLNT" ? 1 : 0));
-  const amount = currency === "FLNT" ? Math.floor(raw) : Math.floor(raw * 100) / 100;
+  const currency: PrizeCurrency = currencyRandom < FLNT_PRIZE_CHANCE ? "NEIGH" : "GRAM";
+  const [min, max] = currency === "NEIGH" ? info.ranges[rarity] : info.gramRanges[rarity];
+  const raw = min + position * (max - min + (currency === "NEIGH" ? 1 : 0));
+  const amount = currency === "NEIGH" ? Math.floor(raw) : Math.floor(raw * 100) / 100;
   return { tier, rarity, currency, amount };
 };
 
-/** Lucky spin. One wheel, eight segments — FLNT, GRAM and ticket prizes. */
+/** Lucky spin. One wheel, eight segments — NEIGH, GRAM and ticket prizes. */
 export interface SpinSegment {
   label: string;
   currency: PrizeCurrency | "TICKET";
@@ -167,10 +167,10 @@ export interface SpinSegment {
 }
 
 export const SPIN_SEGMENTS: SpinSegment[] = [
-  { label: "1 FLNT", currency: "FLNT", amount: 1 },
-  { label: "3 FLNT", currency: "FLNT", amount: 3 },
-  { label: "5 FLNT", currency: "FLNT", amount: 5 },
-  { label: "10 FLNT", currency: "FLNT", amount: 10 },
+  { label: "1 NEIGH", currency: "NEIGH", amount: 1 },
+  { label: "3 NEIGH", currency: "NEIGH", amount: 3 },
+  { label: "5 NEIGH", currency: "NEIGH", amount: 5 },
+  { label: "10 NEIGH", currency: "NEIGH", amount: 10 },
   { label: "0.05 GRAM", currency: "GRAM", amount: 0.05 },
   { label: "0.1 GRAM", currency: "GRAM", amount: 0.1 },
   { label: "2 Tickets", currency: "TICKET", amount: 2 },
