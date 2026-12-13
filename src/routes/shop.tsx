@@ -206,7 +206,7 @@ function ShopPage() {
     {/* ===== FEATURED DEAL — starter bundle, horizontal ===== */}
     <article className="shop8-deal" data-flint-enter>
       <div className="shop8-deal-art">
-        <img src={media.starter.img} alt="Starter bundle — tiger with tickets and a gift box" />
+        <img src={media.starter.img} alt="Starter bundle — samurai horse with tickets and a gift box" />
       </div>
       <div className="shop8-deal-body">
         <p className="flex items-center justify-between gap-2 text-[10px] font-bold tracking-[0.2em] opacity-85"><span>DEAL OF THE WEEK</span><span className="shop8-save">{media.starter.save}</span></p>

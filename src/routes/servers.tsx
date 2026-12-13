@@ -19,10 +19,10 @@ const POSTER_WORDS = ["NOIR", "ORBIT", "SCARLET", "GOLD", "COBALT", "CHROME", "F
 
 export const Route = createFileRoute("/servers")({
   head: () => ({ meta: [
-    { title: "Duck NFTs — Neon Horse" },
-    { name: "description", content: "Collect 9 Duck NFTs from 1 TON. Each NFT boosts your NEIGH mining." },
-    { property: "og:title", content: "Duck NFTs — Neon Horse" },
-    { property: "og:description", content: "Collect 9 Duck NFTs that boost your NEIGH mining." },
+    { title: "Horse NFTs — Neon Horse" },
+    { name: "description", content: "Collect 9 Horse NFTs from 1 TON. Each NFT boosts your NEIGH mining." },
+    { property: "og:title", content: "Horse NFTs — Neon Horse" },
+    { property: "og:description", content: "Collect 9 Horse NFTs that boost your NEIGH mining." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
@@ -89,7 +89,7 @@ function ServersPage() {
   return <FlintShell>
     <header className="mb-5" data-flint-enter>
       <FlintKicker className="text-primary">NEON HORSE / THE COLLECTION</FlintKicker>
-      <h1 className="mt-2 font-display text-4xl">NINE DUCKS.<br />ONE WALL.</h1>
+      <h1 className="mt-2 font-display text-4xl">NINE WARHORSES.<br />ONE WALL.</h1>
       <p className="mt-2 text-sm text-muted-foreground">9 editions. Each one boosts your NEIGH mining.</p>
     </header>
 
@@ -128,7 +128,7 @@ function ServersPage() {
     <FlintSheet
       open={selected != null && !modalOpen}
       onClose={() => { if (!busy) setSelectedId(null); }}
-      title={submitted ? "Transaction submitted" : selected?.name ?? "Duck NFT"}
+      title={submitted ? "Transaction submitted" : selected?.name ?? "Horse NFT"}
       fullscreen
     >
       {selected && <>
@@ -137,7 +137,7 @@ function ServersPage() {
           <span className="flint-nft-edition">NEON HORSE / {String(selected.imageIndex + 1).padStart(2, "0")}<br />{selected.rarity.toUpperCase()}</span>
           <span className="flint-nft-title">{POSTER_WORDS[selected.imageIndex]}</span>
         </div>
-        <p className="mt-3 text-sm text-muted-foreground">{submitted ? "Saved on this device. Blockchain confirmation and real payouts are not available yet." : `${selected.rarity} Duck NFT · approve the purchase in your TON wallet.`}</p>
+        <p className="mt-3 text-sm text-muted-foreground">{submitted ? "Saved on this device. Blockchain confirmation and real payouts are not available yet." : `${selected.rarity} Horse NFT · approve the purchase in your TON wallet.`}</p>
         <dl className="mt-4 space-y-2.5 rounded-2xl bg-secondary/60 p-4 text-sm">
           <div className="flex justify-between"><dt className="text-muted-foreground">Price</dt><dd className="font-display font-bold text-accent">{selected.priceTon} TON</dd></div>
           <div className="flex justify-between"><dt className="text-muted-foreground">Extra per 2h</dt><dd className="font-display font-bold text-success">+{selected.sessionReward} {COIN_SYMBOL}</dd></div>

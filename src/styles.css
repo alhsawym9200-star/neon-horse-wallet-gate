@@ -688,14 +688,14 @@ html, body { height:100%; overflow:hidden; font-size:100%; overscroll-behavior:n
 
 /* ================= Luck page v7 + Store v7 =================
    Full rebuild: vault grid instead of the swipe strip, a real SVG wheel
-   with a bulb rim and tiger hub, rarity cards instead of bar rows, and a
+   with a bulb rim and horse hub, rarity cards instead of bar rows, and a
    shop with a featured mystery pack + 2-column pack grid. Mechanics
    (costs, odds, caps, server rolls, TON flows) are untouched. */
 .luck7-hero { padding: 22px 22px 20px; }
 .luck7-hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .luck7-hero-avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: center 30%; border: 3px solid var(--poster-cream); flex-shrink: 0; }
 .luck7-hero-art { position: relative; margin-top: 16px; border-radius: 18px; overflow: hidden; }
-.luck7-hero-art img { display: block; width: 100%; aspect-ratio: 1/1; object-fit: cover; object-position: center 25%; }
+.luck7-hero-art img { display: block; width: 100%; aspect-ratio: 2/1; object-fit: cover; object-position: center; }
 .luck7-hero-stamp { position: absolute; left: 12px; bottom: 12px; background: var(--poster-yellow); color: var(--poster-ink); border-radius: 999px; padding: 7px 12px; font-size: 11px; font-weight: 800; letter-spacing: .12em; }
 .luck7-wallet { display: flex; align-items: center; gap: 14px; margin-top: 18px; background: var(--poster-ink); border-radius: 20px; padding: 14px 16px; }
 .luck7-wallet-ticket { width: 52px; height: 52px; object-fit: cover; border-radius: 14px; flex-shrink: 0; }
@@ -735,7 +735,7 @@ html, body { height:100%; overflow:hidden; font-size:100%; overscroll-behavior:n
 .luck7-reveal-prize { margin-top: 16px; display: flex; justify-content: center; }
 .luck7-reveal-amount { font-family: var(--font-display); font-size: 56px; line-height: 1; color: var(--primary); }
 
-/* Lucky spin wheel v7 — dark stage, SVG wedges, bulb rim, tiger hub. */
+/* Lucky spin wheel v7 — dark stage, SVG wedges, bulb rim, horse hub. */
 .wheel7-stage { margin-top: 24px; background: var(--poster-ink); color: var(--poster-cream); border-radius: 24px; padding: 20px; }
 .wheel7-stage .flint-kicker { color: var(--poster-cream); }
 .wheel7-wrap { position: relative; display: flex; justify-content: center; margin-top: 22px; }
@@ -780,3 +780,41 @@ html, body { height:100%; overflow:hidden; font-size:100%; overscroll-behavior:n
 *, *::before, *::after { border-radius: 0 !important; }
 body::after { content:""; position:fixed; inset:0; pointer-events:none; z-index:60; opacity:.16; mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+
+/* Persistent 3D ambient layer: mounted once at the root, never per route. */
+.neon-ambient { position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; background:var(--background); }
+.neon-ambient video { width:100%; height:100%; object-fit:cover; opacity:.72; }
+.flint-app { z-index:1; background:color-mix(in oklab, var(--background) 88%, transparent); }
+
+/* Small autonomous depth moves keep the poster cast alive without moving copy. */
+@keyframes neon-depth {
+  0%,100% { transform:perspective(800px) rotateX(0deg) rotateY(-1.2deg) translate3d(0,0,0); }
+  50% { transform:perspective(800px) rotateX(1.1deg) rotateY(1.2deg) translate3d(0,-5px,12px); }
+}
+@keyframes neon-chip-depth {
+  0%,100% { transform:translate3d(0,0,0) rotateZ(0deg); }
+  50% { transform:translate3d(0,-2px,8px) rotateZ(.5deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flint-hero-character, .luck7-hero-art, .flint-strip-card, .flint-product-media,
+  .flint-nft-media, .flint-game-cover, .shop8-card-art, .shop8-deal-art,
+  .shop8-wide-art, .wheel7-wrap, .flint-vault-disc, .flint-tile-icon,
+  .flint-command-mine-disc {
+    transform-style:preserve-3d;
+    backface-visibility:hidden;
+    animation:neon-depth 7s ease-in-out infinite;
+  }
+  .flint-strip-card:nth-child(2n), .flint-nft:nth-child(2n) .flint-nft-media,
+  .shop8-card:nth-child(2n) .shop8-card-art { animation-delay:-2.4s; }
+  .flint-strip-card:nth-child(3n), .flint-nft:nth-child(3n) .flint-nft-media,
+  .shop8-card:nth-child(3n) .shop8-card-art { animation-delay:-4.8s; }
+  .flint-chip { animation:neon-chip-depth 5s ease-in-out infinite; }
+  .flint-chip:nth-child(2n) { animation-delay:-2.5s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .neon-ambient video { display:none; }
+  .flint-hero-character, .luck7-hero-art, .flint-strip-card, .flint-product-media,
+  .flint-nft-media, .flint-game-cover, .shop8-card-art, .shop8-deal-art,
+  .shop8-wide-art, .wheel7-wrap, .flint-vault-disc, .flint-tile-icon,
+  .flint-command-mine-disc, .flint-chip { animation:none !important; }
+}

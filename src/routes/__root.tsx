@@ -27,6 +27,7 @@ import { tonManifestUrl } from "../lib/tonconnect";
 import { TonConnectUIProvider } from "@tonconnect/ui-react";
 import { APP_LINK } from "../lib/bot";
 import { CommandBar } from "../components/flint/CommandBar";
+import { AmbientBackground } from "../components/flint/AmbientBackground";
 
 
 
@@ -196,8 +197,8 @@ function RootComponent() {
         actionsConfiguration={{ twaReturnUrl: APP_LINK, returnStrategy: "back" }}
       >
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-        {/* Background lives here so it is not re-downloaded on every page change. */}
-
+        {/* One persistent background video; navigation never remounts it. */}
+        <AmbientBackground />
         <svg className="absolute h-0 w-0" aria-hidden="true">
           <filter id="c3-noise">
             <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" />

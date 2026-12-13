@@ -94,7 +94,7 @@ describe("purchased servers", () => {
   it("offers exactly nine NFTs starting at 1 TON", () => {
     expect(SERVERS).toHaveLength(9);
     expect(SERVERS[0]?.priceTon).toBe(1);
-    expect(SERVERS[0]?.name).toBe("Royal Tiger");
+    expect(SERVERS[0]?.name).toBe("Royal Horse");
     expect(SERVERS[1]?.priceTon).toBe(3);
   });
   it("adds 0.5 NEIGH per TON per two-hour session", () => {

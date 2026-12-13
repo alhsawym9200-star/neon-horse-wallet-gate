@@ -32,6 +32,11 @@
 - [x] Payments and wallet verification go to the owner's new TON address; verification fee 0.09 TON.
 - [x] Bot @CrimsonStallionBot, community @NeonHorseClub.
 - [x] Red/cream/ink samurai poster design, sharp corners, new characters and icons.
+- [x] Replace every old tiger chest, store and collectible image with matching samurai-horse art.
+- [x] Remove remaining tiger/duck wording from pages and bot messages; keep prices and rewards unchanged.
+- [x] Verify the updated home, luck, collection, store and bot artwork in the preview.
+- [x] Put the uploaded character at the top of Luck — replace the banknote completely in the samurai style while preserving the face and wink.
+- [x] Add a lightweight looping background video and layered 3D movement, with reduced-motion support.
 - [ ] Set the bot webhook to the published app URL — waits on publishing.
 - [ ] Admin @HASSAWY: open the bot first (first player becomes admin) or add numeric id to TELEGRAM_ADMIN_IDS.
 - [ ] Import existing players — waits on data export.

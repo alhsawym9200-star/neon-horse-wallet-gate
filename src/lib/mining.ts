@@ -61,12 +61,12 @@ export const accountAgeRewardUsd = (years: number): number => {
 };
 export const SERVER_REWARD_PER_TON = 0.5;
 const NFTS: readonly [string, string, number][] = [
-  ["Royal Tiger", "Common", 1], ["Cool Tiger", "Common", 3], ["DJ Tiger", "Uncommon", 5],
-  ["Astro Tiger", "Uncommon", 8], ["Blossom Tiger", "Rare", 12], ["Pirate Tiger", "Rare", 18],
-  ["Wizard Tiger", "Epic", 25], ["Cyber Tiger", "Epic", 35], ["Prism Tiger", "Legendary", 50],
+  ["Royal Horse", "Common", 1], ["Cool Horse", "Common", 3], ["DJ Horse", "Uncommon", 5],
+  ["Astro Horse", "Uncommon", 8], ["Blossom Horse", "Rare", 12], ["Pirate Horse", "Rare", 18],
+  ["Wizard Horse", "Epic", 25], ["Cyber Horse", "Epic", 35], ["Prism Horse", "Legendary", 50],
 ];
 export const SERVER_COUNT = NFTS.length;
-/** The 9 Tiger NFTs. Ids keep the old `server-N` form so earlier purchases still count. */
+/** The 9 Horse collectibles. Ids keep the old `server-N` form so earlier purchases still count. */
 export const SERVERS = NFTS.map(([name, rarity, priceTon], index) => ({
   id: `server-${index + 1}`,
   name,

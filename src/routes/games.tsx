@@ -48,7 +48,8 @@ import boxGold from '@/assets/boxes/box-gold.webp';
 import boxDiamond from '@/assets/boxes/box-diamond.webp';
 import boxMythic from '@/assets/boxes/box-mythic.webp';
 import ticketArt from '@/assets/ticket.webp';
-import tigerFace from '@/assets/tigers/tiger-face.webp';
+import horseFace from '@/assets/neon/collection/horse-face.webp';
+import luckBanknote from '@/assets/neon/luck/samurai-banknote.webp.asset.json';
 import '../styles-shop8.css';
 
 const BOX_ART: Record<BoxTier, string> = { wooden: boxWooden, bronze: boxBronze, silver: boxSilver, gold: boxGold, diamond: boxDiamond, mythic: boxMythic };
@@ -234,7 +235,7 @@ function GamesPage() {
   };
 
   return <FlintShell>
-    {/* ===== HERO v7 — poster stage: headline, tiger art, ticket wallet, daily caps ===== */}
+    {/* ===== HERO v7 — poster stage: headline, horse art, ticket wallet, daily caps ===== */}
     <section className="flint-poster luck7-hero" data-flint-enter>
       <div className="luck7-hero-top">
         <div>
@@ -242,11 +243,11 @@ function GamesPage() {
           <FlintTitle className="mt-2 text-5xl">FEEL<br />LUCKY?</FlintTitle>
           <p className="mt-2 max-w-xs text-sm opacity-85">Six vaults. One wheel. NEIGH and GRAM inside — up to {BOX_DAILY_CAP} NEIGH and {GRAM_DAILY_CAP} GRAM every day.</p>
         </div>
-        <img src={tigerFace} alt="Tiger" className="luck7-hero-avatar" />
+        <img src={horseFace} alt="Horse" className="luck7-hero-avatar" />
       </div>
 
       <div className="luck7-hero-art">
-        <img src={FLINT_CHARACTERS.hero.url} alt={FLINT_CHARACTERS.hero.alt} className="flint-float" />
+        <img src={luckBanknote.url} alt="NEON HORSE samurai banknote with the uploaded winking portrait" className="flint-float" />
         <span className="luck7-hero-stamp">UP TO 500 NEIGH</span>
       </div>
 
@@ -364,7 +365,7 @@ function GamesPage() {
       <Link to="/shop" className="flex shrink-0 items-center gap-1 text-sm font-bold text-primary"><Store className="size-4" />Get tickets<ArrowRight className="size-4" /></Link>
     </div>
 
-    {/* ===== LUCKY SPIN v7 — rebuilt SVG wheel: rim bulbs, wedge segments, tiger hub ===== */}
+    {/* ===== LUCKY SPIN v7 — rebuilt SVG wheel: rim bulbs, wedge segments, horse hub ===== */}
     <section className="wheel7-stage" data-flint-enter>
       <FlintKicker className="text-primary">Spin the wheel</FlintKicker>
       <h2 className="font-display mt-1 text-3xl">LUCKY SPIN.</h2>
@@ -390,7 +391,7 @@ function GamesPage() {
               })}
             </svg>
           </div>
-          <span className="wheel7-hub"><img src={tigerFace} alt="Tiger" /></span>
+          <span className="wheel7-hub"><img src={horseFace} alt="Horse" /></span>
         </div>
       </div>
       <div className="mt-5 grid grid-cols-3 gap-2">
