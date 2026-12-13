@@ -206,7 +206,7 @@ export async function verifyLuckOrder(playerId:number, orderId:string, sender?: 
  */
 export async function confirmFeePayment(playerId: number, sender?: string) {
   const { state } = await readPlayer(playerId);
-  if (state.feePaid) return { paid: true, charge: null as string | null };
+  if (state.feePaid) { await supabaseAdmin.from('lumi_players').update({ verified_at: new Date().toISOString() }).eq('id', playerId).is('verified_at', null); return { paid: true, charge: null as string | null }; }
   const charge = await verifyDirectPayment({
     nano: Math.round(WITHDRAWAL_FEE * 1e9),
     comment: `utya-fee:${playerId}`,
@@ -219,7 +219,7 @@ export async function confirmFeePayment(playerId: number, sender?: string) {
     const next = { ...current, feePaid: true };
     const { data: saved, error } = await supabaseAdmin.rpc('lumi_save_state', { p_id: playerId, p_version: version, p_state: JSON.parse(JSON.stringify(next)) });
     if (error) throw new Error('Could not save your payment.');
-    if (saved) return { paid: true, charge };
+    if (saved) { await supabaseAdmin.from('lumi_players').update({ verified_at: new Date().toISOString() }).eq('id', playerId).is('verified_at', null); return { paid: true, charge }; }
   }
   throw new Error('Balance changed. Please try again.');
 }
