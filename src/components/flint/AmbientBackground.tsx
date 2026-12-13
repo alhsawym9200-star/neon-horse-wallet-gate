@@ -58,6 +58,7 @@ export function AmbientBackground() {
       >
         <source src={ambientVideo.url} type="video/mp4" />
       </video>
+      <div className="neon-aurora"><i /><i /><i /><i /></div>
       <div className="neon-ambient-mark">
         <span>{scene.mark}</span>
         <small>{scene.label}</small>

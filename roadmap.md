@@ -46,7 +46,10 @@
 - [x] Replace the red accent with a distinctive electric-jade NEON HORSE palette across semantic tokens and shared UI.
 - [x] Give all five bottom-bar icons clearly different silhouettes and finish the coordinated Luck artwork update.
 - [x] Rebalance the app with a coordinated multi-color palette, improve the Luck hero image, and move Lucky Spin above the vault grid.
-- [ ] Replace the samurai cast with original X-Suit-inspired glacial, solar, storm and shadow horse warriors from the uploaded references.
+- [x] Replace the samurai cast with original X-Suit-inspired glacial, solar, storm and shadow horse warriors from the uploaded references; show all four in Luck and verify image loading.
+- [x] Coordinate the bot colors with the four warriors and rewrite welcome/community messages around Samurai Horse (live delivery awaits publishing below).
+- [x] Extend subtle movement to artwork, cards and controls across the app, with reduced-motion support and stable readable text.
+- [x] Replace the flat background color with a persistent animated four-color aurora behind pages and the glass navigation.
 - [ ] Set the bot webhook to the published app URL — waits on publishing.
 - [ ] Admin @HASSAWY: open the bot first (first player becomes admin) or add numeric id to TELEGRAM_ADMIN_IDS.
 - [ ] Import existing players — waits on data export.

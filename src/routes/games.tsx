@@ -16,7 +16,7 @@ import { type LuckProductId } from '@/lib/shop';
 import { useMining } from '@/hooks/use-mining';
 import { getWebApp } from '@/lib/telegram';
 import { userErrorMessage } from "@/lib/user-errors";
-import { FLINT_CHARACTERS, FLINT_COIN } from '@/lib/flint-characters';
+import { FLINT_CAST, FLINT_CHARACTERS, FLINT_COIN } from '@/lib/flint-characters';
 import { GramIcon } from '@/components/gram/GramIcon';
 
 export const Route = createFileRoute('/games')({
@@ -248,7 +248,7 @@ function GamesPage() {
       </div>
 
       <div className="luck7-hero-art">
-        <img src={luckBanknote.url} alt="NEON HORSE samurai banknote with the uploaded winking portrait" className="flint-float" />
+        <img src={luckBanknote.url} alt="NEON HORSE samurai banknote with the uploaded winking portrait" width={960} height={540} fetchPriority="high" className="flint-float" />
         <span className="luck7-hero-stamp">UP TO 500 NEIGH</span>
       </div>
 
@@ -333,6 +333,21 @@ function GamesPage() {
         <p className="mt-2 flex items-center gap-1.5 text-[11px] opacity-80"><History className="size-3.5" />{openedToday} box{openedToday === 1 ? '' : 'es'} opened · {spinsToday} spin{spinsToday === 1 ? '' : 's'} today · caps reset daily.</p>
       </div>
       {!signed && <p className="mt-3 flex items-center gap-2 text-xs opacity-90"><img src={FLINT_CHARACTERS.penguin.url} alt="" className="size-8 rounded-full object-cover" />Open Neon Horse from Telegram to claim tickets and open boxes.</p>}
+    </section>
+
+    <section className="samurai-roster" aria-labelledby="samurai-roster-title" data-flint-enter>
+      <FlintKicker>NEON HORSE / THE FOUR ELEMENTS</FlintKicker>
+      <h2 id="samurai-roster-title" className="font-display mt-2 text-3xl">SAMURAI HORSES.</h2>
+      <p className="mt-2 text-sm text-muted-foreground">Ice, fire, thunder and shadow. Meet the original warriors of NEON HORSE.</p>
+      <div className="samurai-roster-grid">
+        {FLINT_CAST.map(id => {
+          const warrior = FLINT_CHARACTERS[id];
+          return <figure key={id} className="samurai-warrior" data-tone={warrior.tone}>
+            <img src={warrior.url} alt={warrior.alt} width={768} height={960} loading="lazy" />
+            <figcaption><small>{warrior.element}</small><h3>{warrior.name}</h3></figcaption>
+          </figure>;
+        })}
+      </div>
     </section>
 
     {/* ===== THE VAULTS — 2-column grid, one vault per tier ===== */}

@@ -51,7 +51,8 @@ use the editor.
 - Store product media uses immutable video/poster asset pairs with visibility-aware playback and reduced-motion posters to avoid multiple hidden loops on phones.
 - Paid game attempts and timed boosts are delivered atomically from server-verified TON events with order-specific comments and unique event IDs, never from wallet submission alone.
 - New visual roles use global semantic tokens and bundled sans-serif typography so all screens share the refreshed mobile design.
-- Shared navigation and semantic design tokens define the editorial shell; legacy background media stays unmounted because the replacement visual direction uses flat poster fields.
+- Shared navigation and semantic design tokens define the shell; ambient video mounts only once in the root so navigation preserves playback.
+- Shared samurai warrior pointers live in flint-characters.ts for pages and bot messages, preventing divergent cast artwork; the currency mark remains separate.
 
 - The announced withdrawal date is shared configuration, not an entitlement; keep fee collection disabled when payout fulfillment is unavailable so the UI never sells a guaranteed unlock.
 

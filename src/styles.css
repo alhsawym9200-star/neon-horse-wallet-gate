@@ -790,8 +790,13 @@ body::after { content:""; position:fixed; inset:0; pointer-events:none; z-index:
 
 /* Persistent 3D ambient layer: mounted once at the root, never per route. */
 .neon-ambient { position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; background:var(--background); }
-.neon-ambient video { width:100%; height:100%; object-fit:cover; opacity:.72; }
-.flint-app { z-index:1; background:color-mix(in oklab, var(--background) 68%, transparent); }
+.neon-ambient video { width:100%; height:100%; object-fit:cover; opacity:.38; }
+.neon-aurora { position:absolute; inset:0; overflow:hidden; }
+.neon-aurora i { position:absolute; width:80vmax; height:80vmax; left:-30vmax; top:-30vmax; opacity:.45; background:radial-gradient(ellipse,color-mix(in oklab,var(--poster-sky) 70%,transparent),transparent 65%); }
+.neon-aurora i:nth-child(2) { left:auto; right:-35vmax; top:15%; background:radial-gradient(ellipse,color-mix(in oklab,var(--poster-violet) 70%,transparent),transparent 65%); }
+.neon-aurora i:nth-child(3) { top:auto; bottom:-45vmax; left:-10vmax; background:radial-gradient(ellipse,color-mix(in oklab,var(--primary) 70%,transparent),transparent 65%); }
+.neon-aurora i:nth-child(4) { left:30%; top:-50vmax; opacity:.28; background:radial-gradient(ellipse,color-mix(in oklab,var(--poster-yellow) 65%,transparent),transparent 65%); }
+.flint-app { z-index:1; background:color-mix(in oklab, var(--background) 48%, transparent); }
 .flint-main { padding-bottom:156px; }
 .flint-app img, .flint-app video { opacity:.82; transition:opacity .2s ease; }
 .flint-app a:hover img, .flint-app button:hover img, .flint-app a:focus-visible img, .flint-app button:focus-visible img { opacity:1; }
@@ -815,6 +820,18 @@ body::after { content:""; position:fixed; inset:0; pointer-events:none; z-index:
 .luck7-box:nth-child(4n+3) { border-color:color-mix(in oklab,var(--poster-sky) 55%,var(--border)); }
 .luck7-box:nth-child(4n+4) { border-color:color-mix(in oklab,var(--poster-violet) 55%,var(--border)); }
 
+/* Elemental warriors use the same palette as navigation and the wheel. */
+.samurai-roster { margin-top:24px; }
+.samurai-roster-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:16px; }
+.samurai-warrior { --warrior-tone:var(--primary); position:relative; margin:0; overflow:hidden; border:1px solid var(--warrior-tone); background:var(--poster-ink); box-shadow:0 8px 24px color-mix(in oklab,var(--warrior-tone) 12%,transparent); }
+.samurai-warrior[data-tone="sky"] { --warrior-tone:var(--poster-sky); }
+.samurai-warrior[data-tone="gold"] { --warrior-tone:var(--poster-yellow); }
+.samurai-warrior[data-tone="violet"] { --warrior-tone:var(--poster-violet); }
+.samurai-warrior img { display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; }
+.samurai-warrior figcaption { position:relative; padding:12px 10px; border-top:1px solid color-mix(in oklab,var(--warrior-tone) 45%,transparent); color:var(--poster-cream); }
+.samurai-warrior small { display:block; color:var(--warrior-tone); font-size:9px; font-weight:800; letter-spacing:.12em; }
+.samurai-warrior h3 { font-family:var(--font-display); font-size:20px; line-height:1.1; margin-top:6px; }
+
 /* Small autonomous depth moves keep the poster cast alive without moving copy. */
 @keyframes neon-depth {
   0%,100% { transform:perspective(800px) rotateX(0deg) rotateY(-1.2deg) translate3d(0,0,0); }
@@ -836,7 +853,12 @@ body::after { content:""; position:fixed; inset:0; pointer-events:none; z-index:
   0%,100% { transform:translate3d(0,0,0) rotate(4deg); }
   50% { transform:translate3d(-12px,-18px,0) rotate(2deg); }
 }
+@keyframes neon-aurora-drift { 0%,100% { transform:translate3d(0,0,0) scale(1); } 50% { transform:translate3d(12vw,10vh,0) scale(1.2) rotate(20deg); } }
 @media (prefers-reduced-motion: no-preference) {
+  .neon-aurora i { animation:neon-aurora-drift 16s ease-in-out infinite; }
+  .neon-aurora i:nth-child(2) { animation-delay:-8s; animation-direction:reverse; }
+  .neon-aurora i:nth-child(3) { animation-delay:-4s; }
+  .neon-aurora i:nth-child(4) { animation-delay:-12s; }
   .flint-hero-character, .luck7-hero-art, .flint-strip-card, .flint-product-media,
   .flint-nft-media, .flint-game-cover, .shop8-card-art, .shop8-deal-art,
   .shop8-wide-art, .wheel7-wrap, .flint-vault-disc, .flint-tile-icon,
@@ -859,6 +881,11 @@ body::after { content:""; position:fixed; inset:0; pointer-events:none; z-index:
   .flint-card { animation:neon-card-breathe 8s ease-in-out infinite; }
   .flint-card:nth-child(2n) { animation-delay:-4s; }
   .neon-ambient-mark { animation:neon-watermark 14s ease-in-out infinite; }
+  .samurai-warrior img, .flint-app .luck7-box > img { animation:neon-depth 8s ease-in-out infinite; }
+  .samurai-warrior:nth-child(2n) img { animation-delay:-3s; }
+  .flint-app button:not(:disabled):not([aria-busy="true"]) { animation:neon-chip-depth 7s ease-in-out infinite; }
+  .flint-app button:not(:disabled):hover, .flint-app button:not(:disabled):focus-visible { animation-play-state:paused; }
+  .flint-app button svg:not(.animate-spin), .flint-app .luck7-hero-avatar { animation:neon-icon-depth 5s ease-in-out infinite; }
 }
 @media (prefers-reduced-motion: reduce) {
   .neon-ambient video { display:none; }
@@ -867,4 +894,5 @@ body::after { content:""; position:fixed; inset:0; pointer-events:none; z-index:
   .shop8-wide-art, .wheel7-wrap, .flint-vault-disc, .flint-tile-icon,
   .flint-command-mine-disc, .flint-chip, .flint-command-item svg,
   .flint-tile-icon svg, .flint-quest > img, .flint-card, .neon-ambient-mark { animation:none !important; }
+  .samurai-warrior img, .flint-app button, .flint-app button svg, .flint-app .luck7-box > img, .flint-app .luck7-hero-avatar { animation:none !important; }
 }

@@ -5,8 +5,8 @@
 
 import { APP_LINK, COMMUNITY_CHAT, MINI_APP_URL, inviteLink } from "./bot";
 import { referralId } from "./referrals";
-import lordArt from "@/assets/neon/lord-jade.webp.asset.json";
-const heroArt = lordArt.url;
+import { FLINT_CHARACTERS } from "./flint-characters";
+const heroArt = FLINT_CHARACTERS.hero.url;
 import { serverImages } from "./server-images";
 import { COIN_SYMBOL } from "./mining";
 
@@ -46,38 +46,38 @@ const escapeHtml = (value: string) =>
 export const dailyPosts = [
   {
     image: heroArt,
-    title: "Good morning, Neon Horse!",
-    body: `A new day to mine ${COIN_SYMBOL}. Start your 2-hour session and keep your streak going.`,
+    title: "حصان الساموراي الجليدي يرحب بك",
+    body: `درع جليدي وأجنحة مضيئة في عالم NEON HORSE. ابدأ جلسة التعدين لمدة ساعتين واجمع ${COIN_SYMBOL}.`,
   },
   {
-    image: serverImages[0]?.url ?? heroArt,
-    title: "Royal Horse is waiting",
-    body: `Collect Horse NFTs to boost every mining session.`,
+    image: FLINT_CHARACTERS.fox.url,
+    title: "حصان الساموراي الناري",
+    body: "درع ذهبي ولهب متوهج. استكشف شخصيات الخيول واجمع مقتنياتك من داخل التطبيق.",
   },
   {
-    image: serverImages[2]?.url ?? heroArt,
-    title: "Feeling lucky?",
-    body: `Open a luck box with your tickets and win ${COIN_SYMBOL}.`,
+    image: FLINT_CHARACTERS.panther.url,
+    title: "ساموراي العاصفة يدخل ساحة الحظ",
+    body: `جرّب Lucky Spin أو افتح صناديق الحظ بتذاكرك. المكافآت احتمالية وتخضع للحدود اليومية.`,
   },
   {
-    image: serverImages[3]?.url ?? heroArt,
-    title: "To the moon, Neon Horse",
-    body: `New tasks are live. Finish them today for extra ${COIN_SYMBOL}.`,
+    image: FLINT_CHARACTERS.penguin.url,
+    title: "حصان الظل الفيروزي",
+    body: `ادخل عالم الساموراي، راجع مهامك واجمع ${COIN_SYMBOL} داخل التطبيق.`,
   },
   {
     image: serverImages[4]?.url ?? heroArt,
-    title: "Bring a friend",
-    body: `Invite friends and grow your ${COIN_SYMBOL} balance together.`,
+    title: "كوّن عشيرة حصان الساموراي",
+    body: `ادعُ أصدقاءك لاستكشاف NEON HORSE معك.`,
   },
   {
     image: serverImages[6]?.url ?? heroArt,
-    title: "A little magic",
-    body: `Claim your mining session and swap ${COIN_SYMBOL} in your wallet.`,
+    title: "رحلتك مع حصان الساموراي",
+    body: `راجع جلسة التعدين ورصيد ${COIN_SYMBOL} ومقتنياتك من داخل التطبيق.`,
   },
   {
     image: serverImages[8]?.url ?? heroArt,
-    title: "Weekend shine",
-    body: `Rare Prism Horse is in the collection. Open the app and take a look.`,
+    title: "الجليد والنار والعاصفة والظل",
+    body: `أربع شخصيات أصلية لخيول الساموراي. افتح التطبيق وشاهد تفاصيل دروعها.`,
   },
 ];
 
@@ -100,11 +100,13 @@ export const buildStartMessage = (
   const name = firstName.trim() ? `, ${escapeHtml(firstName.trim())}` : "";
   const post = postForDay(date);
   const lines = [
-    `<b>Welcome${name} to NEON HORSE.</b>`,
+    `<b>أهلًا${name} في NEON HORSE — عالم حصان الساموراي.</b>`,
     "",
-    `Mine ${COIN_SYMBOL} every 2 hours, open luck vaults and collect nine samurai horses.`,
+    "قابل محاربي الجليد والنار والعاصفة والظل، بدروع أسطورية وألوان مضيئة.",
+    `ابدأ التعدين كل ساعتين، اجمع ${COIN_SYMBOL} داخل التطبيق، واستكشف Lucky Spin وصناديق الحظ ومقتنيات الخيول.`,
+    "مكافآت الحظ احتمالية ولها حدود يومية؛ الرصيد داخل التطبيق ليس وعدًا بدفع نقدي.",
     "",
-    "Tap <b>Enter NEON HORSE</b> to start, or join our community below.",
+    "اضغط <b>Enter NEON HORSE</b> وابدأ رحلتك مع حصان الساموراي، أو انضم للكوميونتي من الأزرار التالية.",
   ];
   if (referrerId != null) lines.push("", "You joined through a friend's invite.");
   const keyboard: BotKeyboard = [
@@ -132,12 +134,12 @@ export const buildStartMessage = (
 
 /** Shown when someone writes anything other than /start. */
 export const buildHintMessage = (): { text: string; keyboard: BotKeyboard } => ({
-  text: `Send <b>/start</b> to open Neon Horse, or tap the button below.`,
+  text: `اكتب <b>/start</b> للدخول إلى عالم حصان الساموراي NEON HORSE، أو اضغط الزر التالي.`,
   keyboard: [[{ text: "Open the app", style: "success", url: APP_LINK }]],
 });
 
 export const firstPost = () => ({
   photo: new URL(heroArt, MINI_APP_URL).href,
-  caption: `<b>Neon Horse is here.</b>\n\nA new stable of nine samurai-horse collectibles.\n\n<b>Mine ${COIN_SYMBOL}</b>\nStart a fresh mining session.\n\n<b>Open luck boxes</b>\nTickets, luck boxes and nine horse collectibles.\n\n<b>Welcome to the community.</b>`,
+  caption: `<b>NEON HORSE — عالم حصان الساموراي.</b>\n\nمحاربو الجليد والنار والعاصفة والظل بانتظارك.\n\n<b>اجمع ${COIN_SYMBOL}</b>\nابدأ جلسة تعدين، استكشف المهام ومقتنيات الخيول، وجرّب Lucky Spin.\n\nمكافآت الحظ احتمالية وتخضع للحدود اليومية، وليست وعدًا بدفع نقدي.\n\n<b>أهلًا بك في عشيرة الساموراي.</b>`,
   keyboard: [[{ text: "Open Neon Horse", url: APP_LINK }]] as BotKeyboard,
 });
