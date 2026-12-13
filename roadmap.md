@@ -37,6 +37,8 @@
 - [x] Verify the updated home, luck, collection, store and bot artwork in the preview.
 - [x] Put the uploaded character at the top of Luck — replace the banknote completely in the samurai style while preserving the face and wink.
 - [x] Add a lightweight looping background video and layered 3D movement, with reduced-motion support.
+- [ ] Reproduce and repair broken images reported on Wallet, then scan every route for failed media.
+- [ ] Check why /start did not answer, publish the current app, and point the bot to the new public app and webhook.
 - [ ] Set the bot webhook to the published app URL — waits on publishing.
 - [ ] Admin @HASSAWY: open the bot first (first player becomes admin) or add numeric id to TELEGRAM_ADMIN_IDS.
 - [ ] Import existing players — waits on data export.
