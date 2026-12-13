@@ -1,10 +1,24 @@
 import { useEffect, useRef } from "react";
-import ambientVideo from "@/assets/neon/ambient/neon-ambient.mp4.asset.json";
-import ambientPoster from "@/assets/neon/ambient/neon-ambient-poster.jpg.asset.json";
+import { useLocation } from "@tanstack/react-router";
+import ambientVideo from "@/assets/neon/ambient/neon-ambient-jade.mp4.asset.json";
+import ambientPoster from "@/assets/neon/ambient/neon-ambient-poster-jade.jpg.asset.json";
 
 /** One persistent, muted background loop. Pauses off-screen and for reduced motion. */
+const scenes: Record<string, { mark: string; label: string }> = {
+  "/": { mark: "採掘", label: "MINING" },
+  "/games": { mark: "運", label: "LUCK" },
+  "/tasks": { mark: "任務", label: "MISSIONS" },
+  "/shop": { mark: "店", label: "STORE" },
+  "/wallet": { mark: "金庫", label: "VAULT" },
+  "/servers": { mark: "馬", label: "COLLECTION" },
+  "/refer": { mark: "絆", label: "YOUR CREW" },
+  "/profile": { mark: "侍", label: "SAMURAI" },
+};
+
 export function AmbientBackground() {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const { pathname } = useLocation();
+  const scene = scenes[pathname] ?? { mark: "馬", label: "NEON HORSE" };
 
   useEffect(() => {
     const video = videoRef.current;
@@ -44,6 +58,10 @@ export function AmbientBackground() {
       >
         <source src={ambientVideo.url} type="video/mp4" />
       </video>
+      <div className="neon-ambient-mark">
+        <span>{scene.mark}</span>
+        <small>{scene.label}</small>
+      </div>
     </div>
   );
 }

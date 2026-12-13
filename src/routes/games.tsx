@@ -4,7 +4,8 @@ import { useServerFn } from '@tanstack/react-start';
 import { useQueryClient } from '@tanstack/react-query';
 import { useTonAddress, useTonConnectUI } from '@tonconnect/ui-react';
 import { toast } from 'sonner';
-import { ArrowRight, Crown, Gift, History, LoaderCircle, PackageOpen, Sparkles, Star, Store, Ticket, TicketCheck, Zap } from 'lucide-react';
+import { ArrowRight, History, LoaderCircle, Star, Store, Ticket, TicketCheck, Zap } from 'lucide-react';
+import { SamuraiHorseIcon } from '@/components/flint/SamuraiHorseIcon';
 import { FlintShell } from '@/components/flint/FlintShell';
 import { BigButton, Chip, FlintCard, FlintKicker, FlintSheet, FlintTitle } from '@/components/flint/primitives';
 import { claimDailyTicket, openLuckBox, spinLuckWheel } from '@/lib/luckbox.functions';
@@ -49,7 +50,7 @@ import boxDiamond from '@/assets/boxes/box-diamond.webp';
 import boxMythic from '@/assets/boxes/box-mythic.webp';
 import ticketArt from '@/assets/ticket.webp';
 import horseFace from '@/assets/neon/collection/horse-face.webp';
-import luckBanknote from '@/assets/neon/luck/samurai-banknote.webp.asset.json';
+import luckBanknote from '@/assets/neon/luck/samurai-banknote-jade.webp.asset.json';
 import '../styles-shop8.css';
 
 const BOX_ART: Record<BoxTier, string> = { wooden: boxWooden, bronze: boxBronze, silver: boxSilver, gold: boxGold, diamond: boxDiamond, mythic: boxMythic };
@@ -59,14 +60,14 @@ const TON_BOX_PRODUCT: Record<string, LuckProductId> = { wooden: 'wooden-box', b
 
 /** Wheel segment colours, in SPIN_SEGMENTS order. */
 const WHEEL_SEG_STYLE: { bg: string; fg: string }[] = [
-  { bg: '#facc15', fg: '#1c1917' }, // 1 NEIGH
-  { bg: '#f59e0b', fg: '#1c1917' }, // 3 NEIGH
-  { bg: '#e11d48', fg: '#ffffff' }, // 5 NEIGH
-  { bg: '#7c3aed', fg: '#ffffff' }, // 10 NEIGH
-  { bg: '#10b981', fg: '#ffffff' }, // 0.05 GRAM
-  { bg: '#059669', fg: '#ffffff' }, // 0.1 GRAM
-  { bg: '#0ea5e9', fg: '#ffffff' }, // 2 Tickets
-  { bg: '#34d399', fg: '#1c1917' }, // 0.5 GRAM
+  { bg: 'var(--poster-yellow)', fg: 'var(--poster-ink)' }, // 1 NEIGH
+  { bg: 'var(--accent)', fg: 'var(--accent-foreground)' }, // 3 NEIGH
+  { bg: 'var(--primary)', fg: 'var(--primary-foreground)' }, // 5 NEIGH
+  { bg: 'var(--poster-violet)', fg: 'var(--poster-ink)' }, // 10 NEIGH
+  { bg: 'var(--success)', fg: 'var(--poster-ink)' }, // 0.05 GRAM
+  { bg: 'var(--poster-sky)', fg: 'var(--poster-ink)' }, // 0.1 GRAM
+  { bg: 'var(--poster-blue)', fg: 'var(--poster-cream)' }, // 2 Tickets
+  { bg: 'var(--card)', fg: 'var(--poster-cream)' }, // 0.5 GRAM
 ];
 
 /** Wheel geometry: 320 viewBox, 8 wedges of 45°, 0° = top, clockwise. */
@@ -251,6 +252,51 @@ function GamesPage() {
         <span className="luck7-hero-stamp">UP TO 500 NEIGH</span>
       </div>
 
+    {/* Lucky Spin stays directly under the hero so it is visible before the vaults. */}
+    <section className="wheel7-stage wheel7-stage-priority" data-flint-enter>
+      <FlintKicker className="text-primary">Spin the wheel</FlintKicker>
+      <h2 className="font-display mt-1 text-4xl">LUCKY SPIN.</h2>
+      <p className="mt-1 text-sm opacity-75">Eight prizes. NEIGH, GRAM and tickets — rolled on the server. {spinsToday} spin{spinsToday === 1 ? '' : 's'} today.</p>
+      <div className="wheel7-wrap">
+        <div className="wheel7-pointer" aria-hidden="true"><span className="wheel7-pointer-tip" /></div>
+        <div className="wheel7-rim">
+          {Array.from({ length: 12 }, (_, i) => {
+            const a = (i * 30 * Math.PI) / 180;
+            return <span key={i} className="wheel7-bulb" style={{ left: `${50 + 47.5 * Math.sin(a)}%`, top: `${50 - 47.5 * Math.cos(a)}%`, animationDelay: `${i * 0.18}s` }} />;
+          })}
+          <div className="wheel7-rotor" style={{ transform: `rotate(${wheelDeg}deg)` }}>
+            <svg viewBox="0 0 320 320" role="img" aria-label="Lucky spin wheel">
+              {SPIN_SEGMENTS.map((seg, i) => {
+                const [lx, ly] = wheelPoint(i * 45, WHEEL_LABEL_R);
+                const style = WHEEL_SEG_STYLE[i]!;
+                return (
+                  <g key={seg.label}>
+                    <path d={wedgePath(i)} fill={style.bg} stroke="var(--poster-ink)" strokeWidth="1.5" className={landedSegment === i ? 'wheel7-seg-win' : undefined} />
+                    <text x={lx} y={ly} fill={style.fg} textAnchor="middle" dominantBaseline="middle" fontSize="11" fontWeight="800" transform={`rotate(${i * 45} ${lx} ${ly})`}>{seg.label}</text>
+                  </g>
+                );
+              })}
+            </svg>
+          </div>
+          <span className="wheel7-hub"><img src={horseFace} alt="Horse" /></span>
+        </div>
+      </div>
+      <div className="mt-5 grid grid-cols-3 gap-2">
+        <BigButton className="luck7-pay-btn" variant="cream" disabled={!signed || spinning || !freeSpinAvailable} onClick={() => doSpin('free')}>
+          {spinning ? <LoaderCircle className="mr-1 inline size-4 animate-spin" /> : <SamuraiHorseIcon variant="luck" className="mr-1 inline size-4" />}
+          {freeSpinAvailable ? 'Free spin' : 'Free used'}
+        </BigButton>
+        <BigButton className="luck7-pay-btn" disabled={!signed || spinning || state.tickets < SPIN_TICKET_COST} onClick={() => doSpin('tickets')}>
+          <Ticket className="mr-1 inline size-4" />{SPIN_TICKET_COST} tickets
+        </BigButton>
+        <BigButton className="luck7-pay-btn" disabled={!signed || spinning || buying !== null} onClick={() => doSpin('ton')}>
+          {buying === 'spin' ? <LoaderCircle className="mr-1 inline size-4 animate-spin" /> : <Zap className="mr-1 inline size-4" />}
+          {buying === 'spin' ? 'Paying…' : `${SPIN_TON_COST} TON`}
+        </BigButton>
+      </div>
+      <p className="mt-3 text-center text-xs opacity-60">One free spin every day · spin prizes count toward the daily {BOX_DAILY_CAP} NEIGH / {GRAM_DAILY_CAP} GRAM caps.</p>
+    </section>
+
       <div className="luck7-wallet">
         <img src={ticketArt} alt="Ticket" className="luck7-wallet-ticket" />
         <div className="min-w-0 flex-1">
@@ -259,7 +305,7 @@ function GamesPage() {
         </div>
         <div className="w-40 shrink-0">
           <BigButton variant="cream" disabled={!signed || claimedToday || claiming} onClick={doClaim}>
-            {claiming ? <LoaderCircle className="mr-2 inline size-5 animate-spin" /> : <Gift className="mr-2 inline size-5" />}
+            {claiming ? <LoaderCircle className="mr-2 inline size-5 animate-spin" /> : <SamuraiHorseIcon variant="luck" className="mr-2 inline size-5" />}
             {claimedToday ? 'Claimed' : 'Free ticket'}
           </BigButton>
         </div>
@@ -313,8 +359,8 @@ function GamesPage() {
           <article key={info.tier} className={`luck7-box ${tonOnly ? 'luck7-box-ton' : ''} ${info.tier === 'mythic' ? 'luck7-box-featured' : ''}`}>
             <div className={`luck7-box-art ${shaking ? 'luck-shake luck-glow' : ''}`}>
               <img src={BOX_ART[info.tier]} alt={`${info.name} art`} />
-              {info.tier === 'gold' && <span className="luck7-tag"><Crown className="size-3.5" />BEST VALUE</span>}
-              {info.tier === 'mythic' && <span className="luck7-tag"><Crown className="size-3.5" />TOP PRIZE</span>}
+              {info.tier === 'gold' && <span className="luck7-tag"><SamuraiHorseIcon variant="collection" className="size-3.5" />BEST VALUE</span>}
+              {info.tier === 'mythic' && <span className="luck7-tag"><SamuraiHorseIcon variant="collection" className="size-3.5" />TOP PRIZE</span>}
               {info.tier === 'diamond' && <span className="luck7-tag"><Zap className="size-3.5" />TON ONLY</span>}
               <span className="luck7-cost shop8-cost">
                 {tonOnly ? (
@@ -337,13 +383,13 @@ function GamesPage() {
               <div className="shop8-pay">
                 {tonOnly ? (
                   <BigButton className="luck7-pay-btn" disabled={!signed || opening || buying !== null} onClick={() => (credits > 0 ? void doOpen(info.tier, 'ton') : void buyAndOpen(info.tier))}>
-                    {buyingThis ? <LoaderCircle className="mr-2 inline size-5 animate-spin" /> : shaking ? <LoaderCircle className="mr-2 inline size-5 animate-spin" /> : <PackageOpen className="mr-2 inline size-5" />}
+                    {buyingThis ? <LoaderCircle className="mr-2 inline size-5 animate-spin" /> : shaking ? <LoaderCircle className="mr-2 inline size-5 animate-spin" /> : <SamuraiHorseIcon variant="luck" className="mr-2 inline size-5" />}
                     {buyingThis ? 'Confirming…' : shaking ? 'Opening…' : credits > 0 ? `Open ${info.name}` : `Buy · ${ton} TON`}
                   </BigButton>
                 ) : (
                   <>
                     <BigButton className="luck7-pay-btn" disabled={!signed || !affordTickets || opening} onClick={() => doOpen(info.tier, 'tickets')}>
-                      {shaking ? <LoaderCircle className="mr-2 inline size-5 animate-spin" /> : <PackageOpen className="mr-2 inline size-5" />}
+                      {shaking ? <LoaderCircle className="mr-2 inline size-5 animate-spin" /> : <SamuraiHorseIcon variant="luck" className="mr-2 inline size-5" />}
                       {shaking ? 'Opening…' : !affordTickets ? `Need ${cost} ticket${cost === 1 ? '' : 's'}` : 'Open'}
                     </BigButton>
                     <BigButton className="luck7-pay-btn" variant="cream" disabled={!signed || opening || buying !== null} onClick={() => (credits > 0 ? void doOpen(info.tier, 'ton') : void buyAndOpen(info.tier))}>
@@ -365,54 +411,9 @@ function GamesPage() {
       <Link to="/shop" className="flex shrink-0 items-center gap-1 text-sm font-bold text-primary"><Store className="size-4" />Get tickets<ArrowRight className="size-4" /></Link>
     </div>
 
-    {/* ===== LUCKY SPIN v7 — rebuilt SVG wheel: rim bulbs, wedge segments, horse hub ===== */}
-    <section className="wheel7-stage" data-flint-enter>
-      <FlintKicker className="text-primary">Spin the wheel</FlintKicker>
-      <h2 className="font-display mt-1 text-3xl">LUCKY SPIN.</h2>
-      <p className="mt-1 text-sm opacity-75">Eight prizes. NEIGH, GRAM and tickets — rolled on the server. {spinsToday} spin{spinsToday === 1 ? '' : 's'} today.</p>
-      <div className="wheel7-wrap">
-        <div className="wheel7-pointer" aria-hidden="true"><span className="wheel7-pointer-tip" /></div>
-        <div className="wheel7-rim">
-          {Array.from({ length: 12 }, (_, i) => {
-            const a = (i * 30 * Math.PI) / 180;
-            return <span key={i} className="wheel7-bulb" style={{ left: `${50 + 47.5 * Math.sin(a)}%`, top: `${50 - 47.5 * Math.cos(a)}%`, animationDelay: `${i * 0.18}s` }} />;
-          })}
-          <div className="wheel7-rotor" style={{ transform: `rotate(${wheelDeg}deg)` }}>
-            <svg viewBox="0 0 320 320" role="img" aria-label="Lucky spin wheel">
-              {SPIN_SEGMENTS.map((seg, i) => {
-                const [lx, ly] = wheelPoint(i * 45, WHEEL_LABEL_R);
-                const style = WHEEL_SEG_STYLE[i]!;
-                return (
-                  <g key={seg.label}>
-                    <path d={wedgePath(i)} fill={style.bg} stroke="#1c1917" strokeWidth="1.5" className={landedSegment === i ? 'wheel7-seg-win' : undefined} />
-                    <text x={lx} y={ly} fill={style.fg} textAnchor="middle" dominantBaseline="middle" fontSize="11" fontWeight="800" transform={`rotate(${i * 45} ${lx} ${ly})`}>{seg.label}</text>
-                  </g>
-                );
-              })}
-            </svg>
-          </div>
-          <span className="wheel7-hub"><img src={horseFace} alt="Horse" /></span>
-        </div>
-      </div>
-      <div className="mt-5 grid grid-cols-3 gap-2">
-        <BigButton className="luck7-pay-btn" variant="cream" disabled={!signed || spinning || !freeSpinAvailable} onClick={() => doSpin('free')}>
-          {spinning ? <LoaderCircle className="mr-1 inline size-4 animate-spin" /> : <Gift className="mr-1 inline size-4" />}
-          {freeSpinAvailable ? 'Free spin' : 'Free used'}
-        </BigButton>
-        <BigButton className="luck7-pay-btn" disabled={!signed || spinning || state.tickets < SPIN_TICKET_COST} onClick={() => doSpin('tickets')}>
-          <Ticket className="mr-1 inline size-4" />{SPIN_TICKET_COST} tickets
-        </BigButton>
-        <BigButton className="luck7-pay-btn" disabled={!signed || spinning || buying !== null} onClick={() => doSpin('ton')}>
-          {buying === 'spin' ? <LoaderCircle className="mr-1 inline size-4 animate-spin" /> : <Zap className="mr-1 inline size-4" />}
-          {buying === 'spin' ? 'Paying…' : `${SPIN_TON_COST} TON`}
-        </BigButton>
-      </div>
-      <p className="mt-3 text-center text-xs opacity-60">One free spin every day · spin prizes count toward the daily {BOX_DAILY_CAP} NEIGH / {GRAM_DAILY_CAP} GRAM caps.</p>
-    </section>
-
     {/* ===== ODDS v7 — rarity cards, not rows ===== */}
     <FlintCard className="mt-6 p-5" data-flint-enter>
-      <h2 className="font-display flex items-center gap-2 text-2xl"><Sparkles className="size-5 text-primary" />WHAT&rsquo;S INSIDE</h2>
+      <h2 className="font-display flex items-center gap-2 text-2xl"><SamuraiHorseIcon variant="luck" className="size-6 text-primary" />WHAT&rsquo;S INSIDE</h2>
       <p className="mt-1 text-xs text-muted-foreground">Every box and spin is rolled on the server. Prizes are NEIGH (70%) or GRAM (30%), capped at {BOX_DAILY_CAP} NEIGH and {GRAM_DAILY_CAP} GRAM won per day. GRAM prizes are in-app balances only — never an on-chain payout.</p>
       <div className="luck7-odds-grid">
         {BOX_ODDS.map(({ rarity, chance }) => (

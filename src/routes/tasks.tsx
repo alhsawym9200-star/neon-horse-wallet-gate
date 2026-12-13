@@ -27,10 +27,13 @@ export const Route = createFileRoute("/tasks")({
 
 function TasksPage() {
   const reward = TASK_REWARD_FLNT;
-  const { state, completeTaskReward } = useMining();
+  const { state, ready, completeTaskReward } = useMining();
   const { tasks: TASKS } = useTasks();
-  const completedCount = TASKS.filter((t) => state.completedTasks.includes(t.id)).length;
-  const left = TASKS.filter((t) => !state.completedTasks.includes(t.id)).length;
+  // Mirrored query data can differ between SSR and the first browser render.
+  // Keep completion markers at the server default until the client is ready.
+  const completedTasks = ready ? state.completedTasks : [];
+  const completedCount = TASKS.filter((t) => completedTasks.includes(t.id)).length;
+  const left = TASKS.filter((t) => !completedTasks.includes(t.id)).length;
 
   return (
     <FlintShell>

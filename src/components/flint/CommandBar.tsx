@@ -1,5 +1,5 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { Dices, Landmark, Pickaxe, ScrollText, Store } from "lucide-react";
+import { SamuraiHorseIcon } from "./SamuraiHorseIcon";
 
 /**
  * NEIGH command bar — the only navigation in the v3 app. One bottom bar:
@@ -7,38 +7,31 @@ import { Dices, Landmark, Pickaxe, ScrollText, Store } from "lucide-react";
  * top bar + 6-icon dock are gone; Collection and Invite live inside
  * Home / Profile, not in the nav.
  */
-const items = [
-  { to: "/games" as const, label: "Luck", Icon: Dices },
-  { to: "/tasks" as const, label: "Missions", Icon: ScrollText },
-  { to: "/shop" as const, label: "Store", Icon: Store },
-  { to: "/wallet" as const, label: "Vault", Icon: Landmark },
-];
-
 export function CommandBar() {
   const { pathname } = useLocation();
   return (
     <nav aria-label="NEIGH navigation" className="flint-command-wrap">
       <div className="flint-command">
         <Link to="/games" data-active={pathname === "/games"} className="flint-command-item">
-          <Dices />
+          <SamuraiHorseIcon variant="luck" />
           <span>Luck</span>
         </Link>
         <Link to="/tasks" data-active={pathname === "/tasks"} className="flint-command-item">
-          <ScrollText />
+          <SamuraiHorseIcon variant="missions" />
           <span>Missions</span>
         </Link>
         <Link to="/" aria-label="Mine" className="flint-command-mine" data-active={pathname === "/"}>
           <span className="flint-command-mine-disc">
-            <Pickaxe />
+            <SamuraiHorseIcon variant="mine" />
           </span>
           <span>Mine</span>
         </Link>
         <Link to="/shop" data-active={pathname === "/shop"} className="flint-command-item">
-          <Store />
+          <SamuraiHorseIcon variant="store" />
           <span>Store</span>
         </Link>
         <Link to="/wallet" data-active={pathname === "/wallet"} className="flint-command-item">
-          <Landmark />
+          <SamuraiHorseIcon variant="vault" />
           <span>Vault</span>
         </Link>
       </div>

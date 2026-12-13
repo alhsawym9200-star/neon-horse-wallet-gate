@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { ArrowRight, Bolt, Package, UsersRound } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { SamuraiHorseIcon } from '@/components/flint/SamuraiHorseIcon';
 import { useEffect, useState } from 'react';
 import { FlintShell } from '@/components/flint/FlintShell';
 import { BigButton, Chip, FlintKicker, Ring } from '@/components/flint/primitives';
@@ -67,7 +68,7 @@ function HomePage() {
         </p>
         <div className="mx-auto mt-4 max-w-xs">
           <BigButton variant="cream" disabled={mining && !done} onClick={() => { haptic('medium'); if (done) claim(); else if (!mining) start(); }}>
-            {done ? <><Package className="mr-2 inline size-5" />Claim {reward} NEIGH</> : mining ? <>Mining · {formatRemaining(remaining)}</> : reward > 0 ? <><Bolt className="mr-2 inline size-5" />Start mining</> : 'Daily limit reached'}
+            {done ? <><SamuraiHorseIcon variant="mine" className="mr-2 inline size-5" />Claim {reward} NEIGH</> : mining ? <>Mining · {formatRemaining(remaining)}</> : reward > 0 ? <><SamuraiHorseIcon variant="mine" className="mr-2 inline size-5" />Start mining</> : 'Daily limit reached'}
           </BigButton>
         </div>
       </div>
@@ -125,10 +126,10 @@ function HomePage() {
       <Link to="/refer" className="flint-poster flex items-center gap-3 p-4">
         <img src={FLINT_CHARACTERS.fox.url} alt={FLINT_CHARACTERS.fox.alt} className="h-16 w-16 rounded-2xl object-cover object-[center_25%]" />
         <div className="min-w-0 flex-1">
-          <p className="font-display text-xl text-[--poster-cream]">BRING YOUR CREW</p>
+          <p className="font-display text-xl text-[--poster-ink]">BRING YOUR CREW</p>
           <p className="text-xs opacity-85">Earn ${REFERRAL_USD} in {COIN_SYMBOL} per qualified friend</p>
         </div>
-        <UsersRound className="size-5 shrink-0" />
+        <SamuraiHorseIcon variant="crew" className="size-7 shrink-0" />
       </Link>
     </section>
   </FlintShell>;

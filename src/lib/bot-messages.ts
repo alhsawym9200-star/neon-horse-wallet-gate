@@ -5,7 +5,7 @@
 
 import { APP_LINK, COMMUNITY_CHAT, MINI_APP_URL, inviteLink } from "./bot";
 import { referralId } from "./referrals";
-import lordArt from "@/assets/neon/lord.webp.asset.json";
+import lordArt from "@/assets/neon/lord-jade.webp.asset.json";
 const heroArt = lordArt.url;
 import { serverImages } from "./server-images";
 import { COIN_SYMBOL } from "./mining";

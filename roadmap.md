@@ -31,14 +31,22 @@
 - [x] Rename app to NEON HORSE and coin to NEIGH; price follows STON (STON.fi) token.
 - [x] Payments and wallet verification go to the owner's new TON address; verification fee 0.09 TON.
 - [x] Bot @CrimsonStallionBot, community @NeonHorseClub.
-- [x] Red/cream/ink samurai poster design, sharp corners, new characters and icons.
+- [x] Electric-jade/cream/ink samurai poster design, sharp corners, new characters and icons.
 - [x] Replace every old tiger chest, store and collectible image with matching samurai-horse art.
 - [x] Remove remaining tiger/duck wording from pages and bot messages; keep prices and rewards unchanged.
 - [x] Verify the updated home, luck, collection, store and bot artwork in the preview.
 - [x] Put the uploaded character at the top of Luck — replace the banknote completely in the samurai style while preserving the face and wink.
 - [x] Add a lightweight looping background video and layered 3D movement, with reduced-motion support.
-- [ ] Reproduce and repair broken images reported on Wallet, then scan every route for failed media.
+- [x] Reproduce and repair broken images reported on Wallet, then scan every route for failed media.
 - [ ] Check why /start did not answer, publish the current app, and point the bot to the new public app and webhook.
+- [x] Extend animated backgrounds and 3D motion across every page.
+- [x] Replace shared navigation and prominent UI icons with a coordinated samurai-horse icon set.
+- [x] Make bottom navigation a floating transparent glass bar over the animated background, preserving the sharp-corner samurai style.
+- [x] Make all in-app artwork and store media translucent so the animated page background remains visible.
+- [x] Replace the red accent with a distinctive electric-jade NEON HORSE palette across semantic tokens and shared UI.
+- [x] Give all five bottom-bar icons clearly different silhouettes and finish the coordinated Luck artwork update.
+- [x] Rebalance the app with a coordinated multi-color palette, improve the Luck hero image, and move Lucky Spin above the vault grid.
+- [ ] Create replacement samurai characters based on X — waits for an image or description of X.
 - [ ] Set the bot webhook to the published app URL — waits on publishing.
 - [ ] Admin @HASSAWY: open the bot first (first player becomes admin) or add numeric id to TELEGRAM_ADMIN_IDS.
 - [ ] Import existing players — waits on data export.

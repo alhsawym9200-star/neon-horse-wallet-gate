@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Diamond, Landmark, UsersRound } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { SamuraiHorseIcon } from "@/components/flint/SamuraiHorseIcon";
 import { useEffect, useState } from "react";
 import { FlintShell } from "@/components/flint/FlintShell";
 import { Chip, FlintKicker } from "@/components/flint/primitives";
@@ -91,17 +92,17 @@ function ProfilePage() {
       {/* Quick links. */}
       <section className="mt-6 grid gap-2" data-flint-enter>
         <Link to="/wallet" className="flint-card flex items-center gap-3 p-4">
-          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/15 text-primary"><Landmark className="size-5" /></span>
+          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/15 text-primary"><SamuraiHorseIcon variant="vault" className="size-7" /></span>
           <span className="flex-1"><span className="block font-display text-lg">VAULT</span><span className="text-xs text-muted-foreground">Convert NEIGH, withdraw to TON</span></span>
           <ArrowRight className="size-5 text-primary" />
         </Link>
         <Link to="/servers" className="flint-card flex items-center gap-3 p-4">
-          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/15 text-primary"><Diamond className="size-5" /></span>
+          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/15 text-primary"><SamuraiHorseIcon variant="collection" className="size-7" /></span>
           <span className="flex-1"><span className="block font-display text-lg">COLLECTION</span><span className="text-xs text-muted-foreground">9 horses · boost your mining</span></span>
           <ArrowRight className="size-5 text-primary" />
         </Link>
         <Link to="/refer" className="flint-card flex items-center gap-3 p-4">
-          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/15 text-primary"><UsersRound className="size-5" /></span>
+          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/15 text-primary"><SamuraiHorseIcon variant="crew" className="size-7" /></span>
           <span className="flex-1"><span className="block font-display text-lg">INVITE CREW</span><span className="text-xs text-muted-foreground">{qualified} qualified friends · earn $7 each</span></span>
           <ArrowRight className="size-5 text-primary" />
         </Link>

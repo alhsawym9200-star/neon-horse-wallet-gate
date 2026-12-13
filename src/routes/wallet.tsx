@@ -8,9 +8,7 @@ import {
   Diamond,
   Hourglass,
   KeyRound,
-  Landmark,
   LoaderCircle,
-  Send,
 } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useQueryClient } from "@tanstack/react-query";
@@ -19,6 +17,7 @@ import { FlintShell } from "@/components/flint/FlintShell";
 import { BigButton, Chip, FlintKicker, FlintSheet } from "@/components/flint/primitives";
 import { FLINT_CHARACTERS, FLINT_COIN } from "@/lib/flint-characters";
 import { GramIcon } from "@/components/gram/GramIcon";
+import { SamuraiHorseIcon } from "@/components/flint/SamuraiHorseIcon";
 import { Button } from "@/components/ui/button";
 import { recordWithdrawalLinkAd } from "@/lib/ads.functions";
 import { WITHDRAWAL_AD_URL } from "@/lib/ads";
@@ -155,7 +154,7 @@ function WalletPage() {
       <section className="flint-vault-card" data-flint-enter>
         <div className="flint-vault-top">
           <span className="flint-vault-disc">
-            <Landmark className="size-5" />
+            <SamuraiHorseIcon variant="vault" className="size-7" />
           </span>
           <div className="min-w-0 flex-1">
             <p className="font-display text-lg leading-none">NEON HORSE VAULT</p>
@@ -227,7 +226,7 @@ function WalletPage() {
           onClick={() => { haptic("light"); setSheet("convert"); }}
           className="flint-tile"
         >
-          <span className="flint-tile-icon"><ArrowLeftRight className="size-5" /></span>
+          <span className="flint-tile-icon"><SamuraiHorseIcon variant="vault" className="size-7" /></span>
           <span className="font-display text-xl">CONVERT</span>
           <span className="text-xs text-muted-foreground">{COIN_SYMBOL} → GRAM · live rate</span>
         </button>
@@ -236,7 +235,7 @@ function WalletPage() {
           onClick={() => { haptic("medium"); setSheet("withdraw"); }}
           className="flint-tile"
         >
-          <span className="flint-tile-icon"><Send className="size-5" /></span>
+          <span className="flint-tile-icon"><SamuraiHorseIcon variant="vault" className="size-7" /></span>
           <span className="font-display text-xl">WITHDRAW</span>
           <span className="text-xs text-muted-foreground">To your TON wallet</span>
         </button>
