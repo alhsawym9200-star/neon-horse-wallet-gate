@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildHintMessage, buildStartMessage, parseStartParam } from "./bot-messages";
+import { APP_LINK, MINI_APP_URL } from "./bot";
 
 /** Pictographs, dingbats and variation selectors: none of these may reach the bot. */
 const EMOJI = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]/u;
@@ -15,15 +16,15 @@ describe("start message", () => {
     expect(buildStartMessage("Omar", null).text).not.toContain("friend's invite");
   });
 
-  it("opens the specified bot Mini App link", () => {
-    expect(buildStartMessage("Omar", null).keyboard[0]?.[0]).toMatchObject({
-      url: "https://t.me/CrimsonStallionBot?startapp",
-    });
+  it("opens the current public Mini App and offers the community", () => {
+    const { keyboard } = buildStartMessage("Omar", null);
+    expect(keyboard[0]?.[0]).toMatchObject({ web_app: { url: MINI_APP_URL } });
+    expect(keyboard[1]?.[0]).toMatchObject({ url: "https://t.me/NeonHorseClub" });
   });
 
   it("has a plain-link fallback if the Mini App button is refused", () => {
     const { fallbackKeyboard } = buildStartMessage("Omar", null);
-    expect(fallbackKeyboard[0]?.[0]).toMatchObject({ url: expect.stringMatching(/^https:\/\//) });
+    expect(fallbackKeyboard[0]?.[0]).toMatchObject({ url: APP_LINK });
   });
 
   it("keeps the fallback hint short", () => {

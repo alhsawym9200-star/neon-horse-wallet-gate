@@ -3,7 +3,7 @@
  * Kept as pure data so the wording can be tested without a Telegram call.
  */
 
-import { APP_LINK, MINI_APP_URL, inviteLink } from "./bot";
+import { APP_LINK, COMMUNITY_CHAT, MINI_APP_URL, inviteLink } from "./bot";
 import { referralId } from "./referrals";
 import lordArt from "@/assets/neon/lord.webp.asset.json";
 const heroArt = lordArt.url;
@@ -100,15 +100,16 @@ export const buildStartMessage = (
   const name = firstName.trim() ? `, ${escapeHtml(firstName.trim())}` : "";
   const post = postForDay(date);
   const lines = [
-    `<b>Hey${name}, welcome to Neon Horse.</b>`,
+    `<b>Welcome${name} to NEON HORSE.</b>`,
     "",
-    `Mine ${COIN_SYMBOL} every 2 hours, play quick games and collect horse NFTs that boost your rewards.`,
+    `Mine ${COIN_SYMBOL} every 2 hours, open luck vaults and collect nine samurai horses.`,
     "",
-    "Tap <b>Open the app</b> to start your first session.",
+    "Tap <b>Enter NEON HORSE</b> to start, or join our community below.",
   ];
   if (referrerId != null) lines.push("", "You joined through a friend's invite.");
   const keyboard: BotKeyboard = [
-    [{ text: "Open the app", style: "success", url: APP_LINK }],
+    [{ text: "Enter NEON HORSE", style: "success", web_app: { url: MINI_APP_URL } }],
+    [{ text: "Join NeonHorseClub", style: "primary", url: `https://t.me/${COMMUNITY_CHAT.slice(1)}` }],
     [
       {
         text: "Invite friends",
@@ -117,11 +118,15 @@ export const buildStartMessage = (
       },
     ],
   ];
+  const fallbackKeyboard: BotKeyboard = [
+    [{ text: "Enter NEON HORSE", style: "success", url: APP_LINK }],
+    ...keyboard.slice(1),
+  ];
   return {
     text: lines.join("\n"),
     photo: new URL(heroArt, MINI_APP_URL).href,
     keyboard,
-    fallbackKeyboard: keyboard,
+    fallbackKeyboard,
   };
 };
 
