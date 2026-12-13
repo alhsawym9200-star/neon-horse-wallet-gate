@@ -10,14 +10,14 @@
 
 @theme inline {
   --font-sans: "Archivo Variable", "DM Sans Variable", "Helvetica Neue", sans-serif;
-  --font-display: "Anton", "Barlow Condensed", Impact, sans-serif;
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-lg: 0px;
-  --radius-xl: 0px;
-  --radius-2xl: 0px;
-  --radius-3xl: 0px;
-  --radius-4xl: 0px;
+  --font-display: "Archivo Variable", "DM Sans Variable", "Helvetica Neue", sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-3xl: 24px;
+  --radius-4xl: 28px;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -54,33 +54,33 @@
 
 :root {
   color-scheme: dark;
-  --radius: 0px;
-  /* NEON HORSE: electric jade, warm cream and deep green-black ink.
+  --radius: 20px;
+  /* NEON HORSE: ice silver, molten gold and storm violet armor.
      Legacy token names remain so every screen changes through one system. */
-  --background: #071d1a;
-  --foreground: #faf3e9;
-  --card: #0b2823;
-  --popover: #0b2823;
-  --primary: #00e5c0;
+  --background: oklch(0.16 0.02 265);
+  --foreground: oklch(0.96 0.008 255);
+  --card: oklch(0.22 0.025 265 / 0.82);
+  --popover: oklch(0.21 0.025 265);
+  --primary: oklch(0.82 0.085 235);
   --primary-end: var(--primary);
-  --primary-foreground: #071d1a;
-  --secondary: #10352f;
-  --muted: #10352f;
-  --muted-foreground: #a7bbb3;
-  --accent: #f5b700;
-  --accent-foreground: #10100f;
-  --success: #a7cc96;
-  --destructive: #ff6057;
-  --border: #24574c;
-  --poster-red: #00e5c0;
-  --poster-blue: #112eae;
-  --poster-coral: #ff7a59;
-  --poster-sky: #54c7ec;
-  --poster-violet: #b79cff;
-  --poster-yellow: #f5b700;
-  --poster-cream: #faf3e9;
-  --poster-ink: #071d1a;
-  --game-track: #0a4c41;
+  --primary-foreground: oklch(0.17 0.025 265);
+  --secondary: oklch(0.27 0.025 265);
+  --muted: oklch(0.27 0.025 265);
+  --muted-foreground: oklch(0.76 0.025 255);
+  --accent: oklch(0.81 0.12 78);
+  --accent-foreground: oklch(0.19 0.025 65);
+  --success: oklch(0.77 0.085 160);
+  --destructive: oklch(0.73 0.14 35);
+  --border: oklch(0.56 0.035 255 / 0.35);
+  --poster-red: var(--card);
+  --poster-blue: oklch(0.46 0.10 265);
+  --poster-coral: oklch(0.76 0.14 52);
+  --poster-sky: var(--primary);
+  --poster-violet: oklch(0.75 0.12 300);
+  --poster-yellow: var(--accent);
+  --poster-cream: var(--foreground);
+  --poster-ink: var(--background);
+  --game-track: oklch(0.25 0.045 265);
   --stone-sheen: transparent;
   --stone-glow: transparent;
   --shadow-primary: none;
@@ -533,9 +533,9 @@ html, body { height:100%; overflow:hidden; font-size:100%; overscroll-behavior:n
 .flint-kicker { font-size: 10px; text-transform: uppercase; font-weight: 700; letter-spacing: .35em; line-height: 1.6; }
 .flint-kicker::after { content: ''; display: block; width: 34px; height: 2px; background: currentColor; margin-top: 10px; }
 .flint-title { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; line-height: .95; color: var(--poster-cream); }
-.flint-poster { background: var(--poster-red); color: var(--poster-ink); border-radius: 24px; overflow: hidden; position: relative; }
-.flint-poster .flint-title, .flint-poster .flint-hero-balance { color:var(--poster-ink); }
-.flint-poster .flint-avatar-btn { color:var(--poster-ink); border-color:color-mix(in oklab,var(--poster-ink) 35%,transparent); }
+.flint-poster { background: color-mix(in oklab,var(--card) 78%,transparent); color: var(--foreground); border:1px solid var(--border); border-radius: 20px; overflow: hidden; position: relative; }
+.flint-poster .flint-title, .flint-poster .flint-hero-balance { color:var(--foreground); }
+.flint-poster .flint-avatar-btn { color:var(--foreground); border-color:var(--border); }
 .flint-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; }
 .flint-chip { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); padding: 5px 10px; font-size: 11px; font-weight: 700; }
 .flint-chip-red { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
@@ -549,20 +549,20 @@ html, body { height:100%; overflow:hidden; font-size:100%; overscroll-behavior:n
 .flint-ring-track { stroke: color-mix(in oklab, var(--poster-cream) 22%, transparent); }
 .flint-ring-fill { stroke: var(--poster-yellow); transition: stroke-dashoffset .65s cubic-bezier(.22, 1, .36, 1); }
 .flint-ring-center { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
-.flint-ring-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center 30%; }
+.flint-ring-img { width: 100%; height: 100%; object-fit: contain; }
 
 /* Command bar */
 .flint-command-wrap { position: fixed; z-index: 40; inset-inline: 0; bottom: max(12px, env(safe-area-inset-bottom)); pointer-events: none; }
-.flint-command { pointer-events: auto; position: relative; width: min(calc(100% - 24px), 496px); margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr auto 1fr 1fr; align-items: end; background: color-mix(in oklab, var(--background) 58%, transparent); backdrop-filter: blur(22px) saturate(1.25); border: 1px solid color-mix(in oklab, var(--poster-cream) 24%, transparent); box-shadow: 0 16px 40px color-mix(in oklab, var(--poster-ink) 70%, transparent), inset 0 1px color-mix(in oklab, var(--poster-cream) 12%, transparent); clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%, 0 12px); padding: 8px; }
-.flint-command::before { content:""; position:absolute; inset:0 20% auto; height:2px; background:var(--primary); opacity:.8; }
+.flint-command { pointer-events:auto; position:relative; width:min(calc(100% - 32px),496px); margin:0 auto; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); align-items:center; background:color-mix(in oklab,var(--background) 50%,transparent); backdrop-filter:blur(28px) saturate(1.4); border:1px solid color-mix(in oklab,var(--foreground) 22%,transparent); border-radius:34px; box-shadow:0 16px 40px color-mix(in oklab,var(--background) 70%,transparent),inset 0 1px color-mix(in oklab,var(--foreground) 14%,transparent); padding:7px; }
+.flint-command::before { display:none; }
 .flint-command-item { display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; justify-content: center; font-size: 9px; font-weight: 700; color: color-mix(in oklab, var(--poster-cream) 62%, transparent); transition:color .2s, background .2s, transform .2s; }
 .flint-command-item svg { width: 25px; height: 25px; }
 .flint-command-item[data-active="true"] { color: var(--poster-cream); background:color-mix(in oklab, var(--primary) 24%, transparent); box-shadow:inset 0 -2px var(--primary); }
 .flint-command-item:active { transform:translateY(2px); }
-.flint-command-mine { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 9px; font-weight: 700; color: var(--poster-cream); margin: 0 5px; }
-.flint-command-mine-disc { display: flex; align-items: center; justify-content: center; width: 58px; height: 58px; margin-top: -27px; background: color-mix(in oklab, var(--primary) 88%, transparent); color: var(--primary-foreground); border: 1px solid color-mix(in oklab, var(--poster-cream) 55%, transparent); clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px); box-shadow: 0 8px 28px color-mix(in oklab, var(--primary) 55%, transparent); }
-.flint-command-mine-disc svg { width: 32px; height: 32px; }
-.flint-command-mine[data-active="true"] .flint-command-mine-disc { outline: 1px solid var(--poster-yellow); outline-offset: 3px; }
+.flint-command-mine { display:flex; flex-direction:column; justify-content:center; align-items:center; gap:3px; min-height:52px; font-size:9px; font-weight:700; color:var(--primary); border-radius:26px; }
+.flint-command-mine-disc { display:flex; align-items:center; justify-content:center; width:28px; height:28px; margin:0; background:transparent; color:var(--primary); border:0; border-radius:50%; box-shadow:none; }
+.flint-command-mine-disc svg { width:26px; height:26px; }
+.flint-command-mine[data-active="true"] { background:color-mix(in oklab,var(--primary) 20%,transparent); }
 
 /* Home hero */
 .flint-hero { padding: 22px 22px 0; }
@@ -584,7 +584,7 @@ html, body { height:100%; overflow:hidden; font-size:100%; overscroll-behavior:n
 
 /* Quest cards + stamps */
 .flint-quest { display: flex; gap: 12px; align-items: flex-start; padding: 14px; }
-.flint-quest img { width: 64px; height: 64px; border-radius: 16px; object-fit: cover; object-position: center 25%; flex-shrink: 0; }
+.flint-quest img { width: 76px; height: 94px; object-fit: contain; flex-shrink: 0; }
 .flint-stamp-row { display: flex; gap: 8px; flex-wrap: wrap; }
 .flint-stamp { width: 34px; height: 34px; border-radius: 50%; border: 2px dashed var(--border); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--muted-foreground); }
 .flint-stamp-done { border-style: solid; border-color: var(--success); background: color-mix(in oklab, var(--success) 18%, transparent); color: var(--success); }
@@ -603,8 +603,8 @@ html, body { height:100%; overflow:hidden; font-size:100%; overscroll-behavior:n
 /* NFT poster wall */
 .flint-nft-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .flint-nft { display: block; width: 100%; height: auto; padding: 0; background: transparent; border: 0; border-radius: 0; text-align: left; }
-.flint-nft-media { position: relative; aspect-ratio: 3/4; overflow: hidden; background: var(--poster-red); border-radius: 20px; }
-.flint-nft-media img { width: 100%; height: 100%; object-fit: cover; }
+.flint-nft-media { position: relative; aspect-ratio: 3/4; overflow: hidden; background: transparent; border-radius: 20px; }
+.flint-nft-media img { width: 100%; height: 100%; object-fit: contain; padding-bottom:42px; }
 .flint-nft-title { position: absolute; bottom: 12px; left: 12px; right: 10px; font-family: var(--font-display); font-size: 34px; text-transform: uppercase; line-height: .95; color: var(--poster-cream); }
 .flint-nft-edition { position: absolute; left: 12px; top: 12px; font-size: 9px; letter-spacing: .2em; color: var(--poster-cream); }
 .flint-nft-owned { position: absolute; right: 10px; top: 10px; display: flex; height: 26px; width: 26px; align-items: center; justify-content: center; border-radius: 50%; background: var(--success); color: var(--poster-ink); }
@@ -702,7 +702,7 @@ html, body { height:100%; overflow:hidden; font-size:100%; overscroll-behavior:n
 .luck7-hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .luck7-hero-avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: center 30%; border: 3px solid var(--poster-cream); flex-shrink: 0; }
 .luck7-hero-art { position: relative; margin-top: 16px; border-radius: 18px; overflow: hidden; }
-.luck7-hero-art img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; object-position: center; border:1px solid color-mix(in oklab,var(--poster-cream) 45%,transparent); box-shadow:0 12px 28px color-mix(in oklab,var(--poster-ink) 45%,transparent); }
+.luck7-hero-art img { display: block; width: 100%; height:210px; object-fit:contain; border:0; }
 .luck7-hero-stamp { position: absolute; left: 12px; bottom: 12px; background: var(--poster-yellow); color: var(--poster-ink); border-radius: 999px; padding: 7px 12px; font-size: 11px; font-weight: 800; letter-spacing: .12em; }
 .luck7-wallet { display: flex; align-items: center; gap: 14px; margin-top: 18px; background: var(--poster-ink); border-radius: 20px; padding: 14px 16px; }
 .luck7-wallet-ticket { width: 52px; height: 52px; object-fit: cover; border-radius: 14px; flex-shrink: 0; }
@@ -783,23 +783,31 @@ html, body { height:100%; overflow:hidden; font-size:100%; overscroll-behavior:n
 .shop7-pack-body { padding: 14px 14px 16px; display: flex; flex-direction: column; flex: 1; }
 .shop7-pack-body .mb-3 { margin-top: auto; }
 
-/* NEON HORSE: sharp, borderless-corner poster look on every screen. */
-*, *::before, *::after { border-radius: 0 !important; }
+/* Image transparency comes from alpha assets, not from squaring UI corners. */
 body::after { content:""; position:fixed; inset:0; pointer-events:none; z-index:60; opacity:.16; mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
 
 /* Persistent 3D ambient layer: mounted once at the root, never per route. */
 .neon-ambient { position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; background:var(--background); }
-.neon-ambient video { width:100%; height:100%; object-fit:cover; opacity:.38; }
-.neon-aurora { position:absolute; inset:0; overflow:hidden; }
-.neon-aurora i { position:absolute; width:80vmax; height:80vmax; left:-30vmax; top:-30vmax; opacity:.45; background:radial-gradient(ellipse,color-mix(in oklab,var(--poster-sky) 70%,transparent),transparent 65%); }
-.neon-aurora i:nth-child(2) { left:auto; right:-35vmax; top:15%; background:radial-gradient(ellipse,color-mix(in oklab,var(--poster-violet) 70%,transparent),transparent 65%); }
-.neon-aurora i:nth-child(3) { top:auto; bottom:-45vmax; left:-10vmax; background:radial-gradient(ellipse,color-mix(in oklab,var(--primary) 70%,transparent),transparent 65%); }
-.neon-aurora i:nth-child(4) { left:30%; top:-50vmax; opacity:.28; background:radial-gradient(ellipse,color-mix(in oklab,var(--poster-yellow) 65%,transparent),transparent 65%); }
-.flint-app { z-index:1; background:color-mix(in oklab, var(--background) 48%, transparent); }
+.neon-battlefield { width:100%; height:100%; object-fit:cover; opacity:.75; transform-origin:center; }
+.neon-ambient::after { content:""; position:absolute; inset:0; background:color-mix(in oklab,var(--background) 32%,transparent); }
+.flint-app { z-index:1; background:transparent; }
 .flint-main { padding-bottom:156px; }
-.flint-app img, .flint-app video { opacity:.82; transition:opacity .2s ease; }
+.flint-app img, .flint-app video { opacity:1; transition:opacity .2s ease; }
 .flint-app a:hover img, .flint-app button:hover img, .flint-app a:focus-visible img, .flint-app button:focus-visible img { opacity:1; }
+.flint-main img { object-fit:contain; border:0; background:transparent; }
+.flint-poster .flint-title, .flint-poster .flint-hero-balance { color:var(--foreground); }
+.flint-poster .luck7-hero-art { overflow:visible; }
+.flint-poster .luck7-hero-art img { height:190px; }
+.flint-ring-center img { filter:drop-shadow(0 10px 18px color-mix(in oklab,var(--primary) 25%,transparent)); }
+.flint-nft-title { font-size:23px; text-shadow:0 2px 10px var(--background); }
+.flint-vault-stamp { width:90px; height:120px; border:0; }
+.flint-vault-card::after { display:none; }
+.flint-strip-card, .flint-nft-media, .luck7-box-art, .luck7-hero-art { background:transparent; }
+.luck7-box-art img { object-fit:contain; }
+.samurai-reward-stage { height:260px; position:relative; background:transparent; }
+.samurai-reward-stage img { width:100%; height:230px; object-fit:contain; }
+.samurai-reward-label { font-size:10px; color:var(--accent); letter-spacing:.2em; font-weight:800; }
 .neon-ambient-mark { position:absolute; inset:12% -2% auto auto; display:flex; align-items:center; flex-direction:column; color:var(--poster-cream); opacity:.075; font-family:var(--font-display); transform:rotate(4deg); }
 .neon-ambient-mark span { font-size:clamp(150px,38vw,360px); line-height:.9; writing-mode:vertical-rl; letter-spacing:-.08em; }
 .neon-ambient-mark small { margin-top:24px; font-family:var(--font-sans); font-size:10px; font-weight:800; letter-spacing:.5em; }
@@ -823,14 +831,44 @@ body::after { content:""; position:fixed; inset:0; pointer-events:none; z-index:
 /* Elemental warriors use the same palette as navigation and the wheel. */
 .samurai-roster { margin-top:24px; }
 .samurai-roster-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:16px; }
-.samurai-warrior { --warrior-tone:var(--primary); position:relative; margin:0; overflow:hidden; border:1px solid var(--warrior-tone); background:var(--poster-ink); box-shadow:0 8px 24px color-mix(in oklab,var(--warrior-tone) 12%,transparent); }
+.samurai-warrior { --warrior-tone:var(--primary); position:relative; margin:0; overflow:hidden; border:0; background:transparent; }
 .samurai-warrior[data-tone="sky"] { --warrior-tone:var(--poster-sky); }
 .samurai-warrior[data-tone="gold"] { --warrior-tone:var(--poster-yellow); }
 .samurai-warrior[data-tone="violet"] { --warrior-tone:var(--poster-violet); }
-.samurai-warrior img { display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; }
-.samurai-warrior figcaption { position:relative; padding:12px 10px; border-top:1px solid color-mix(in oklab,var(--warrior-tone) 45%,transparent); color:var(--poster-cream); }
+.samurai-warrior img { display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:contain; }
+.samurai-warrior figcaption { position:relative; padding:12px 10px; border-top:1px solid color-mix(in oklab,var(--warrior-tone) 45%,transparent); color:var(--poster-cream); background:var(--card); }
 .samurai-warrior small { display:block; color:var(--warrior-tone); font-size:9px; font-weight:800; letter-spacing:.12em; }
 .samurai-warrior h3 { font-family:var(--font-display); font-size:20px; line-height:1.1; margin-top:6px; }
+
+/* iOS-inspired glass surfaces; artwork keeps true transparent backgrounds. */
+.flint-poster, .flint-card, .flint-vault-card, .flint-fee-stub, .flint-tile,
+.luck7-box, .wheel7-stage, .luck7-wallet, .flint-strip-card, .shop8-card,
+.shop8-deal, .shop8-wide, .shop8-step, .luck7-odds-card {
+  border-radius:28px;
+  background:color-mix(in oklab,var(--background) 68%,transparent);
+  border:1px solid color-mix(in oklab,var(--foreground) 16%,transparent);
+  box-shadow:inset 0 1px color-mix(in oklab,var(--foreground) 8%,transparent),0 12px 28px color-mix(in oklab,var(--background) 24%,transparent);
+  backdrop-filter:blur(14px) saturate(1.15);
+}
+.flint-nft, .flint-game-card { border-radius:24px; }
+.samurai-warrior figcaption { border-radius:20px; background:color-mix(in oklab,var(--background) 64%,transparent); }
+.flint-command-item { border-radius:26px; }
+.flint-command-item[data-active="true"] { box-shadow:none !important; }
+.flint-app button:not(.flint-nft):not(.flint-game-card) { border-radius:20px; }
+.flint-app .flint-big-button { border-radius:20px; font-size:15px; font-weight:700; text-transform:none; letter-spacing:0; }
+.flint-main h1, .flint-main h2, .flint-main h3 { font-weight:800; letter-spacing:-.035em; }
+.flint-main h1 { font-size:34px; line-height:1.08; }
+.flint-main h2 { font-size:26px; line-height:1.15; }
+.flint-main h3 { font-size:19px; line-height:1.2; }
+.flint-hero-balance, .luck7-wallet-num, .luck7-max, .shop8-price, .shop8-price-sm { font-weight:800; }
+.flint-main .luck7-hero-avatar { border:0; border-radius:0; }
+.flint-main .luck7-wallet-ticket { width:60px; height:60px; border-radius:0; }
+.flint-main .luck7-hero-art img { height:160px; }
+.flint-main .luck7-hero-stamp { bottom:0; border-radius:999px; }
+.flint-main .flint-vault-stamp { border-radius:0; }
+.flint-sheet { border-radius:32px 32px 0 0; }
+.flint-sheet-title { font-size:22px; font-weight:800; text-transform:none; }
+.flint-sheet-close { border-radius:50%; }
 
 /* Small autonomous depth moves keep the poster cast alive without moving copy. */
 @keyframes neon-depth {
@@ -853,12 +891,9 @@ body::after { content:""; position:fixed; inset:0; pointer-events:none; z-index:
   0%,100% { transform:translate3d(0,0,0) rotate(4deg); }
   50% { transform:translate3d(-12px,-18px,0) rotate(2deg); }
 }
-@keyframes neon-aurora-drift { 0%,100% { transform:translate3d(0,0,0) scale(1); } 50% { transform:translate3d(12vw,10vh,0) scale(1.2) rotate(20deg); } }
+@keyframes neon-battlefield-pan { 0%,100% { transform:scale(1.08) translate3d(-1%,0,0); } 50% { transform:scale(1.16) translate3d(1%,1%,0); } }
 @media (prefers-reduced-motion: no-preference) {
-  .neon-aurora i { animation:neon-aurora-drift 16s ease-in-out infinite; }
-  .neon-aurora i:nth-child(2) { animation-delay:-8s; animation-direction:reverse; }
-  .neon-aurora i:nth-child(3) { animation-delay:-4s; }
-  .neon-aurora i:nth-child(4) { animation-delay:-12s; }
+  .neon-battlefield { animation:neon-battlefield-pan 20s ease-in-out infinite; }
   .flint-hero-character, .luck7-hero-art, .flint-strip-card, .flint-product-media,
   .flint-nft-media, .flint-game-cover, .shop8-card-art, .shop8-deal-art,
   .shop8-wide-art, .wheel7-wrap, .flint-vault-disc, .flint-tile-icon,
@@ -883,9 +918,12 @@ body::after { content:""; position:fixed; inset:0; pointer-events:none; z-index:
   .neon-ambient-mark { animation:neon-watermark 14s ease-in-out infinite; }
   .samurai-warrior img, .flint-app .luck7-box > img { animation:neon-depth 8s ease-in-out infinite; }
   .samurai-warrior:nth-child(2n) img { animation-delay:-3s; }
-  .flint-app button:not(:disabled):not([aria-busy="true"]) { animation:neon-chip-depth 7s ease-in-out infinite; }
+  .flint-app button:not([aria-busy="true"]) { animation:neon-chip-depth 7s ease-in-out infinite; }
   .flint-app button:not(:disabled):hover, .flint-app button:not(:disabled):focus-visible { animation-play-state:paused; }
   .flint-app button svg:not(.animate-spin), .flint-app .luck7-hero-avatar { animation:neon-icon-depth 5s ease-in-out infinite; }
+  .flint-main img { animation:neon-depth 7s ease-in-out infinite; }
+  .flint-main article:nth-child(2n) img { animation-delay:-3.5s; }
+  .flint-main .flint-nft-media img, .samurai-reward-stage img { animation:neon-depth 8s ease-in-out infinite; }
 }
 @media (prefers-reduced-motion: reduce) {
   .neon-ambient video { display:none; }
@@ -895,4 +933,5 @@ body::after { content:""; position:fixed; inset:0; pointer-events:none; z-index:
   .flint-command-mine-disc, .flint-chip, .flint-command-item svg,
   .flint-tile-icon svg, .flint-quest > img, .flint-card, .neon-ambient-mark { animation:none !important; }
   .samurai-warrior img, .flint-app button, .flint-app button svg, .flint-app .luck7-box > img, .flint-app .luck7-hero-avatar { animation:none !important; }
+  .flint-main img, .flint-main .flint-nft-media img, .samurai-reward-stage img { animation:none !important; }
 }

@@ -9,7 +9,7 @@ import {
   Hourglass,
   KeyRound,
   LoaderCircle,
-} from "lucide-react";
+} from "@/components/flint/SamuraiIcons";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";

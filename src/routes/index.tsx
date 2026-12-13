@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight } from '@/components/flint/SamuraiIcons';
 import { SamuraiHorseIcon } from '@/components/flint/SamuraiHorseIcon';
 import { useEffect, useState } from 'react';
 import { FlintShell } from '@/components/flint/FlintShell';
@@ -11,9 +11,9 @@ import { formatUsd, GRAM_SWAP_URL, pricesQuery, usePrices } from '@/lib/gram-pri
 import { COIN_SYMBOL, dailyMiningCap, nextSessionReward, REFERRAL_USD, SESSION_MS, sessionProgress } from '@/lib/mining';
 import { getTelegramUser, haptic, type TgUser } from '@/lib/telegram';
 import { serverImages } from '@/lib/server-images';
-import bronzeBox from '@/assets/boxes/box-bronze.webp';
-import silverBox from '@/assets/boxes/box-silver.webp';
-import goldBox from '@/assets/boxes/box-gold.webp';
+import bronzeBox from '@/assets/neon/cutouts/chest-bronze.webp.asset.json';
+import silverBox from '@/assets/neon/cutouts/chest-silver.webp.asset.json';
+import goldBox from '@/assets/neon/cutouts/chest-gold.webp.asset.json';
 
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [
@@ -54,7 +54,7 @@ function HomePage() {
       </div>
       <div className="flint-hero-character">
         <Ring progress={ratio} size={248} stroke={10}>
-          <img src={FLINT_CHARACTERS.hero.url} alt={FLINT_CHARACTERS.hero.alt} className="flint-ring-img flint-float" />
+          <img src={FLINT_CHARACTERS.hero.url} alt={FLINT_CHARACTERS.hero.alt} width={720} height={900} fetchPriority="high" className="flint-ring-img flint-float" />
         </Ring>
       </div>
       <div className="pb-6 pt-5 text-center">
@@ -89,9 +89,9 @@ function HomePage() {
       </div>
       <div className="flint-strip">
         {([
-          { name: "Bronze Box", img: bronzeBox, cost: "1 ticket", tag: "Small thrill" },
-          { name: "Silver Box", img: silverBox, cost: "3 tickets", tag: "Bigger prizes" },
-          { name: "Gold Box", img: goldBox, cost: "5 tickets", tag: "The big one" },
+          { name: "Bronze Box", img: bronzeBox.url, cost: "1 ticket", tag: "Small thrill" },
+          { name: "Silver Box", img: silverBox.url, cost: "3 tickets", tag: "Bigger prizes" },
+          { name: "Gold Box", img: goldBox.url, cost: "5 tickets", tag: "The big one" },
         ] as const).map((box) => (
           <Link key={box.name} to="/games" className="flint-strip-card">
             <img src={box.img} alt={box.name} />

@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useTonAddress, useTonConnectUI } from "@tonconnect/ui-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { BadgeCheck, Bolt, KeyRound, LoaderCircle } from "lucide-react";
+import { BadgeCheck, Bolt, KeyRound, LoaderCircle } from "@/components/flint/SamuraiIcons";
 import { useEffect, useState } from "react";
 import { FlintShell } from "@/components/flint/FlintShell";
 import { BigButton, FlintKicker, FlintSheet } from "@/components/flint/primitives";
@@ -15,7 +15,7 @@ import { verifyNftFn } from "@/lib/shop.functions";
 import { getTelegramUser, getWebApp } from "@/lib/telegram";
 import { userErrorMessage } from "@/lib/user-errors";
 
-const POSTER_WORDS = ["NOIR", "ORBIT", "SCARLET", "GOLD", "COBALT", "CHROME", "FOLD", "EMBER", "ICON"];
+const POSTER_WORDS = ["GLACIAL", "SOLAR", "STORM", "SHADOW", "LUNAR", "PHOENIX", "CRYSTAL", "ECLIPSE", "IMPERIAL"];
 
 export const Route = createFileRoute("/servers")({
   head: () => ({ meta: [

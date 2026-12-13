@@ -61,9 +61,9 @@ export const accountAgeRewardUsd = (years: number): number => {
 };
 export const SERVER_REWARD_PER_TON = 0.5;
 const NFTS: readonly [string, string, number][] = [
-  ["Royal Horse", "Common", 1], ["Cool Horse", "Common", 3], ["DJ Horse", "Uncommon", 5],
-  ["Astro Horse", "Uncommon", 8], ["Blossom Horse", "Rare", 12], ["Pirate Horse", "Rare", 18],
-  ["Wizard Horse", "Epic", 25], ["Cyber Horse", "Epic", 35], ["Prism Horse", "Legendary", 50],
+  ["Glacial Shogun", "Common", 1], ["Solar Shogun", "Common", 3], ["Storm Shogun", "Uncommon", 5],
+  ["Shadow Shogun", "Uncommon", 8], ["Lunar Guardian", "Rare", 12], ["Phoenix Knight", "Rare", 18],
+  ["Crystal Ronin", "Epic", 25], ["Eclipse Lord", "Epic", 35], ["Imperial Shogun", "Legendary", 50],
 ];
 export const SERVER_COUNT = NFTS.length;
 /** The 9 Horse collectibles. Ids keep the old `server-N` form so earlier purchases still count. */

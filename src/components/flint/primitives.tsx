@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Drawer, DrawerContent, DrawerTitle } from "@/components/ui/drawer";
-import { X } from "lucide-react";
+import { X } from "@/components/flint/SamuraiIcons";
 
 /** Small letter-spaced poster label with an underline bar. */
 export function FlintKicker({ children, className = "" }: { children: ReactNode; className?: string }) {

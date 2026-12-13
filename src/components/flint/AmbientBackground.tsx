@@ -1,9 +1,7 @@
-import { useEffect, useRef } from "react";
 import { useLocation } from "@tanstack/react-router";
-import ambientVideo from "@/assets/neon/ambient/neon-ambient-jade.mp4.asset.json";
-import ambientPoster from "@/assets/neon/ambient/neon-ambient-poster-jade.jpg.asset.json";
+import battlefield from "@/assets/neon/cutouts/battlefield.webp.asset.json";
 
-/** One persistent, muted background loop. Pauses off-screen and for reduced motion. */
+/** One persistent illustrated battlefield; CSS honors reduced motion. */
 const scenes: Record<string, { mark: string; label: string }> = {
   "/": { mark: "採掘", label: "MINING" },
   "/games": { mark: "運", label: "LUCK" },
@@ -16,49 +14,12 @@ const scenes: Record<string, { mark: string; label: string }> = {
 };
 
 export function AmbientBackground() {
-  const videoRef = useRef<HTMLVideoElement>(null);
   const { pathname } = useLocation();
   const scene = scenes[pathname] ?? { mark: "馬", label: "NEON HORSE" };
 
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const syncPlayback = () => {
-      if (motion.matches || document.hidden) {
-        video.pause();
-        return;
-      }
-      void video.play().catch(() => {
-        // The poster remains visible if a Telegram WebView blocks autoplay.
-      });
-    };
-    syncPlayback();
-    motion.addEventListener("change", syncPlayback);
-    document.addEventListener("visibilitychange", syncPlayback);
-    return () => {
-      motion.removeEventListener("change", syncPlayback);
-      document.removeEventListener("visibilitychange", syncPlayback);
-      video.pause();
-    };
-  }, []);
-
   return (
     <div className="neon-ambient" aria-hidden="true">
-      <video
-        ref={videoRef}
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="auto"
-        poster={ambientPoster.url}
-        tabIndex={-1}
-        disablePictureInPicture
-      >
-        <source src={ambientVideo.url} type="video/mp4" />
-      </video>
-      <div className="neon-aurora"><i /><i /><i /><i /></div>
+      <img src={battlefield.url} alt="" width={720} height={1280} fetchPriority="high" className="neon-battlefield" />
       <div className="neon-ambient-mark">
         <span>{scene.mark}</span>
         <small>{scene.label}</small>

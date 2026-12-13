@@ -4,7 +4,7 @@ import { useServerFn } from '@tanstack/react-start';
 import { useQueryClient } from '@tanstack/react-query';
 import { useTonAddress, useTonConnectUI } from '@tonconnect/ui-react';
 import { toast } from 'sonner';
-import { ArrowRight, History, LoaderCircle, Star, Store, Ticket, TicketCheck, Zap } from 'lucide-react';
+import { ArrowRight, History, LoaderCircle, Star, Store, Ticket, TicketCheck, Zap } from '@/components/flint/SamuraiIcons';
 import { SamuraiHorseIcon } from '@/components/flint/SamuraiHorseIcon';
 import { FlintShell } from '@/components/flint/FlintShell';
 import { BigButton, Chip, FlintCard, FlintKicker, FlintSheet, FlintTitle } from '@/components/flint/primitives';
@@ -42,18 +42,16 @@ const RARITY_BAR: Record<BoxRarity, string> = {
   Legendary: 'var(--primary)',
 };
 
-import boxWooden from '@/assets/boxes/box-wooden.webp';
-import boxBronze from '@/assets/boxes/box-bronze.webp';
-import boxSilver from '@/assets/boxes/box-silver.webp';
-import boxGold from '@/assets/boxes/box-gold.webp';
-import boxDiamond from '@/assets/boxes/box-diamond.webp';
-import boxMythic from '@/assets/boxes/box-mythic.webp';
-import ticketArt from '@/assets/ticket.webp';
-import horseFace from '@/assets/neon/collection/horse-face.webp';
-import luckBanknote from '@/assets/neon/luck/samurai-banknote-jade.webp.asset.json';
+import boxWooden from '@/assets/neon/cutouts/chest-wooden.webp.asset.json';
+import boxBronze from '@/assets/neon/cutouts/chest-bronze.webp.asset.json';
+import boxSilver from '@/assets/neon/cutouts/chest-silver.webp.asset.json';
+import boxGold from '@/assets/neon/cutouts/chest-gold.webp.asset.json';
+import boxDiamond from '@/assets/neon/cutouts/chest-diamond.webp.asset.json';
+import boxMythic from '@/assets/neon/cutouts/chest-mythic.webp.asset.json';
+import ticketArt from '@/assets/neon/cutouts/ticket.webp.asset.json';
 import '../styles-shop8.css';
 
-const BOX_ART: Record<BoxTier, string> = { wooden: boxWooden, bronze: boxBronze, silver: boxSilver, gold: boxGold, diamond: boxDiamond, mythic: boxMythic };
+const BOX_ART: Record<BoxTier, string> = { wooden: boxWooden.url, bronze: boxBronze.url, silver: boxSilver.url, gold: boxGold.url, diamond: boxDiamond.url, mythic: boxMythic.url };
 
 /** Every box is buyable with TON; Diamond/Mythic have no ticket price. */
 const TON_BOX_PRODUCT: Record<string, LuckProductId> = { wooden: 'wooden-box', bronze: 'bronze-box', silver: 'silver-box', gold: 'gold-box', diamond: 'diamond-box', mythic: 'mythic-box' };
@@ -244,11 +242,11 @@ function GamesPage() {
           <FlintTitle className="mt-2 text-5xl">FEEL<br />LUCKY?</FlintTitle>
           <p className="mt-2 max-w-xs text-sm opacity-85">Six vaults. One wheel. NEIGH and GRAM inside — up to {BOX_DAILY_CAP} NEIGH and {GRAM_DAILY_CAP} GRAM every day.</p>
         </div>
-        <img src={horseFace} alt="Horse" className="luck7-hero-avatar" />
+        <img src={FLINT_CHARACTERS.imperial.url} alt="Imperial Samurai Horse emblem" className="luck7-hero-avatar" />
       </div>
 
       <div className="luck7-hero-art">
-        <img src={luckBanknote.url} alt="NEON HORSE samurai banknote with the uploaded winking portrait" width={960} height={540} fetchPriority="high" className="flint-float" />
+        <img src={FLINT_CHARACTERS.fox.url} alt="Solar Samurai Horse guarding the luck vaults" width={720} height={900} fetchPriority="high" className="flint-float" />
         <span className="luck7-hero-stamp">UP TO 500 NEIGH</span>
       </div>
 
@@ -278,7 +276,7 @@ function GamesPage() {
               })}
             </svg>
           </div>
-          <span className="wheel7-hub"><img src={horseFace} alt="Horse" /></span>
+          <span className="wheel7-hub"><img src={FLINT_COIN.url} alt="Samurai Horse coin" /></span>
         </div>
       </div>
       <div className="mt-5 grid grid-cols-3 gap-2">
@@ -298,7 +296,7 @@ function GamesPage() {
     </section>
 
       <div className="luck7-wallet">
-        <img src={ticketArt} alt="Ticket" className="luck7-wallet-ticket" />
+        <img src={ticketArt.url} alt="Ticket" className="luck7-wallet-ticket" />
         <div className="min-w-0 flex-1">
           <p className="luck7-wallet-num">{state.tickets}</p>
           <p className="text-[10px] font-bold tracking-[0.3em] opacity-80">TICKET{state.tickets === 1 ? '' : 'S'} IN HAND</p>
@@ -336,9 +334,9 @@ function GamesPage() {
     </section>
 
     <section className="samurai-roster" aria-labelledby="samurai-roster-title" data-flint-enter>
-      <FlintKicker>NEON HORSE / THE FOUR ELEMENTS</FlintKicker>
+      <FlintKicker>NEON HORSE / ARMOR COLLECTION</FlintKicker>
       <h2 id="samurai-roster-title" className="font-display mt-2 text-3xl">SAMURAI HORSES.</h2>
-      <p className="mt-2 text-sm text-muted-foreground">Ice, fire, thunder and shadow. Meet the original warriors of NEON HORSE.</p>
+      <p className="mt-2 text-sm text-muted-foreground">Nine original warriors. Ice, fire, moonlight and storm — armor from the world of NEON HORSE.</p>
       <div className="samurai-roster-grid">
         {FLINT_CAST.map(id => {
           const warrior = FLINT_CHARACTERS[id];
@@ -373,7 +371,7 @@ function GamesPage() {
         return (
           <article key={info.tier} className={`luck7-box ${tonOnly ? 'luck7-box-ton' : ''} ${info.tier === 'mythic' ? 'luck7-box-featured' : ''}`}>
             <div className={`luck7-box-art ${shaking ? 'luck-shake luck-glow' : ''}`}>
-              <img src={BOX_ART[info.tier]} alt={`${info.name} art`} />
+              <img src={BOX_ART[info.tier]} alt={`${info.name} art`} width={512} height={512} loading="lazy" />
               {info.tier === 'gold' && <span className="luck7-tag"><SamuraiHorseIcon variant="collection" className="size-3.5" />BEST VALUE</span>}
               {info.tier === 'mythic' && <span className="luck7-tag"><SamuraiHorseIcon variant="collection" className="size-3.5" />TOP PRIZE</span>}
               {info.tier === 'diamond' && <span className="luck7-tag"><Zap className="size-3.5" />TON ONLY</span>}
@@ -446,9 +444,10 @@ function GamesPage() {
     {/* ===== REVEAL v7 — the win moment ===== */}
     <FlintSheet open={reveal !== null} onClose={() => { setReveal(null); setOpeningTier(null); }} title={reveal ? (reveal.kind === 'box' ? `${BOX_TIERS.find((t) => t.tier === reveal.box)?.name} opened` : 'Lucky spin') : 'Prize won'}>
       {reveal && <div className="pb-2 text-center">
-        {reveal.kind === 'box' && reveal.box && <div className="luck7-reveal-art luck-burst">
-          <img src={BOX_ART[reveal.box]} alt={`${BOX_TIERS.find((t) => t.tier === reveal.box)?.name} art`} />
-        </div>}
+        <div className="luck7-reveal-art luck-burst samurai-reward-stage">
+          <img src={reveal.rarity === 'Legendary' ? FLINT_CHARACTERS.imperial.url : reveal.rarity === 'Epic' ? FLINT_CHARACTERS.eclipse.url : reveal.rarity === 'Rare' ? FLINT_CHARACTERS.crystal.url : FLINT_CHARACTERS.lunar.url} alt="Samurai Horse reward illustration" width={720} height={900} />
+          <p className="samurai-reward-label">ARMOR REVEAL / {reveal.rarity ?? 'LUCKY SPIN'}</p>
+        </div>
         {reveal.kind === 'box' && reveal.rarity && <div className="mt-4"><Chip tone={RARITY_TONE[reveal.rarity]}>{reveal.rarity === 'Legendary' ? <><Star className="mr-1 inline size-3" />Legendary</> : reveal.rarity}</Chip></div>}
         <div className="luck7-reveal-prize luck-burst">
           {reveal.currency === 'NEIGH' && <img src={FLINT_COIN.url} alt="" className="size-16 rounded-full object-cover" />}
@@ -456,6 +455,7 @@ function GamesPage() {
           {reveal.currency === 'TICKET' && <span className="flex size-16 items-center justify-center rounded-full bg-primary/15"><TicketCheck className="size-9 text-primary" /></span>}
         </div>
         <p className="luck7-reveal-amount luck-burst mt-3">+{reveal.amount} {reveal.currency === 'TICKET' ? 'TICKETS' : reveal.currency}</p>
+        <p className="mt-2 text-xs text-muted-foreground">The warrior is reward artwork, not an extra collectible. Your prize is the balance shown above.</p>
         {reveal.label && <p className="mt-1 text-sm text-muted-foreground">{reveal.label}</p>}
         <p className="mt-2 text-sm text-muted-foreground">{reveal.ticketsLeft} ticket{reveal.ticketsLeft === 1 ? '' : 's'} left{reveal.ticketsLeft === 0 ? ' — grab a pack in the shop' : ''}</p>
         <div className="mt-5 flex gap-3">

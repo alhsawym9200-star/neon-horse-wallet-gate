@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Pencil, Plus, Trash2, X, ShieldCheck, Send, RefreshCw } from "lucide-react";
+import { Pencil, Plus, Trash2, X, ShieldCheck, Send, RefreshCw } from "@/components/flint/SamuraiIcons";
 import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";

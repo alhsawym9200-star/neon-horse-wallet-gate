@@ -3,7 +3,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
 import { useTonConnectUI, useTonAddress } from '@tonconnect/ui-react';
 import { useState } from 'react';
-import { ArrowRight, BadgeCheck, Bolt, Check, Gift, Hourglass, KeyRound, LoaderCircle, RotateCw, ShieldCheck, TicketCheck, Wallet } from 'lucide-react';
+import { ArrowRight, BadgeCheck, Bolt, Check, Gift, Hourglass, KeyRound, LoaderCircle, RotateCw, ShieldCheck, TicketCheck, Wallet } from '@/components/flint/SamuraiIcons';
 import { toast } from 'sonner';
 import { FlintShell } from '@/components/flint/FlintShell';
 import { Chip, FlintKicker } from '@/components/flint/primitives';
@@ -13,13 +13,14 @@ import { getWebApp } from '@/lib/telegram';
 import { userErrorMessage } from "@/lib/user-errors";
 import { createShopOrder, verifyShopOrder, verifyLuckOrderFn, verifyCustomOrderFn, readShopOrders, grantShopTicketsFn } from '@/lib/shop.functions';
 import { SHOP_PRODUCTS, LUCK_PRODUCTS, isBoostProduct, isCustomProduct, isLuckProduct, productTicketCount, type LuckProductId, type ProductId } from '@/lib/shop';
-import shopMystery from '@/assets/shop/shop-mystery.webp';
-import shopTickets from '@/assets/shop/shop-tickets.webp';
-import shopTickets20 from '@/assets/shop/shop-tickets-20.webp';
-import shopBoost from '@/assets/shop/shop-boost.webp';
-import shopBoost48h from '@/assets/shop/shop-boost-48h.webp';
-import shopGoldBundle from '@/assets/shop/shop-gold-bundle.webp';
-import shopStarter from '@/assets/shop/shop-starter.webp';
+import { FLINT_CHARACTERS } from '@/lib/flint-characters';
+const shopMystery = FLINT_CHARACTERS.eclipse.url;
+const shopTickets = FLINT_CHARACTERS.lunar.url;
+const shopTickets20 = FLINT_CHARACTERS.crystal.url;
+const shopBoost = FLINT_CHARACTERS.phoenix.url;
+const shopBoost48h = FLINT_CHARACTERS.fox.url;
+const shopGoldBundle = FLINT_CHARACTERS.imperial.url;
+const shopStarter = FLINT_CHARACTERS.hero.url;
 import '../styles-shop8.css';
 
 /**
@@ -206,7 +207,7 @@ function ShopPage() {
     {/* ===== FEATURED DEAL — starter bundle, horizontal ===== */}
     <article className="shop8-deal" data-flint-enter>
       <div className="shop8-deal-art">
-        <img src={media.starter.img} alt="Starter bundle — samurai horse with tickets and a gift box" />
+        <img src={media.starter.img} alt="Glacial Samurai Horse — starter bundle artwork" width={720} height={900} fetchPriority="high" />
       </div>
       <div className="shop8-deal-body">
         <p className="flex items-center justify-between gap-2 text-[10px] font-bold tracking-[0.2em] opacity-85"><span>DEAL OF THE WEEK</span><span className="shop8-save">{media.starter.save}</span></p>
@@ -250,7 +251,7 @@ function ShopPage() {
       </div>
       <article className="shop8-wide">
         <div className="shop8-wide-art">
-          <img src={shopGoldBundle} alt="Gold Box bundle — three gold gift boxes" />
+          <img src={shopGoldBundle} alt="Imperial Samurai Horse — gold bundle artwork" width={720} height={900} loading="lazy" />
         </div>
         <div className="shop8-wide-body">
           <p className="flex items-center justify-between gap-2 text-[10px] font-bold tracking-[0.2em] text-muted-foreground"><span>BUNDLE</span><span className="shop8-save">SAVE 0.05 TON</span></p>

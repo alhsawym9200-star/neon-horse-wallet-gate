@@ -53,3 +53,14 @@
 - [ ] Set the bot webhook to the published app URL — waits on publishing.
 - [ ] Admin @HASSAWY: open the bot first (first player becomes admin) or add numeric id to TELEGRAM_ADMIN_IDS.
 - [ ] Import existing players — waits on data export.
+
+## Transparent armor redesign (current)
+- [x] Apply soft iOS-style glass cards, rounded controls and a floating pill navigation; remove angular square clipping.
+- [x] Replace all page action icons with recognizable Samurai Horse crests, not only navigation icons.
+- [x] Replace rejected aurora with a moving illustrated Samurai Horse scene shared by all pages.
+- [x] Replace rejected Luck banknote and make character artwork truly transparent.
+- [x] Expand the original armored horse cast to nine characters and distribute them across every screen.
+- [x] Restyle chest reward reveals with armor artwork without changing reward amounts or odds.
+- [x] Coordinate every page and navigation with the owner’s chosen X-Suit armor colors: icy silver-blue, fiery gold, violet storm and shadow accents.
+- [x] Check all screens and image transparency on phone and desktop.
+- [x] Prioritize motion across all artwork, chests, controls and navigation, keeping copy stable and honoring reduced-motion preferences.

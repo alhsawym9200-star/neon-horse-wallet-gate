@@ -3,7 +3,7 @@ import { SamuraiHorseIcon } from "./SamuraiHorseIcon";
 
 /**
  * NEIGH command bar — the only navigation in the v3 app. One bottom bar:
- * Luck, Missions, a big central red MINING button, Store, Vault. The old
+ * Luck, Missions, a centered MINING crest, Store, Vault. The old
  * top bar + 6-icon dock are gone; Collection and Invite live inside
  * Home / Profile, not in the nav.
  */

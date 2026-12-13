@@ -42,7 +42,7 @@ use the editor.
 - Telegram welcome photos upload JPEG bytes and fail retryably instead of substituting text, so gated image URLs cannot silently remove the requested photo.
 - TON wallet metadata uses a public API manifest and public asset pointer icon; previews use the published public API, never a temporary dev deployment, and TWA wallet actions return to the shared bot Mini App link to preserve navigation.
 - Query data for mining, tasks, prices and referrals is mirrored to localStorage (src/lib/query-cache.ts) so pages paint instantly; the server stays the source of truth and refreshes it.
-- The background video and noise filter render once in __root, never per page, so navigation doesn't reload them.
+- The background scene and noise filter render once in __root, never per page, so navigation doesn't reload them.
 - Include both asset contract addresses in the price query key so persisted prices cannot cross currency changes.
 
 - Reward arcade simulations use seeded fixed-step engines shared by canvas play and server replay; client scores alone never authorize a reward, and each rewarded start consumes one confirmed provider ad atomically. Legacy engines remain for old sessions and regression tests.
@@ -50,8 +50,10 @@ use the editor.
 - Games-placement ads grant one extra attempt only through an authenticated, idempotent provider postback; hide playback behind server-reported configuration, never grant from SDK completion.
 - Store product media uses immutable video/poster asset pairs with visibility-aware playback and reduced-motion posters to avoid multiple hidden loops on phones.
 - Paid game attempts and timed boosts are delivered atomically from server-verified TON events with order-specific comments and unique event IDs, never from wallet submission alone.
-- New visual roles use global semantic tokens and bundled sans-serif typography so all screens share the refreshed mobile design.
-- Shared navigation and semantic design tokens define the shell; ambient video mounts only once in the root so navigation preserves playback.
+- New visual roles use global semantic armor tokens, bundled sans-serif typography and rounded iOS-style glass surfaces so screens share one mobile design.
+- Shared navigation and armor-derived semantic tokens define the shell; one animated battlefield image mounts in the root so navigation does not reload the background.
+- Character artwork must use true alpha-transparent asset pointers and object-fit contain, never opacity as a substitute for removing image backgrounds.
+- Page action icons use the shared SamuraiIcons horse crests with recognizable action glyphs, keeping branding consistent without obscuring controls.
 - Shared samurai warrior pointers live in flint-characters.ts for pages and bot messages, preventing divergent cast artwork; the currency mark remains separate.
 
 - The announced withdrawal date is shared configuration, not an entitlement; keep fee collection disabled when payout fulfillment is unavailable so the UI never sells a guaranteed unlock.

@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/components/flint/SamuraiIcons";
 import { SamuraiHorseIcon } from "@/components/flint/SamuraiHorseIcon";
 import { useEffect, useState } from "react";
 import { FlintShell } from "@/components/flint/FlintShell";
@@ -71,7 +71,7 @@ function ProfilePage() {
         </div>
         {owned.length === 0 ? (
           <div className="flint-card flex items-center gap-3 p-4">
-            <img src={FLINT_CHARACTERS.penguin.url} alt={FLINT_CHARACTERS.penguin.alt} className="h-16 w-16 rounded-2xl object-cover object-[center_25%]" />
+            <img src={FLINT_CHARACTERS.imperial.url} alt={FLINT_CHARACTERS.imperial.alt} className="h-24 w-20 object-contain" />
             <div><p className="font-display text-lg">NO HORSES YET</p><p className="text-xs text-muted-foreground">Collect your first horse to boost mining.</p></div>
           </div>
         ) : (

@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, BadgeCheck, Timer } from "lucide-react";
+import { ArrowRight, BadgeCheck, Timer } from "@/components/flint/SamuraiIcons";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { FlintShell } from "@/components/flint/FlintShell";
@@ -38,7 +38,7 @@ function TasksPage() {
   return (
     <FlintShell>
       <section className="flint-poster flex items-center gap-4 p-5" data-flint-enter>
-        <img src={FLINT_CHARACTERS.panther.url} alt={FLINT_CHARACTERS.panther.alt} className="h-24 w-24 shrink-0 rounded-2xl object-cover object-[center_25%]" />
+        <img src={FLINT_CHARACTERS.eclipse.url} alt={FLINT_CHARACTERS.eclipse.alt} className="h-32 w-24 shrink-0 object-contain" />
         <div className="min-w-0">
           <FlintKicker>NEON HORSE / MISSIONS</FlintKicker>
           <h1 className="flint-title mt-2 text-4xl">MAKE IT<br />COUNT.</h1>

@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { BadgeCheck, Clipboard, Hourglass, Package, Share2, UsersRound } from "lucide-react";
+import { BadgeCheck, Clipboard, Hourglass, Package, Share2, UsersRound } from "@/components/flint/SamuraiIcons";
 import { useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { FlintShell } from "@/components/flint/FlintShell";
@@ -73,7 +73,7 @@ function ReferPage() {
               +{perFriend.toFixed(1)} <span className="text-xl text-[--poster-yellow]">{COIN_SYMBOL}</span>
             </p>
           </div>
-          <img src={FLINT_CHARACTERS.hero.url} alt={FLINT_CHARACTERS.hero.alt} className="h-32 w-32 shrink-0 rounded-2xl object-cover object-[center_25%]" />
+          <img src={FLINT_CHARACTERS.phoenix.url} alt={FLINT_CHARACTERS.phoenix.alt} className="h-40 w-32 shrink-0 object-contain" />
         </div>
         <div className="mt-4 rounded-2xl bg-[--poster-ink]/25 p-3">
           <p className="text-[11px] font-bold tracking-[0.2em] opacity-80">PERSONAL INVITE LINK</p>
